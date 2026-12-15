@@ -1,0 +1,992 @@
+[
+  {
+    "id": 1,
+    "name": "Tidung Besar",
+    "x": -1628.8379,
+    "z": 1961.3039,
+    "radius": 247.7571,
+    "chunk": "src/island-detail.json#/1",
+    "pier": "way"
+  },
+  {
+    "id": 2,
+    "name": "Kaliage Kecil",
+    "x": -595.3464,
+    "z": 100.4242,
+    "radius": 10.9878,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 3,
+    "name": null,
+    "x": -800.7129,
+    "z": -2717.4394,
+    "radius": 49.1247,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 4,
+    "name": "Opak Kecil",
+    "x": -317.5147,
+    "z": 271.149,
+    "radius": 16.9032,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 5,
+    "name": "Gosongrengat",
+    "x": -2432.2625,
+    "z": -2763.2941,
+    "radius": 11.4261,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 6,
+    "name": "Panjang Kecil",
+    "x": -770.8748,
+    "z": -256.5575,
+    "radius": 9.7814,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 7,
+    "name": "Pelangi",
+    "x": -281.0545,
+    "z": -1047.5368,
+    "radius": 39.3304,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 8,
+    "name": "Penjaliran Timur",
+    "x": -573.1754,
+    "z": -2862.5859,
+    "radius": 53.1307,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 9,
+    "name": "Payung Besar",
+    "x": -805.7038,
+    "z": 2298.2194,
+    "radius": 76.2906,
+    "chunk": "src/island-detail.json#/9",
+    "pier": "point"
+  },
+  {
+    "id": 10,
+    "name": "Kongsi",
+    "x": -130.783,
+    "z": 2783.4707,
+    "radius": 22.3113,
+    "chunk": "src/island-detail.json#/10",
+    "pier": "way"
+  },
+  {
+    "id": 11,
+    "name": "Pabelokan",
+    "x": -3078.4844,
+    "z": -2559.1694,
+    "radius": 38.8914,
+    "chunk": "src/island-detail.json#/11",
+    "pier": "way"
+  },
+  {
+    "id": 12,
+    "name": "Tengah",
+    "x": -68.8483,
+    "z": 2793.7476,
+    "radius": 72.7051,
+    "chunk": "src/island-detail.json#/12",
+    "pier": "point"
+  },
+  {
+    "id": 13,
+    "name": "Lancang Besar",
+    "x": -343.7358,
+    "z": 3819.5606,
+    "radius": 81.5269,
+    "chunk": "src/island-detail.json#/13",
+    "pier": "way"
+  },
+  {
+    "id": 14,
+    "name": "Laga",
+    "x": -445.1012,
+    "z": -1701.8799,
+    "radius": 8.112,
+    "chunk": "src/island-detail.json#/14",
+    "pier": "point"
+  },
+  {
+    "id": 15,
+    "name": "Payung Kecil",
+    "x": -854.8488,
+    "z": 2183.4699,
+    "radius": 16.2901,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 16,
+    "name": "Kayu Angin Bira",
+    "x": -606.8743,
+    "z": -745.7991,
+    "radius": 12.1394,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 17,
+    "name": "Onrust",
+    "x": 1772.0627,
+    "z": 5287.4633,
+    "radius": 24.7833,
+    "chunk": "src/island-detail.json#/17",
+    "pier": "point"
+  },
+  {
+    "id": 18,
+    "name": "Peteloran Kecil",
+    "x": -643.9576,
+    "z": -2937.3603,
+    "radius": 8.9004,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 19,
+    "name": "Biawak",
+    "x": 167.8692,
+    "z": 2730.5382,
+    "radius": 6.5772,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 20,
+    "name": "Rengit",
+    "x": -450.9137,
+    "z": -2359.0457,
+    "radius": 36.3449,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 21,
+    "name": "Sepa Timur",
+    "x": -358.6609,
+    "z": -1266.4802,
+    "radius": 19.1175,
+    "chunk": "src/island-detail.json#/21",
+    "pier": "point"
+  },
+  {
+    "id": 22,
+    "name": "Melintang Besar",
+    "x": -862.2741,
+    "z": -1124.7155,
+    "radius": 50.3187,
+    "chunk": "src/island-detail.json#/22",
+    "pier": "point"
+  },
+  {
+    "id": 23,
+    "name": "Matahari",
+    "x": -924.6711,
+    "z": -778.0801,
+    "radius": 32.3155,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 24,
+    "name": null,
+    "x": 1896.2328,
+    "z": 5179.2132,
+    "radius": 1.1463,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 25,
+    "name": "Kelor Timur",
+    "x": -1106.8174,
+    "z": -1485.7641,
+    "radius": 22.4666,
+    "chunk": "src/island-detail.json#/25",
+    "pier": "way"
+  },
+  {
+    "id": 26,
+    "name": "Melintang Kecil",
+    "x": -904.4433,
+    "z": -1024.8596,
+    "radius": 29.8181,
+    "chunk": "src/island-detail.json#/26",
+    "pier": "point"
+  },
+  {
+    "id": 27,
+    "name": "Kaliage Besar",
+    "x": -598.7393,
+    "z": 29.4683,
+    "radius": 42.3544,
+    "chunk": "src/island-detail.json#/27",
+    "pier": "point"
+  },
+  {
+    "id": 28,
+    "name": "Opak Besar",
+    "x": -400.2678,
+    "z": 143.2581,
+    "radius": 47.8516,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 29,
+    "name": "Pantara Barat",
+    "x": -1090.6857,
+    "z": -1751.4908,
+    "radius": 51.5016,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 30,
+    "name": "Damar Besar",
+    "x": 3321.7502,
+    "z": 4212.1859,
+    "radius": 46.6932,
+    "chunk": "src/island-detail.json#/30",
+    "pier": "way"
+  },
+  {
+    "id": 31,
+    "name": "Semut Besar",
+    "x": -741.8435,
+    "z": -1247.1792,
+    "radius": 30.4397,
+    "chunk": "src/island-detail.json#/31",
+    "pier": "point"
+  },
+  {
+    "id": 32,
+    "name": "Kayu Angin Putri",
+    "x": -738.1536,
+    "z": -983.6798,
+    "radius": 10.372,
+    "chunk": "src/island-detail.json#/32",
+    "pier": "point"
+  },
+  {
+    "id": 33,
+    "name": "Kapas",
+    "x": -1267.1301,
+    "z": -2030.3446,
+    "radius": 9.0126,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 34,
+    "name": "Semut",
+    "x": -625.0973,
+    "z": -1320.2358,
+    "radius": 9.4717,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 35,
+    "name": "Yu Kecil",
+    "x": -1159.1753,
+    "z": -1558.5652,
+    "radius": 25.9172,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 36,
+    "name": "Burung",
+    "x": -161.827,
+    "z": 2893.2538,
+    "radius": 28.4082,
+    "chunk": "src/island-detail.json#/36",
+    "pier": "point"
+  },
+  {
+    "id": 37,
+    "name": "Putri Gundul",
+    "x": -813.1248,
+    "z": -873.4664,
+    "radius": 6.277,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 38,
+    "name": "Genteng Kecil",
+    "x": -909.1612,
+    "z": -505.1787,
+    "radius": 32.298,
+    "chunk": "src/island-detail.json#/38",
+    "pier": "way"
+  },
+  {
+    "id": 39,
+    "name": "Sebira",
+    "x": -2109.6988,
+    "z": -6434.9578,
+    "radius": 49.9216,
+    "chunk": "src/island-detail.json#/39",
+    "pier": "point"
+  },
+  {
+    "id": 40,
+    "name": "Harapan",
+    "x": -448.4551,
+    "z": -110.2637,
+    "radius": 42.7723,
+    "chunk": "src/island-detail.json#/40",
+    "pier": "way"
+  },
+  {
+    "id": 41,
+    "name": "Karya",
+    "x": -130.3364,
+    "z": 1061.4071,
+    "radius": 37.1973,
+    "chunk": "src/island-detail.json#/41",
+    "pier": "way"
+  },
+  {
+    "id": 42,
+    "name": "Pari",
+    "x": 146.0938,
+    "z": 2818.6004,
+    "radius": 170.7394,
+    "chunk": "src/island-detail.json#/42",
+    "pier": "way"
+  },
+  {
+    "id": 43,
+    "name": "Tikus",
+    "x": -383.9859,
+    "z": 2864.7602,
+    "radius": 16.9852,
+    "chunk": "src/island-detail.json#/43",
+    "pier": null
+  },
+  {
+    "id": 44,
+    "name": "Sekati",
+    "x": -33.08,
+    "z": 1410.204,
+    "radius": 11.4568,
+    "chunk": null,
+    "pier": "point"
+  },
+  {
+    "id": 45,
+    "name": "Nyamuk Kecil",
+    "x": 3146.3522,
+    "z": 4902.535,
+    "radius": 9.7971,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 46,
+    "name": "Belanda",
+    "x": -95.5068,
+    "z": -777.7934,
+    "radius": 8.7308,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 47,
+    "name": null,
+    "x": -779.6258,
+    "z": 1584.4097,
+    "radius": 6.1507,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 48,
+    "name": "Pramuka",
+    "x": 54.3698,
+    "z": 1215.7907,
+    "radius": 60.13,
+    "chunk": "src/island-detail.json#/48",
+    "pier": "way"
+  },
+  {
+    "id": 49,
+    "name": "Karang Beras Kecil",
+    "x": -791.3572,
+    "z": 1569.3836,
+    "radius": 16.1612,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 50,
+    "name": "Lancang Kecil",
+    "x": -220.1718,
+    "z": 3930.9596,
+    "radius": 60.7297,
+    "chunk": "src/island-detail.json#/50",
+    "pier": "point"
+  },
+  {
+    "id": 51,
+    "name": "Bira Kecil",
+    "x": -375.8665,
+    "z": -569.1298,
+    "radius": 30.3237,
+    "chunk": "src/island-detail.json#/51",
+    "pier": "point"
+  },
+  {
+    "id": 52,
+    "name": "Jukung",
+    "x": -1172.7087,
+    "z": -1287.126,
+    "radius": 39.8903,
+    "chunk": "src/island-detail.json#/52",
+    "pier": "point"
+  },
+  {
+    "id": 53,
+    "name": "Penjaliran Barat",
+    "x": -771.4058,
+    "z": -2786.1178,
+    "radius": 45.3961,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 54,
+    "name": "Gosong Pandan",
+    "x": -627.8862,
+    "z": 719.358,
+    "radius": 5.9315,
+    "chunk": "src/island-detail.json#/54",
+    "pier": "way"
+  },
+  {
+    "id": 55,
+    "name": "Kelapa Dua",
+    "x": -614.6221,
+    "z": -152.9023,
+    "radius": 44.0936,
+    "chunk": "src/island-detail.json#/55",
+    "pier": "way"
+  },
+  {
+    "id": 56,
+    "name": "Bira Besar",
+    "x": -456.7162,
+    "z": -672.6618,
+    "radius": 78.1628,
+    "chunk": "src/island-detail.json#/56",
+    "pier": "way"
+  },
+  {
+    "id": 57,
+    "name": "Nirwana",
+    "x": 3405.5965,
+    "z": 5261.3067,
+    "radius": 2.1363,
+    "chunk": "src/island-detail.json#/57",
+    "pier": null
+  },
+  {
+    "id": 58,
+    "name": "Macan Kecil",
+    "x": -861.4893,
+    "z": -869.5382,
+    "radius": 9.7021,
+    "chunk": null,
+    "pier": "point"
+  },
+  {
+    "id": 59,
+    "name": "Tondan Timur",
+    "x": -218.7256,
+    "z": -1131.2738,
+    "radius": 28.715,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 60,
+    "name": "Laki",
+    "x": -1263.4316,
+    "z": 4204.7755,
+    "radius": 48.033,
+    "chunk": "src/island-detail.json#/60",
+    "pier": "way"
+  },
+  {
+    "id": 61,
+    "name": "Kelapa",
+    "x": -579.0935,
+    "z": -79.2582,
+    "radius": 78.6568,
+    "chunk": "src/island-detail.json#/61",
+    "pier": "way"
+  },
+  {
+    "id": 62,
+    "name": "Panggang",
+    "x": -127.5886,
+    "z": 1131.0338,
+    "radius": 63.3675,
+    "chunk": "src/island-detail.json#/62",
+    "pier": "point"
+  },
+  {
+    "id": 63,
+    "name": "Yu Besar",
+    "x": -1282.6833,
+    "z": -1555.6124,
+    "radius": 26.776,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 64,
+    "name": "Paniki",
+    "x": 1451.0409,
+    "z": 498.0974,
+    "radius": 26.7974,
+    "chunk": "src/island-detail.json#/64",
+    "pier": "way"
+  },
+  {
+    "id": 65,
+    "name": "Bokor",
+    "x": 295.1047,
+    "z": 4020.0573,
+    "radius": 43.7355,
+    "chunk": "src/island-detail.json#/65",
+    "pier": null
+  },
+  {
+    "id": 66,
+    "name": "Kelor Barat",
+    "x": -1180.0263,
+    "z": -1451.582,
+    "radius": 23.624,
+    "chunk": "src/island-detail.json#/66",
+    "pier": "point"
+  },
+  {
+    "id": 67,
+    "name": "Karang Congkak",
+    "x": -479.0368,
+    "z": 685.4881,
+    "radius": 10.098,
+    "chunk": "src/island-detail.json#/67",
+    "pier": "way"
+  },
+  {
+    "id": 68,
+    "name": "Damar Kecil",
+    "x": 3364.2355,
+    "z": 4594.4175,
+    "radius": 14.2583,
+    "chunk": "src/island-detail.json#/68",
+    "pier": null
+  },
+  {
+    "id": 69,
+    "name": "Bulat",
+    "x": -533.8653,
+    "z": -459.5094,
+    "radius": 15.1409,
+    "chunk": "src/island-detail.json#/69",
+    "pier": "way"
+  },
+  {
+    "id": 70,
+    "name": null,
+    "x": -360.0213,
+    "z": -1062.553,
+    "radius": 40.4742,
+    "chunk": "src/island-detail.json#/70",
+    "pier": null
+  },
+  {
+    "id": 71,
+    "name": "Genteng Besar",
+    "x": -810.7145,
+    "z": -600.6831,
+    "radius": 69.4733,
+    "chunk": "src/island-detail.json#/71",
+    "pier": "point"
+  },
+  {
+    "id": 72,
+    "name": "Kuduslempeng",
+    "x": 180.1443,
+    "z": 2748.9723,
+    "radius": 4.4499,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 73,
+    "name": "Kelor",
+    "x": 1917.4829,
+    "z": 5178.2102,
+    "radius": 12.285,
+    "chunk": "src/island-detail.json#/73",
+    "pier": "point"
+  },
+  {
+    "id": 74,
+    "name": "Panjang Bawah",
+    "x": -804.1512,
+    "z": -991.9764,
+    "radius": 34.3414,
+    "chunk": "src/island-detail.json#/74",
+    "pier": "way"
+  },
+  {
+    "id": 75,
+    "name": "Melinjo",
+    "x": -974.6768,
+    "z": -1235.2036,
+    "radius": 39.0105,
+    "chunk": "src/island-detail.json#/75",
+    "pier": "way"
+  },
+  {
+    "id": 76,
+    "name": "Lipan",
+    "x": -1200.5207,
+    "z": -1952.2663,
+    "radius": 19.1264,
+    "chunk": "src/island-detail.json#/76",
+    "pier": "way"
+  },
+  {
+    "id": 77,
+    "name": "Dua Timur",
+    "x": -1667.3093,
+    "z": -3384.9345,
+    "radius": 39.6434,
+    "chunk": "src/island-detail.json#/77",
+    "pier": null
+  },
+  {
+    "id": 78,
+    "name": "Kotok Besar",
+    "x": -1010.2947,
+    "z": 574.3206,
+    "radius": 69.2337,
+    "chunk": "src/island-detail.json#/78",
+    "pier": null
+  },
+  {
+    "id": 79,
+    "name": "Air",
+    "x": -380.6872,
+    "z": 1457.8536,
+    "radius": 38.5274,
+    "chunk": "src/island-detail.json#/79",
+    "pier": null
+  },
+  {
+    "id": 80,
+    "name": "Kuburan Cina",
+    "x": -531.1764,
+    "z": -588.4669,
+    "radius": 12.0449,
+    "chunk": "src/island-detail.json#/80",
+    "pier": "point"
+  },
+  {
+    "id": 81,
+    "name": "Kayu Angin Genteng",
+    "x": -690.9907,
+    "z": -562.4059,
+    "radius": 8.6821,
+    "chunk": "src/island-detail.json#/81",
+    "pier": "point"
+  },
+  {
+    "id": 82,
+    "name": "Kotok Kecil",
+    "x": -1107.7276,
+    "z": 424.6904,
+    "radius": 14.3476,
+    "chunk": "src/island-detail.json#/82",
+    "pier": null
+  },
+  {
+    "id": 83,
+    "name": "Sebaru Besar",
+    "x": -851.3162,
+    "z": -2233.3447,
+    "radius": 110.2836,
+    "chunk": "src/island-detail.json#/83",
+    "pier": "way"
+  },
+  {
+    "id": 84,
+    "name": "Pantara Timur",
+    "x": -966.5453,
+    "z": -1840.2459,
+    "radius": 42.9174,
+    "chunk": "src/island-detail.json#/84",
+    "pier": "way"
+  },
+  {
+    "id": 85,
+    "name": "Cipir",
+    "x": 1784.7333,
+    "z": 5368.3677,
+    "radius": 14.81,
+    "chunk": "src/island-detail.json#/85",
+    "pier": "way"
+  },
+  {
+    "id": 86,
+    "name": "Panjang Besar",
+    "x": -701.0029,
+    "z": -212.882,
+    "radius": 110.1825,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 87,
+    "name": "Saktu",
+    "x": -948.2479,
+    "z": -1507.2161,
+    "radius": 42.632,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 88,
+    "name": "Cina",
+    "x": -841.6266,
+    "z": -1272.3909,
+    "radius": 12.8282,
+    "chunk": null,
+    "pier": "point"
+  },
+  {
+    "id": 89,
+    "name": "Sebaru Kecil",
+    "x": -1056.7919,
+    "z": -2074.7179,
+    "radius": 54.3581,
+    "chunk": "src/island-detail.json#/89",
+    "pier": "point"
+  },
+  {
+    "id": 90,
+    "name": "Jagung",
+    "x": -1214.7687,
+    "z": -2580.7941,
+    "radius": 32.2479,
+    "chunk": "src/island-detail.json#/90",
+    "pier": null
+  },
+  {
+    "id": 91,
+    "name": "Nyamplung",
+    "x": -1086.6023,
+    "z": -2229.3953,
+    "radius": 25.091,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 92,
+    "name": "Putri Timur",
+    "x": -588.7576,
+    "z": -952.3622,
+    "radius": 26.4235,
+    "chunk": "src/island-detail.json#/92",
+    "pier": "way"
+  },
+  {
+    "id": 93,
+    "name": "Untung Jawa",
+    "x": 1372.6604,
+    "z": 4496.4422,
+    "radius": 65.5586,
+    "chunk": "src/island-detail.json#/93",
+    "pier": "way"
+  },
+  {
+    "id": 94,
+    "name": "Tidung Kecil",
+    "x": -1231.8971,
+    "z": 2039.0673,
+    "radius": 101.2809,
+    "chunk": "src/island-detail.json#/94",
+    "pier": "way"
+  },
+  {
+    "id": 95,
+    "name": "Bidadari",
+    "x": 1939.615,
+    "z": 5319.6161,
+    "radius": 23.3024,
+    "chunk": "src/island-detail.json#/95",
+    "pier": "point"
+  },
+  {
+    "id": 96,
+    "name": "Sepa Barat",
+    "x": -410.3133,
+    "z": -1192.7937,
+    "radius": 23.8057,
+    "chunk": "src/island-detail.json#/96",
+    "pier": "way"
+  },
+  {
+    "id": 97,
+    "name": "Peteloran Besar",
+    "x": -915.7719,
+    "z": -2786.2381,
+    "radius": 11.5441,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 98,
+    "name": "Kayu Angin Melintang",
+    "x": -825.8728,
+    "z": -1071.4313,
+    "radius": 7.9218,
+    "chunk": "src/island-detail.json#/98",
+    "pier": "way"
+  },
+  {
+    "id": 99,
+    "name": "Bundar",
+    "x": -1170.348,
+    "z": -2073.7837,
+    "radius": 23.5904,
+    "chunk": "src/island-detail.json#/99",
+    "pier": "point"
+  },
+  {
+    "id": 100,
+    "name": "Karang Beras",
+    "x": -706.646,
+    "z": 1567.1067,
+    "radius": 23.9319,
+    "chunk": "src/island-detail.json#/100",
+    "pier": "way"
+  },
+  {
+    "id": 101,
+    "name": "Pamegaran",
+    "x": -420.0895,
+    "z": -350.8163,
+    "radius": 73.3748,
+    "chunk": "src/island-detail.json#/101",
+    "pier": "way"
+  },
+  {
+    "id": 102,
+    "name": "Rambut",
+    "x": 1166.8955,
+    "z": 4451.4156,
+    "radius": 66.9535,
+    "chunk": "src/island-detail.json#/102",
+    "pier": "way"
+  },
+  {
+    "id": 103,
+    "name": "Ayer Besar",
+    "x": 2427.0221,
+    "z": 4872.8721,
+    "radius": 28.6843,
+    "chunk": "src/island-detail.json#/103",
+    "pier": "way"
+  },
+  {
+    "id": 104,
+    "name": "Karang Kudus Barat",
+    "x": 59.4918,
+    "z": 2753.1743,
+    "radius": 12.7569,
+    "chunk": "src/island-detail.json#/104",
+    "pier": "way"
+  },
+  {
+    "id": 105,
+    "name": "Dua Barat",
+    "x": -1960.9849,
+    "z": -3482.8624,
+    "radius": 28.2255,
+    "chunk": "src/island-detail.json#/105",
+    "pier": "point"
+  },
+  {
+    "id": 106,
+    "name": "Putri Barat",
+    "x": -716.8255,
+    "z": -929.9894,
+    "radius": 43.7789,
+    "chunk": "src/island-detail.json#/106",
+    "pier": "way"
+  },
+  {
+    "id": 107,
+    "name": "Semut Kecil",
+    "x": -704.9339,
+    "z": 130.2485,
+    "radius": 10.7361,
+    "chunk": "src/island-detail.json#/107",
+    "pier": "way"
+  },
+  {
+    "id": 108,
+    "name": "Semak Daun",
+    "x": -552.8908,
+    "z": 988.8169,
+    "radius": 14.6078,
+    "chunk": null,
+    "pier": null
+  },
+  {
+    "id": 109,
+    "name": "Tongkeng",
+    "x": -951.5019,
+    "z": -963.8352,
+    "radius": 19.1936,
+    "chunk": null,
+    "pier": "point"
+  },
+  {
+    "id": 110,
+    "name": "Perak",
+    "x": -580.2916,
+    "z": -1092.5237,
+    "radius": 23.8879,
+    "chunk": null,
+    "pier": "point"
+  }
+]

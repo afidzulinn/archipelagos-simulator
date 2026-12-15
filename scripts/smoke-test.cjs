@@ -107,6 +107,22 @@ try {
 
 console.log('2. Validating src/islands.json & src/geo-extra.json...');
 const islands = JSON.parse(readSrc('islands.json'));
+const chunks = JSON.parse(readSrc('island-detail.json'));
+const mappedPiers = Object.values(chunks).filter(v => v.pier);
+assert.equal(mappedPiers.length, 37, 'Review pier coverage and update map attribution after a dataset refresh');
+assert(chunks[48].poi.some(([kind]) => kind === 'turtle'), 'Missing Pramuka hatchery');
+let footprints = 0;
+for (const [id, chunk] of Object.entries(chunks)) {
+  const bytes = Buffer.from(chunk.houses || '', 'base64');
+  assert.equal(bytes.length % 7, 0, 'Invalid house stride on island ' + id);
+  footprints += bytes.length / 7;
+  for (const line of [...(chunk.pier || []), ...(chunk.roads || []), ...[chunk.link, chunk.main].filter(Boolean)]) {
+    assert(line.length >= 2 && line.every(pt => pt.length === 2 && pt.every(Number.isFinite)));
+    for (let j = 1; j < line.length; j++) assert.notDeepEqual(line[j], line[j-1], 'Degenerate segment ' + id);
+  }
+}
+assert(footprints > 5000);
+ok(footprints + ' compact OSM footprints, 37 mapped piers and finite road coordinates');
 const geoExtra = JSON.parse(readSrc('geo-extra.json'));
 assert.equal(islands.length, 110, 'Expected 110 islands');
 islands.forEach((isle, idx) => {
@@ -140,7 +156,7 @@ const engine = '!' + readSrc('three.min.js').slice(readSrc('three.min.js').index
 const modules = [
   'main.js', 'field.js', 'geo.js', 'utility.js', 'terrain.js', 'trees.js',
   'species.js', 'journal.js', 'places.js', 'arch.js', 'port.js', 'garden.js',
-  'walk.js', 'model.js', 'cutter.js', 'helm.js', 'fauna.js', 'wreck.js', 'people.js', 'village.js'
+  'walk.js', 'model.js', 'cutter.js', 'helm.js', 'fauna.js', 'wreck.js', 'people.js', 'village.js', 'island.js', 'coastal.js', 'traffic.js', 'explore.js', 'sound.js'
 ];
 const appCode = modules.map(readSrc).join('\n').replace(/\/\*@([\w.]+)\*\//g, (_, name) => '`\n' + readSrc(name) + '`');
 const els = new Map();
@@ -156,12 +172,11 @@ const harness = [
   `const source = ${readSrc('islands.json')};`,
   `const shorelines = ${readSrc('mainland.json')};`,
   `const geoExtra = ${readSrc('geo-extra.json')};`,
+  `const islandDetail = ${readSrc('island-detail.json')};`,
   `const assets = {}, icons = {};`,
   `function updateCam(){}`,
   `function islandsFish(){}`,
   `function boatMessage(){}`,
-  `function nauticalScene(){}`,
-  `function helmFrame(){}`,
   `let angler = false;`,
   appCode,
   `world = new THREE.Group();`,
@@ -174,7 +189,9 @@ const harness = [
   `return {`,
   `  isles, getIsle, bathyAt, geo, project, loadIsland, sitePoints, makeGarden, clearGarden,`,
   `  spawnHumans, animateTown, villageStatus, fishHere, homeFor, records, liveFish, fishCSV,`,
-  `  findBerth, planLeg, clearSea,`,
+  `  findBerth, planLeg, clearSea, deckHeight, geographic, releaseIsland, updateFacades,`,
+  `  scene:world, streamIsles, updateTraffic, clearSailing, logSailing, exploration,`,
+  `  prepareSailing(){ nauticalSky = new THREE.Group(); return nauticalScene(); },`,
   `  getLocal3: () => local3, getGarden: () => garden,`,
   `  setChosen: i => { chosen = i; },`,
   `  setClock: t => { clock = t; },`,
@@ -233,9 +250,43 @@ for (const isle of sim.isles) {
     piersPlaced++;
   }
 
+  if (isle.settled) {
+    assert(chunks[isle.id].main.length >= 2 && loc.roads.length > 0, 'Missing OSM spine ' + isle.id);
+    assert(loc.town.homes.some(o => o.mapped), 'Missing mapped buildings on ' + isle.id);
+    assert(loc.shops.length > 0, 'Missing visitable food stall on ' + isle.id);
+    if (isle.id === 1 || isle.id === 48) {
+      assert(loc.facades.length > 1, 'Dense settlement should be tiled');
+      const tile = loc.facades[0];
+      sim.view.position.copy(tile.geometry.boundingSphere.center);
+      sim.updateFacades();
+      assert(tile.visible);
+      let freed = false;
+      tile.geometry.addEventListener('dispose', () => { freed = true; });
+      sim.view.position.y += 500;
+      sim.updateFacades();
+      assert(freed && !tile.visible, 'Distant facade buffers were not released');
+    }
+  }
+  if (loc.town.bridge) {
+    const other = sim.getIsle(chunks[isle.id].to);
+    const row = loc.town.bridge, opposite = chunks[other.id].link;
+    assert.equal(row.length, opposite.length);
+    row.forEach((p, k) => {
+      const [x,z] = sim.geographic(isle,p);
+      const [u,v] = sim.geographic(other,opposite.at(-1-k).map(m => m*.128));
+      assert(Math.hypot(x-u,z-v) < .0015, 'Bridge differs between island frames');
+      assert(sim.deckHeight(...p) > .7, 'Missing walkable bridge deck');
+    });
+  }
+  if (chunks[isle.id]?.pier) {
+    for (const line of loc.town.piers) for (const p of line) assert(sim.deckHeight(...p) > 0, 'Missing pier platform');
+  }
   if (reefSample.has(isle.id)) {
     sim.makeGarden();
     const g = sim.getGarden();
+    if (isle.id === 48) {
+      for (const kind of [0,2,5,7]) assert(loc.colonies[kind] > 0, 'Missing Pramuka habitat ' + kind);
+    }
     assert(g && g.children.length > 0, `makeGarden empty on island ${isle.id}`);
     for (const child of g.children) {
       if (child.isInstancedMesh) {
@@ -285,6 +336,39 @@ for (const isle of sim.isles) {
 }
 ok(`110/110 islands built: ${totalSpots} dive spots (min ${minSpots}/island), 110 wrecks, ${piersPlaced}/${jettyIds.length} verified piers, ${reefChecked} reef checks`);
 ok(`NPC batching OK across ${npcIslands} islands: ${npcTotalWalkers} NPCs batched into <=${npcMaxBatches} InstancedMeshes/island with per-instance step phases`);
+
+// Repeated transitions must remove GPU resources, including instance buffers.
+const last = sim.getLocal3();
+let disposed = false;
+last.buildings.geometry.addEventListener('dispose', () => { disposed = true; });
+sim.loadIsland(true);
+assert(disposed && sim.getLocal3().preview && !sim.getLocal3().buildings);
+sim.releaseIsland();
+assert.equal(sim.scene.children.length, 0, 'Orphaned landscape mesh');
+const chart = sim.prepareSailing();
+const origin = sim.getIsle(48), berth = sim.findBerth(origin, sim.getIsle(62));
+const captain = {east:berth[0],south:berth[1],dir:0};
+sim.streamIsles(captain);
+const nearMesh = chart.coasts.get(origin);
+assert.equal(nearMesh.userData.lod, 2);
+for (let f=0; f<24; f++) {
+  sim.updateTraffic(captain, .05);
+  sim.logSailing(captain);
+  captain.east -= .003;
+}
+assert(chart.traffic.count > 0 && chart.traffic.count <= 4);
+assert.equal(sim.exploration.tracks.length, 1);
+for (const boat of chart.lanes.filter(Boolean)) assert(sim.clearSea(boat.x,boat.z,.025));
+let unloaded = false;
+nearMesh.geometry.addEventListener('dispose', () => { unloaded = true; });
+for (const [km,lod] of [[1,1],[4,0],[12,-1]]) {
+  sim.streamIsles({east:origin.box.r+km,south:origin.z});
+  assert.equal(chart.coasts.get(origin)?.userData.lod ?? -1, lod);
+}
+assert(unloaded);
+sim.clearSailing();
+assert(!chart.traffic && !chart.coasts.size && chart.scene.children.length === 2);
+ok('Preview disposal, sailing LOD, AI launches, travel log, mapped streets, bridges and dive habitats');
 
 // 3c. Species catalog & OBIS zone weighting.
 assert.equal(sim.records.length, 150, 'Expected 150 catalog species');

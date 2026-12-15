@@ -66,7 +66,7 @@ function depart(){
  const goal=chosen.id===48?getIsle(62):options[0];
  const berth=findBerth(chosen,goal);
  if(!berth){boatMessage('Cari pantai lain melalui Peta');return}
- nauticalScene();
+ nauticalScene();releaseIsland();
  cruise={east:berth[0],south:berth[1],y:.1,speed:0,wheel:0,orbit:0,lift:0,elapsed:0,hud:-1,auto:false,goal:null};
  const menu=$('destinations');menu.replaceChildren();
  for(const i of [...options,chosen])menu.add(new Option(place(i)+'  ·  '+km(kilometres(chosen,i)),i.id));
@@ -81,7 +81,7 @@ function depart(){
 }
 function stopBoat(){
  if(!cruise)return;
- cruise=null;toggleClass('sailing',false);U.sailing.value=0;U.wakeSize.value=0;
+ saveExploration();clearSailing();cruise=null;toggleClass('sailing',false);U.sailing.value=0;U.wakeSize.value=0;
  $('boatPanel').hidden=true;$('tripSpecies').hidden=false;
  $('miniTap').title='Ketuk peta untuk pindah posisi';$('miniTap').setAttribute('aria-label',$('miniTap').title)
 }
@@ -155,7 +155,7 @@ function helmFrame(dt){
  rigPosition(oceanChart.craft,x,c.y,z,-c.dir,c.rx,c.rz);
  U.boatVector.value.set(x,z,sn,-cs);
  U.wakeSize.value=thrust;
- streamIsles(c);
+ streamIsles(c);updateTraffic(c,dt);c.coastRange=nearest?.r??6;logSailing(c);
  a.heading=c.dir+c.orbit;a.x=x;a.z=z;a.y=3.65+c.lift;
  const r=(view.aspect<.8?8.4:7.3)+1.05*thrust,t=Math.sin(a.heading),s=Math.cos(a.heading);
  view.position.set(x-t*r,a.y+.68*thrust+c.y*.22,z+s*r);
@@ -188,6 +188,11 @@ function renderRadar(a){
     g.beginPath();for(const p of i.ring)g.lineTo(...project(...p));g.closePath();
     g.lineWidth=i===a.goal?6:3;g.strokeStyle=i===a.goal?'#ffb457':'#a0d6b8';g.stroke();
     g.fillStyle=i===a.goal?'#eea54f':'#64945b';g.fill()
+ }
+ for(const boat of oceanChart.lanes||[]){
+    if(!boat)continue;
+    const [x,z]=project(boat.x,boat.z);
+    if(Math.hypot(x-172,z-172)<165)circle(g,x,z,4.1,'#a4eee9','#102b38',1.7)
  }
  const points=a.auto?a.route:[a.approach];
  g.beginPath();g.moveTo(172,172);for(const p of points)g.lineTo(...project(...p));

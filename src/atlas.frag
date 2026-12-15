@@ -2,7 +2,10 @@ uniform vec2 focus,windowKm,res;
 uniform vec3 localBox;
 uniform sampler2D distTex,highRes,surface,patterns,stone;
 uniform float time;
-uniform bool classic,contours;
+uniform bool classic,contours,showDepth;
+uniform sampler2D depthGrid;
+uniform vec4 depthBounds;
+uniform float depthScale;
 float sat(float x){return clamp(x,0.,1.);}
 float bathy(float s,float scale){
  float d=(s*255.-128.)/127.;
@@ -65,7 +68,17 @@ void main(){
     ocean=mix(vec3(.034,.18,.278),vec3(.058,.407,.461),sat(.2+shoal*.6));
     land=vec3(.38,.599,.471)+vec3(.39,.24,.25)*edge;
   }
-  if(contours){
+  vec2 gridUV=(p-depthBounds.xy)/depthBounds.zw;
+  bool inGrid=max(abs(gridUV.x-.5),abs(gridUV.y-.5))<=.5;
+  if(showDepth&&inGrid){
+    vec2 dims=vec2(textureSize(depthGrid,0));
+    float depth=texture2D(depthGrid,(gridUV*(dims-1.)+.5)/dims).r*depthScale;
+    vec3 tone=mix(vec3(.56,.89,.74),vec3(.098,.53,.675),smoothstep(0.,30.,depth));
+    tone=mix(tone,vec3(.04,.145,.35),smoothstep(30.,60.,depth));
+    float line=abs(fract(depth*.1+.5)-.5);
+    float contour=1.-smoothstep(.0,clamp(fwidth(depth)*.095,.006,.16),line);
+    ocean=mix(ocean,tone,.72)+.14*contour*step(5.,depth);
+  }else if(contours){
     float series=dist/(.66+range*1.31);
     float line=abs(fract(series)-.5);
     float stroke=1.-smoothstep(.0,1.19*max(.014,fwidth(series)),line);

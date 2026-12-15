@@ -146,8 +146,8 @@ function spawnHumans(){
        create(5,'Penjual',[p[0]+dx*.081,p[1]+dz*.081],Math.atan2(dx,dz));
     }
  }
- if(ct.pier){
-    const {a,b,c,s,L}=local3.decks[0];
+ if(ct.pier&&local3.decks[0].L>2.1){
+    const {a,c,s,L}=local3.decks[0];
     const loc=(t,v)=>[a[0]+c*t-s*v,a[1]+s*t+c*v];
     way([loc(.297,.0),loc(L-.942,.0)],1,.133,.189,.421);
     way([loc(.281,.0),loc(L-.922,.0)],4,.748,.178,.486);
@@ -197,8 +197,9 @@ function animateTown(force=false){
  const ground=local3.ground,vp=view?.position;
  for(const w of local3.walkers){
    let vis=true;
-   if(w.route){
-     const turn=(w.offset+clock*w.velocity)%(w.length*2);
+   const greeting=trip&&clock<w.greetUntil;
+   if(w.route&&!greeting){
+     const turn=((w.offset+clock*w.velocity)%(w.length*2)+w.length*2)%(w.length*2);
      const along=turn<w.length,sign=along?1:-1,t=along?turn:2*w.length-turn;
      let j=1;
      while(w.metric[j]<t&&j<w.route.length-1)j++;
@@ -213,11 +214,17 @@ function animateTown(force=false){
      const dx=w.x-vp.x,dy=w.y-vp.y,dz=w.z-vp.z;
      if(dx*dx+dy*dy+dz*dz>1156)vis=false
    }
-   const changed=w.route||force||vis!==w.visible;
+   const changed=w.route||force||vis!==w.visible||greeting||w.turning;
+   w.turning=!!greeting;
+   let angle=w.angle;
+   if(greeting){
+      const weight=smooth(0,.32,clock-w.greetStart)*smooth(0,.42,w.greetUntil-clock);
+      angle+=weight*deltaAngle(Math.atan2(trip.x-w.x,trip.z-w.z)-angle)
+   }
    w.visible=vis;
    if(!changed||!w.batch)continue;
    if(vis){
-     rigPosition(crowdDummy,w.x,w.y,w.z,w.angle);
+     rigPosition(crowdDummy,w.x,w.y,w.z,angle);
      crowdDummy.scale.setScalar(w.scale)
    }else{
      crowdDummy.position.set(w.x,w.y,w.z);crowdDummy.rotation.set(0,0,0);crowdDummy.scale.setScalar(0)

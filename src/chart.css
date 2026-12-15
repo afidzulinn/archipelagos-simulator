@@ -60,6 +60,16 @@ body{--padMap:clamp(24px,3vw,56px);--cardW:clamp(308px,23.8vw,372px);--sea:#89e7
 #mapTools button:has(span){padding:0 16px}
 #mapTools .topTool[aria-pressed=true]{background:var(--sea);color:#062637}
 #layersPanel{top:calc(var(--padMap) + 55px);right:var(--padMap);width:280px;padding:20px;z-index:6}
+#mapPage #layersPanel{z-index:8;max-height:calc(100dvh - var(--padMap) - 78px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#75bfb788 transparent}
+#mapPage #layersPanel label{margin-top:11px;font-size:13px}
+#depthKey,#journeyLog>div:nth-child(2){display:flex;align-items:center;gap:10px;justify-content:space-between}
+#depthKey{font-size:11px;margin-top:8px;color:#c5e8ee}
+#depthKey i{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#8ee2bc,#1987ac,#0a2559)}
+#journeyLog{border-top:1px solid #fff3;padding-top:15px;margin-top:16px;font-size:13px}
+#journeyLog .mapSub{margin-bottom:10px}
+#journeyLog b{color:#94efce}
+#journeyLog p{font-size:12px;color:#deeff2;line-height:1.5;margin:7px 0}
+#journeyLog small{color:#accbd1}
 #layersPanel .chips{margin:13px 0 17px;padding-bottom:16px;border-bottom:1px solid #fff2}
 #layersPanel label{justify-content:space-between;margin:15px 0 2px;font-size:13.5px}
 #mapNav{right:var(--padMap);display:flex;align-items:center;flex-direction:column;gap:10px;top:48%;transform:translateY(-50%)}

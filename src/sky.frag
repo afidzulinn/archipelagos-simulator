@@ -33,5 +33,6 @@ void main(){
      float v=exp(-dot(fract(p)-.5,fract(p)-.5)*13.);
      sky+=vec3(.92,.975,1.)*(1.-daytime)*(1.-c)*smoothstep(.996,1.,star)*v*smoothstep(.08,.25,h);
   }
+  sky=mix(sky,ambient*(.73+cloud.g*.45),storm*.84);
   gl_FragColor=vec4(encodeLight(sky),1.);
 }

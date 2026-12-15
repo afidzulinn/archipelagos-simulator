@@ -30,7 +30,7 @@ function selectIsland(i,motion='auto'){
    $('shareCoord').title=coords(i.x,i.z);
    $('focusIsland').setAttribute('title','Perbesar ke '+place(i));
    closeSearch();hideHover();
-   if(!noMapGPU&&!mobileMap()){loadIsland();dirty=mirrorNeeded=true}
+   if(!noMapGPU&&!mobileMap()){dirty=mirrorNeeded=true}
    if(motion==='near')centreOn(i,Math.max(s.minK,Math.min(Math.max(34,s.k),220)));
    if(motion==='auto'){
       const [x,y]=pxAt(i.x,i.z),r=mapSize();
@@ -40,24 +40,31 @@ function selectIsland(i,motion='auto'){
    }
    mapNeedsPaint=true;
 }
-function openWorld(){
+function openWorld(mode='orbit'){
   if(noMapGPU){snack('Tampilan 3D memerlukan WebGL 2.');return}
-  closeSearch();hideHover();layers(false);measure(false);loadIsland();
-  atlasMode=false;inPreview=false;
+  closeSearch();hideHover();layers(false);measure(false);loadIsland(mode==='boat');
+  atlasMode=false;inPreview=false;startAudio();
   document.body.classList.remove('atlas');
   document.body.insertBefore($('scene'),$('ui'));
   controls.enabled=true;
   if(paused)pause();
   setResolution(true);frameIsland();warmup=2;fpsCount=secs=0;last=0;
   controls.target.fromArray(camPresets[0][2]);view.position.fromArray(camPresets[0][1]);controls.update();
-  cameraMode=0;updateCam();$('scene').focus();dirty=mirrorNeeded=true
+  cameraMode=0;updateCam();
+  if(mode==='orbit'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     const from=view.position.clone().sub(controls.target);
+     from.setLength(Math.min(controls.maxDistance,from.length()*1.65)).applyAxisAngle(v3(0,1,0),-.34);
+     view.position.copy(from.add(controls.target));changeCam(0)
+  }
+  $('scene').focus();dirty=mirrorNeeded=true
 }
 function backToMap(){
    if(atlasMode)return;
    showPanel(false);if(photoMode)clean();tween=null;
    atlasMode=true;inPreview=true;controls.enabled=false;document.body.classList.add('atlas');
    $('thumb').prepend($('scene'));
-   setResolution(true);frameIsland();controls.target.fromArray(camPresets[0][2]);view.position.fromArray(camPresets[0][1]);controls.update();
+   setResolution(true);
+   if(mobileMap())releaseIsland();else loadIsland(true);
    dirty=mirrorNeeded=mapNeedsPaint=mapActive=true;resizeMap(false);
 }
 function results(){
@@ -95,7 +102,8 @@ function hover(i,x,y){
   const el=$('hoverInfo');el.hidden=!i;
   ink.style.cursor=i?'pointer':'grab';
   if(i){
-    el.replaceChildren(document.createTextNode(i.port?'Pelabuhan Kali Adem':place(i)));
+    const pin=labelHits.find(h=>h.i===i&&h.title&&x>=h.box[0]&&x<=h.box[2]&&y>=h.box[1]&&y<=h.box[3]);
+    el.replaceChildren(document.createTextNode(pin?.title||(i.port?'Pelabuhan Kali Adem':place(i))));
     const sub=document.createElement('span');sub.textContent=i.port?'Muara Angke · Jakarta Utara':localNum(i.ha,2)+' ha · '+km(i.distance)+' dari Kali Adem';el.appendChild(sub);
     el.style.left=clamp(x+14,8,innerWidth-el.offsetWidth-12)+'px';el.style.top=clamp(y+17,8,innerHeight-el.offsetHeight-11)+'px';
   }
@@ -134,7 +142,7 @@ function addPin(x,y,touch){
   s.pins.push(picked||{x:u,z:v,lon,lat});s.cursor=null;
   $('meterLabel').textContent=s.pins.length===1?'Pilih titik tujuan':'Jarak lurus  ·  '+km(kilometres(...s.pins));mapNeedsPaint=true
 }
-function layers(on){$('layers').setAttribute('aria-pressed',String(on));$('layersPanel').hidden=!on}
+function layers(on){if(on)showExploration();$('layers').setAttribute('aria-pressed',String(on));$('layersPanel').hidden=!on}
 function info(on){
   $('infoPane').hidden=!on;
   if(on){closeSearch();layers(false);$('closeInfo').focus()}else $('about').focus();
@@ -148,16 +156,16 @@ function exportMapData(){
 function initMap(noGPU=false){
   noMapGPU=noGPU;
   const s=mapState;
-  setupBook();setupFishing();setupTrip();
+  setupExploration();setupBook();setupFishing();setupTrip();
   ink=$('ink');mapContext=ink.getContext('2d');
-  if(noGPU){document.body.classList.add('noGPU');$('motion').disabled=$('isoband').disabled=true;snack('Mode peta dasar aktif. Aktifkan WebGL 2 untuk tampilan 3D.')}
+  if(noGPU){document.body.classList.add('noGPU');$('depthLayer').disabled=$('motion').disabled=$('isoband').disabled=true;snack('Mode peta dasar aktif. Aktifkan WebGL 2 untuk tampilan 3D.')}
   else{
     controls.enabled=false;
     $('thumb').prepend($('scene'));$('scene').tabIndex=-1;
     mapRender=new T.WebGLRenderer({canvas:$('chart'),alpha:false,powerPreference:'high-performance'});
     const dist=U.atlas.value;
     dist.wrapT=dist.wrapS=T.ClampToEdgeWrapping;dist.minFilter=T.LinearFilter;dist.needsUpdate=true;
-    mapU=Object.fromEntries(Object.entries({focus:v2(),windowKm:v2(),res:v2(),localBox:v3(),distTex:dist,highRes:dist,surface:U.ripple.value,patterns:U.coast.value,stone:U.mineral.value,time:0,classic:false,contours:true}).map(([k,value])=>[k,{value}]));
+    mapU=Object.fromEntries(Object.entries({...depthMap(),focus:v2(),windowKm:v2(),res:v2(),localBox:v3(),distTex:dist,highRes:dist,surface:U.ripple.value,patterns:U.coast.value,stone:U.mineral.value,time:0,classic:false,contours:true}).map(([k,value])=>[k,{value}]));
     mapCamera=new T.OrthographicCamera(-1,1,1,-1,0,1);mapScene=new T.Scene();
     mapScene.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:mapU,vertexShader:'void main(){ gl_Position=vec4(position.xy,0.,1.); }',fragmentShader:/*@atlas.frag*/,depthWrite:false,depthTest:false})));
   }
@@ -175,9 +183,9 @@ function initMap(noGPU=false){
      }
      if(e.key==='Enter'){e.preventDefault();selectIsland(filtered[Math.max(navKeyboard,0)],'near')}
   });
-  $('thumb').onclick=$('visit').onclick=openWorld;
+  $('thumb').onclick=$('visit').onclick=()=>openWorld();
   $('focusIsland').onclick=()=>centreOn(chosen);
-  $('dismiss').onclick=()=>{s.show=false;$('islandCard').hidden=true;mapNeedsPaint=true;if(!s.manual)homeMap()};
+  $('dismiss').onclick=()=>{s.show=false;if(!noMapGPU)releaseIsland();$('islandCard').hidden=true;mapNeedsPaint=true;if(!s.manual)homeMap()};
   $('shareCoord').onclick=async()=>{
     const c=chosen.lat.toFixed(6)+', '+chosen.lon.toFixed(6);
     try{await navigator.clipboard.writeText(c);snack('Koordinat disalin · '+c)}
@@ -186,8 +194,8 @@ function initMap(noGPU=false){
   $('layers').onclick=()=>layers($('layersPanel').hidden);
   $('about').onclick=$('sourceBtn').onclick=()=>info(true);$('closeInfo').onclick=()=>info(false);$('infoPane').onclick=e=>{if(e.target===$('infoPane'))info(false)};
   $('exportGeo').onclick=exportMapData;
-  for(const [id,prop] of [['placeNames','labels'],['graticule','grid'],['kali','line'],['isoband','contours'],['motion','freeze']]){
-     $(id).onchange=()=>{s[prop]=id==='motion'?!$(id).checked:$(id).checked;mapNeedsPaint=mapActive=true}
+  for(const [id,prop] of [['depthLayer','depth'],['portLayer','ports'],['poiLayer','landmarks'],['journeyLayer','journey'],['placeNames','labels'],['graticule','grid'],['kali','line'],['isoband','contours'],['motion','freeze']]){
+     $(id).onchange=()=>{if(prop==='depth')$('depthKey').hidden=!$(id).checked;s[prop]=id==='motion'?!$(id).checked:$(id).checked;mapNeedsPaint=mapActive=true}
   }
   for(const [id,b] of [['seaStyle',false],['chartStyle',true]])$(id).onclick=()=>{
      s.classic=b;$('seaStyle').setAttribute('aria-pressed',!b);$('chartStyle').setAttribute('aria-pressed',b);mapActive=true
@@ -253,7 +261,7 @@ function initMap(noGPU=false){
     const x=e.clientX,y=e.clientY,touch=e.pointerType==='touch';
     if(!drag&&pointers.size===0){
       if(s.measure){addPin(x,y,touch);return}
-      const i=targetAt(x,y,touch);if(i)selectIsland(i)
+      const i=targetAt(x,y,touch);if(i){selectIsland(i,'pin');if(!i.port)centreOn(i)}
     }
     waitFine()
   };

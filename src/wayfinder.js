@@ -13,8 +13,9 @@ function drawSwirl(){
  const wrap=v=>v-Math.floor(v);
  for(const [x,y,r,f] of dotsInWater){
     const bubble=f>.883,scale=bubble?1+r*4:.47+r*.91;
-    const X=w*wrap((bubble?.75+x*.19:x)-trip.heading*.54+Math.sin(t*.89+x*43)*.012+t*.0021);
-    const Y=h*wrap(y+trip.pitch*.6+-t*(bubble?.117+.09*r:.008+.015*r));
+    const rise=wrap((t-(trip.exhale??trip.since))/3.85-.17*y);
+    const X=bubble?w*(.68+x*.16+rise*.076+Math.sin(t*3+x*33)*.012):w*wrap(x-trip.heading*.54+Math.sin(t*.89+x*43)*.012+t*.0021);
+    const Y=bubble?h*(1.06-rise*1.61-.15*trip.pitch):h*wrap(y+trip.pitch*.6-t*(.008+.015*r));
     g.beginPath();g.arc(X,Y,scale,0,TAU);
     if(bubble){g.strokeStyle='#edffff78';g.lineWidth=.68;g.stroke();g.beginPath();g.arc(X-.3*scale,Y-.32*scale,.23*scale,0,TAU)}
     g.fillStyle=bubble?'#fcffffaf':r>.7?'#e1ffff8a':'#dbffff3f';g.fill();
@@ -37,6 +38,7 @@ function miniChart(){
  for(const [u,v] of town.roads)path(g,[pix(u),pix(v)],'#efe7cbab',2);
  for(const p of town.homes){const [x,y]=pix(p.p);g.fillStyle='#ebbc96';g.fillRect(x-1.55,y-1.55,3.1,3.1)}
  for(const deck of local3.decks)path(g,[pix(deck.a),pix(deck.b)],'#f6cb91',3);
+ for(const o of local3.places)circle(g,...pix(o.p),6,'#84efc9','#133542',2);
  const wreck=local3.wreck,[wx,wz]=pix([wreck.x,wreck.z]);
  g.fillStyle='#ff9767';g.strokeStyle='#fff4d8';g.lineWidth=2;g.beginPath();g.moveTo(wx,wz-10);g.lineTo(wx+10,wz);g.lineTo(wx,wz+10);g.lineTo(wx-10,wz);g.closePath();g.fill();g.stroke();
  for(const spot of local3.spots){const [X,Z]=pix([spot.x,spot.z]);circle(g,X,Z,9,'#09b6d8','#c6faff',2.1)}

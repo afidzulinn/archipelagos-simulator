@@ -99,6 +99,7 @@ function resetAll(){
   for(const key of ['foam','caustics','mirror','boat']){
      $(key).checked=true;$(key).onchange();
   }
+  setWeather(0);
   $('quality').value='auto';$('quality').onchange();
   if(paused)pause();
   changeCam(0);snack('Pengaturan awal dipulihkan')
@@ -124,7 +125,7 @@ function enableRipples(el){
       }
       if(hi>0)r=(lo+hi)*.5;
       U.rain.value[idx].set(o.x+d.x*r,o.z+d.z*r,clock);
-      idx=(idx+1)%4;dirty=true;
+      idx=(idx+1)%4;dirty=true;effect('splash');
    })
 }
 function setupUI(){
@@ -191,5 +192,5 @@ function setupUI(){
     const actions={' ':pause,'h':clean,'f':()=>$('full').click(),'p':()=>$('shot').click(),'arrowright':()=>changeCam(cameraMode+1),'arrowleft':()=>changeCam(cameraMode-1),'r':()=>changeCam(cameraMode),'s':()=>{if(photoMode)clean();showPanel($('panel').hidden)}};
     if(actions[k]){e.preventDefault();actions[k]()}
   });
-  updateCam();updateTimeUI();
+  setupAmbience();updateCam();updateTimeUI();
 }

@@ -55,6 +55,13 @@ void main(){
   vec3 swell=texture2D(ripple,(rot*p+drift*3.)*.0407).rgb-.5;
   vec3 chop=texture2D(ripple,(oblique*p-drift*2.3)*.019).rgb-.5;
   slope+=distant*wind*(.41*swell.xy*rot+.29*chop.xy*oblique);
+  if(storm>.001&&range<92.){
+    vec2 pool=p*2.9;
+    float seed=hash12(floor(pool)),age=fract(tm*1.85+seed);
+    vec2 drop=fract(pool)-.5;
+    float radial=length(drop)-age*.49;
+    slope+=drop*storm*exp(-sq(radial/.054))*sin(83.*radial)*(1.-age)*.62*(1.-smoothstep(20.,92.,range));
+  }
   if(rainActive){
     for(int i=0;i<4;i++){
       float age=tm-rain[i].z;

@@ -14,25 +14,40 @@ function lineGap(x,z,a,b){
  return Math.hypot(x-a[0]-p*u,z-a[1]-p*v)
 }
 function landDetails(d,city){
- const m=new Batch(),rnd=prng(d.id*5711),height=local3.ground;
+ const shell=new Batch(),tiles=new Map(),rnd=prng(d.id*5711),height=local3.ground;
+ let m=shell;
+ // Doors, windows and awnings are not needed in a distant panorama.
+ // Batch them spatially, keeping the roofs and walls in the shadow pass.
+ function facade(x,z){
+    if(city.homes.length<80)return shell;
+    const key=Math.floor(x/38)*65536+Math.floor(z/38);
+    if(!tiles.has(key))tiles.set(key,new Batch());
+    return tiles.get(key)
+ }
  const blocks=[],decks=[],lots=[],pathways=[];
  const rock=[.4,.39,.344],white=[.81,.78,.68],wood=[.32,.15,.061],ocean=[.022,.21,.26],slate=[.023,.061,.079],ink=[.033,.048,.05];
  const roofs=[[.46,.094,.037],[.58,.17,.076],[.14,.235,.28],[.64,.58,.45],[.048,.197,.231],[.31,.07,.024]];
  const walls=[[.73,.621,.482],[.545,.725,.652],[.792,.735,.574],[.275,.578,.65],[.775,.559,.343],[.628,.744,.79]];
- function face(a,b,c,e,t,code=0){
-    const v=m.vertex(...a,t,code);for(const p of [b,c,e])m.vertex(...p,t,code);m.quad(v,v+1,v+2,v+3)
+ function face(a,b,c,e,t,code=0,light=0){
+    const v=m.vertex(...a,t,code,1+light);for(const p of [b,c,e])m.vertex(...p,t,code,1+light);m.quad(v,v+1,v+2,v+3)
  }
- function box(o,u,v,w,l,b,h,t,cs=city.c,sn=city.s,tag=0){
+ function box(o,u,v,w,l,b,h,t,cs=city.c,sn=city.s,tag=0,light=0){
     const p=(a,y,z)=>[o[0]+cs*a-sn*z,y,o[1]+sn*a+cs*z];
     const a=[p(u-w,b,v-l),p(u-w,b,v+l),p(u+w,b,v+l),p(u+w,b,v-l)],q=a.map(z=>[z[0],z[1]+h,z[2]]);
     for(let j=0;j<4;j++){const k=(j+1)%4;face(a[j],a[k],q[k],q[j],t,tag)}
-    face(q[0],q[1],q[2],q[3],t,tag)
+    face(q[0],q[1],q[2],q[3],t,tag,light)
  }
  function pole(x,z,lo,hi,r,col,top=r,N=7){
     for(let j=0;j<N;j++){
        const p=(a,y,w)=>[x+Math.cos(a*TAU/N)*w,y,z+Math.sin(a*TAU/N)*w];
        face(p(j,lo,r),p(j,hi,top),p(j+1,hi,top),p(j+1,lo,r),col)
     }
+ }
+ const lamps=[];
+ function pool(x,z){
+    let r2=4;
+    for(const p of lamps)r2=Math.min(r2,(x-p[0])**2+(z-p[1])**2);
+    return (1-r2*.25)**2
  }
  const road=(a,b,w)=>{
    const v=b[1]-a[1],u=b[0]-a[0],L=Math.hypot(u,v);if(L<.01)return;
@@ -41,18 +56,17 @@ function landDetails(d,city){
    for(let j=0;j<=n;j++){
       const x=a[0]+j*u/n,z=a[1]+j*v/n;
       const pt=f=>[x-f*v*r,height(x-f*v*r,z+f*u*r)+.028,z+f*u*r],P=pt(1),Q=pt(-1);
-      if(j&&P[1]>.02&&Q[1]>.02)face(A,P,Q,B,j%2?[.46,.412,.331]:[.49,.445,.374],.36);
+      if(j&&P[1]>.02&&Q[1]>.02)face(A,P,Q,B,j%2?[.46,.412,.331]:[.49,.445,.374],.36,pool(x,z));
       A=P;B=Q
    }
    pathways.push([a,b,w])
  };
- for(const [a,b,w] of city.roads)road(a,b,w);
  let civic=null;
  local3.shops=[];
  const mainStalls=city.homes.map((slot,i)=>{
-    const [x,z]=slot.p,dx=-city.s*slot.front,dz=city.c*slot.front;
+    const [x,z]=slot.p,dx=-(slot.s??city.s)*slot.front,dz=(slot.c??city.c)*slot.front;
     const v=slot.l+.531;
-    const lane=city.roads.some(([a,b])=>lineGap(x+dx*v,z+dz*v,a,b)<.65);
+    const lane=city.nearRoad(x,z).some(([a,b])=>lineGap(x+dx*v,z+dz*v,a,b)<.65);
     return {id:i,rank:Math.hypot(x-city.center[0],z-city.center[1])+(lane?0:105),ok:i>1&&!slot.civic&&height(x,z)>.31&&height(x+dx*v,z+dz*v)>.22}
  }).filter(o=>o.ok).sort((a,b)=>a.rank-b.rank).reduce((chosen,o)=>{
     const p=city.homes[o.id].p;
@@ -60,16 +74,18 @@ function landDetails(d,city){
     return chosen
  },[]);
  for(let j=0;j<city.homes.length;j++){
-    const {p,w,l,front:f}=city.homes[j],x=p[0],z=p[1];
+    const {p,w,l,front:f,c=city.c,s=city.s}=city.homes[j],x=p[0],z=p[1];
     const y=height(x,z);if(y<.2)continue;
     const e=city.homes[j].civic||d.id===48&&j===0,base=y+.043,H=e?1.52:.877+.131*rnd()+(d.settled&&rnd()<.061?.57:0);
     const tone=walls[Math.floor(rnd()*walls.length)],red=e?roofs[1]:roofs[j%roofs.length];
-    const add=(u,v,a,b,k,h,c,t=0)=>box(p,u,v,a,b,k,h,c,city.c,city.s,t);
-    const pt=(u,dy,v)=>[x+city.c*u-city.s*v,base+dy,z+city.s*u+city.c*v];
+    const add=(u,v,a,b,k,h,color,t=0)=>box(p,u,v,a,b,k,h,color,c,s,t);
+    const pt=(u,dy,v)=>[x+c*u-s*v,base+dy,z+s*u+c*v];
     const fill=(u,v,a,b,h,k,col,code=0)=>face(pt(u-a,h,v),pt(u+a,h,v),pt(u+a,k,v),pt(u-a,k,v),col,code);
     add(0,0,w+.017,l+.018,base-.61,.674,rock);
     add(0,0,w,l,base+.05,H-.05,e?white:tone,.2);
+    const fine=facade(x,z);
     for(const side of [1,-1]){
+       m=fine;
        const zf=l*side;
        fill(0,zf+side*.009,w,0,.04,.137,ocean);
        fill(-w*.36,zf+side*.011,.119,0,.053,.549,wood);
@@ -81,12 +97,14 @@ function landDetails(d,city){
           const h=.237+n*.55;
           face(pt(X,h,-l*.357),pt(X,h,l*.357),pt(X,h+.266,l*.357),pt(X,h+.266,-l*.357),slate,-1);
        }
+       m=shell;
        const y1=H-.024,top=H+.32;
        const t=(u,h,v)=>pt(u,h,v*side);
        face(t(-w-.1,y1,l+.11),t(w+.1,y1,l+.11),t(w*.78,top,0),t(-w*.78,top,0),red,.54);
        face(pt((w+.1)*side,y1,l+.11),pt((w+.1)*side,y1,-l-.11),pt(w*.78*side,top,.002),pt(w*.78*side,top,.0),red,.54);
        fill(0,(l+.111)*side,w+.10,0,y1-.035,y1+.013,white)
     }
+    m=fine;
     const activeShop=mainStalls.some(a=>a.id===j);
     const retail=activeShop||d.settled&&!e&&j%(d.id===1?8:15)===4;
     if(e){
@@ -99,7 +117,7 @@ function landDetails(d,city){
     }
     if(retail){
        if(activeShop){
-          const dx=-city.s*f,dz=city.c*f;
+          const dx=-s*f,dz=c*f;
           local3.shops.push({p:[x+dx*l,z+dz*l],dx,dz,base,w,index:j});
        }
        const stripe=(j%3)?[.769,.087,.023]:[.01,.392,.401],counter=(l+.129)*f;
@@ -121,12 +139,13 @@ function landDetails(d,city){
        add(-w*.32,v+.157*f,.177,.094,base-.15,.161,white);
        for(const side of [1,-1])add(w*.79*side,v+.07*f,.021,.021,base-.19,.93,white)
     }
+    m=shell;
     if(e||j===1&&d.settled){
        const q=pt(-w*.7,H+.04,l*.62);pole(q[0],q[2],base+H,base+H+.98,.017,white);
        for(let n=0;n<2;n++)box([q[0],q[2]],.19,0,.19,.009,base+H+.72+n*.126,.126,n?[.89,.019,.018]:white,1,0);
        if(e&&d.id===48)civic=p
     }
-    blocks.push({p,w:w+.038,l:l+.038});lots.push(p)
+    blocks.push({p,c,s,w:w+.038,l:l+.038});lots.push(p)
  }
  if(d.settled){
     let prev=null;
@@ -147,38 +166,54 @@ function landDetails(d,city){
              A=B
           }
        }
-       prev=[...p,h];blocks.push({p,w:.04,l:.04})
+       lamps.push(p);prev=[...p,h];blocks.push({p,w:.04,l:.04})
     }
  }
- const dock=(link,w,isLink)=>{
-    const [a,b]=link,L=Math.hypot(b[0]-a[0],b[1]-a[1]),c=(b[0]-a[0])/L,s=(b[1]-a[1])/L;
-    const steps=Math.ceil(L/.40),t=L/steps;
-    const h=u=>isLink?.76+1.08*Math.pow(Math.sin(u/L*Math.PI),4):.82;
-    for(let j=0;j<steps;j++){
-       const y=h((j+.5)*t),v=(j+.5)*t;
-       box(a,v,0,t*.506,w,y-.126,.126,j%2?[.54,.335,.167]:[.483,.287,.15],c,s);
-       for(const side of [-1,1]){
-          if(j%3===0){
-             const X=a[0]+v*c-side*w*s,Z=a[1]+v*s+side*w*c;
-             pole(X,Z,Math.min(-.46,height(X,Z)-.16),y+.39,.046,white,.034,5)
+ for(const [a,b,w] of city.roads)road(a,b,w);
+ function dock(row,w,bridge=false){
+    const parts=legs(row),length=parts.reduce((n,[a,b])=>n+Math.hypot(b[0]-a[0],b[1]-a[1]),0);
+    const arch=bridge&&(d.id===1||d.id===94);
+    let start=0;
+    for(const [a,b] of parts){
+       const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.01)continue;
+       const c=(b[0]-a[0])/L,s=(b[1]-a[1])/L,offset=start;
+       const steps=Math.ceil(L/.40),t=L/steps;
+       const h=u=>arch?.84+2.25*Math.pow(Math.sin((offset+u)/length*Math.PI),9):.84;
+       for(let j=0;j<steps;j++){
+          const v=(j+.5)*t,y=h(v),stone=bridge&&!arch;
+          const post=Math.min(Math.floor((steps-1)/12),Math.round(j/12))*12;
+          const light=Math.exp(-((j-post)**2)*.091);
+          box(a,v,0,t*.51,w,stone?-1:y-.126,stone?1+y:.126,stone?rock:j%2?[.54,.335,.167]:[.483,.287,.15],c,s,0,light);
+          for(const side of [-1,1]){
+             if(j%3===0){
+                const X=a[0]+v*c-side*w*s,Z=a[1]+v*s+side*w*c;
+                pole(X,Z,stone?y:Math.min(-.46,height(X,Z)-.16),y+.39,.046,white,.034,5);
+                if(j%12===0&&side===(Math.floor(j/12)%2?1:-1)){
+                   pole(X,Z,y+.26,y+1.72,.029,slate,.022,5);
+                   box([X,Z],0,0,.072,.072,y+1.65,.156,[.94,.78,.53],c,s,-2);
+                   box([X,Z],0,0,.103,.103,y+1.806,.046,slate,c,s)
+                }
+             }
+             if(bridge||j<steps*.75)box(a,v,side*w,t*.56,.026,y+.32,.045,arch?[.85,.147,.055]:white,c,s);
+             if(arch)box(a,v,side*w,t*.56,.068,y-.24,.15,[.68,.085,.025],c,s)
           }
-          if(isLink||j<steps*.75)box(a,v,side*w,t*.56,.026,y+.32,.045,isLink?[.85,.147,.055]:white,c,s)
        }
+       decks.push({a,b,w,L,h,c,s,bridge});
+       start+=L
     }
-    decks.push({a,b,w,L,h,c,s})
- };
- if(city.pier){
-    dock(city.pier,.478,false);
-    const a=decks[0];
-    for(const side of [-1,1]){
-       box(a.a,2.01,side*.675,.061,.055,-.55,2.65,white,a.c,a.s);
-       box(a.a,2.01,side*.675,.084,.084,.51,.57,ocean,a.c,a.s);
-       box(a.a,2.01,side*.675,.083,.087,1.87,.13,ocean,a.c,a.s);
-    }
-    harbor(a,place(d))
  }
- if(city.bridge)dock(city.bridge,.42,true);
- let monument=null;
+ if(city.pier){
+    for(const row of city.piers)dock(row,.478);
+    const a=decks[0],gate=Math.min(2.01,a.L*.43);
+    for(const side of [-1,1]){
+       box(a.a,gate,side*.675,.061,.055,-.55,2.65,white,a.c,a.s);
+       box(a.a,gate,side*.675,.084,.084,.51,.57,ocean,a.c,a.s);
+       box(a.a,gate,side*.675,.083,.087,1.87,.13,ocean,a.c,a.s);
+    }
+    harbor(a,place(d),gate)
+ }
+ if(city.bridge)dock(city.bridge,d.id===40||d.id===61?.69:.46,true);
+ let monument=localLandmarks(d,city,blocks);
  if([39,30,73].includes(d.id)){
     const p=city.center,[x,z]=p,y=height(x,z);
     monument=p;
@@ -203,13 +238,29 @@ function landDetails(d,city){
     }
  }
  local3.town=city;local3.blocks=blocks;local3.lots=lots;local3.roads=pathways;local3.decks=decks;local3.monument=monument||civic;
- const detail=m.mesh('FOLIAGE',T.DoubleSide);landscape.push(detail);local3.buildings=detail;
+ const detail=shell.mesh('FOLIAGE',T.DoubleSide);landscape.push(detail);local3.buildings=detail;
+ local3.facades=[];
+ for(const batch of tiles.values()){
+    const tile=batch.mesh('FOLIAGE',T.DoubleSide);
+    tile.visible=false;landscape.push(tile);local3.facades.push(tile)
+ }
+}
+function updateFacades(){
+ for(const tile of local3.facades||[]){
+    const bounds=tile.geometry.boundingSphere;
+    const distance=view.position.distanceTo(bounds.center)-bounds.radius;
+    const visible=!trip?.sub&&distance<(detail?70:47)+(tile.visible?15:0);
+    // Free GPU buffers on exit. Three.js reuploads the typed arrays on demand.
+    if(!visible&&tile.visible)tile.geometry.dispose();
+    tile.visible=visible
+ }
 }
 function blockedLand(x,z,pad=.121){
  const t=local3.town;
  for(const o of local3.blocks){
    const u=x-o.p[0],v=z-o.p[1];if(Math.abs(u)>3||Math.abs(v)>3)continue;
-   if(Math.abs(u*t.c+v*t.s)<o.w+pad&&Math.abs(-u*t.s+v*t.c)<o.l+pad)return true
+   const c=o.c??t.c,s=o.s??t.s;
+   if(Math.abs(u*c+v*s)<o.w+pad&&Math.abs(-u*s+v*c)<o.l+pad)return true
  }
  return false
 }

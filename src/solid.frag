@@ -27,6 +27,9 @@ void main(){
     sand=mix(sand,vec3(.067,.114,.061),veg);
     float cover=smoothstep(.86,2.98,-vInfo.y+.94*(fine-.35));
     sand=mix(sand,vec3(.124,.209,.049)*(.61+open),cover);
+    sand=mix(sand,vec3(.89,.79,.57)*(.81+.31*fine),vTint.r);
+    sand=mix(sand,vec3(.103,.134,.06)*(.77+.46*open),vTint.g);
+    sand=mix(sand,vec3(.23,.28,.15)*(.53+fine),vTint.b);
     sand*=1.-.28*exp(-abs(vPos.y)*4.);
     float illumination=(.44+.67*max(dot(n,sun),0.));
     float oc=shadowAt(vPos+vec3(0.,.025,0.));
@@ -54,9 +57,11 @@ void main(){
     }
     if(leaves>.8)surface*=.84+.45*texture2D(coast,(vPos.xz+vPos.y*.42)*1.8).b;
     col=surface*(sky*(.76+.32*n.y)+sunlight*(.043+.79*lam*oc));
+    float lamps=max(1.-daytime,amber*.83);
+    col+=max(vInfo.y-1.,0.)*lamps*vTint*vec3(.57,.313,.102);
     if(leaves< -4.5)col=pow(texture2D(stallSign,vUv).rgb,vec3(2.2))*(sky+vec3(.49)+sunlight*(.34+.27*lam*oc));
     else if(leaves< -3.)col=pow(texture2D(jettyLetter,vUv).rgb,vec3(2.2))*(sky+vec3(.22)+sunlight*(.40+.40*lam*oc));
-    else if(leaves< -1.95)col+=vec3(3.54,2.33,1.04)*(1.-daytime);
+    else if(leaves< -1.95)col+=vec3(2.71,1.12,.24)*lamps;
     else if(leaves<-.9)col+=vec3(.88,.46,.108)*(1.-daytime)*(.18+step(.4,fract(vPos.x*.088+vPos.z*.092))*.41);
   #endif
   #ifdef BOAT
@@ -81,7 +86,7 @@ void main(){
     float cloth=1.+.05*sin(vPos.y*104.);
     col=vTint*cloth*(sky*1.27+sunlight*(.13+.74*sat(dot(n,sun))*shadowAt(vPos+vec3(0,.035,0))));
   #endif
-  #ifdef WILDLIFE
+  #if defined(WILDLIFE) || defined(CLOWN)
     float l=.50+.57*abs(dot(n,sun))+.15*n.y;
     float grain=.85+.34*texture2D(coast,vPos.xz*.76+vPos.y*.352).b;
     float rim=pow(1.-abs(clamp(dot(n,ray),-1.,1.)),3.);

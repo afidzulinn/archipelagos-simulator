@@ -1,5 +1,5 @@
 let mapRender,mapScene,mapCamera,mapU,mapContext,ink,mapActive=false,focusField=null,fineTimer=null,lastPreview=-99,clicked=null;
-const mapState={x:0,z:0,k:8,minK:4,maxK:3200,show:true,freeze:false,classic:false,measure:false,pins:[],hover:null,line:true,grid:true,contours:true,fly:null,manual:false,labels:true};
+const mapState={x:0,z:0,k:8,minK:4,maxK:3200,show:true,freeze:false,classic:false,measure:false,pins:[],hover:null,line:true,grid:true,contours:true,depth:false,ports:false,landmarks:false,journey:true,fly:null,manual:false,labels:true};
 let mapNeedsPaint=true,mapDevice=1,labelHits=[],navKeyboard=-1;
 const mobileMap=()=>innerWidth<=700||innerHeight<=555,compact=()=>innerWidth<=700&&innerHeight>555;
 const pxAt=(x,z)=>[(x-mapState.x)*mapState.k+innerWidth*.5,(z-mapState.z)*mapState.k+innerHeight*.5];
@@ -80,7 +80,7 @@ function drawSea(){
   if(!mapRender)return;
   mapU.focus.value.set(s.x,s.z);
   mapU.windowKm.value.set(innerWidth/s.k,innerHeight/s.k);
-  mapU.time.value=clock;mapU.contours.value=s.contours;mapU.classic.value=s.classic;
+  mapU.showDepth.value=s.depth;mapU.time.value=clock;mapU.contours.value=s.contours;mapU.classic.value=s.classic;
   mapRender.render(mapScene,mapCamera)
 }
 function mapTick(now,dt){
@@ -182,10 +182,15 @@ function paintInk(){
     }
   }
   if(active)plotInfrastructure(g,chosen,k);
+  if(k>150)for(const i of isles){
+    if(active&&i===chosen)continue;
+    if(i.box.r>=x0&&i.box.b>=z0&&i.box.x<=x1&&i.box.z<=z1)plotInfrastructure(g,i,k)
+  }
   if(active&&k*chosen.box.w>12){
      g.beginPath();for(const p of chosen.ring)g.lineTo(...pxAt(...p));g.closePath();g.lineWidth=2;
      g.lineJoin='round';g.strokeStyle='#ffce88';g.fillStyle='#ffdb9320';g.stroke();g.fill()
   }
+  chartExtras(g,s,boxes);
   const live=isles.filter(i=>i.settled);
   const dots=[...isles.filter(i=>!i.settled),...live];
   for(const i of dots){

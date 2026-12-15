@@ -3,7 +3,7 @@
 const census=[[1384,165070],[0,0],[0,0],[1,116],[0,0],[0,0],[0,0],[0,0],[53,6698],[2,232],[68,19709],[124,22291],[604,57574],[4,500],[0,0],[0,0],[17,2115],[0,0],[0,0],[0,0],[5,929],[6,1027],[6,1414],[0,0],[0,0],[6,1048],[15,3785],[0,0],[2,381],[14,1341],[2,454],[3,575],[0,0],[5,536],[0,0],[0,0],[0,0],[4,594],[81,7114],[418,45279],[19,3308],[429,46342],[0,0],[3,386],[0,0],[0,0],[0,0],[492,67440],[0,0],[0,0],[13,1581],[8,2109],[0,0],[0,0],[144,14057],[1,203],[0,0],[0,0],[1,243],[0,0],[1253,124066],[830,81319],[0,0],[5,789],[0,0],[3,354],[0,0],[0,0],[0,0],[0,0],[1,138],[0,0],[9,417],[8,915],[1,38],[0,0],[0,0],[3,351],[1,139],[6,661],[3,153],[0,0],[1,101],[10,2757],[2,687],[2,489],[0,0],[0,0],[6,1119],[0,0],[0,0],[49,6918],[747,65709],[11,1594],[39,4089],[1,50],[0,0],[0,0],[0,0],[1,52],[3,382],[2,133],[22,5343],[6,981],[0,0],[4,846],[0,0],[1,83],[1,44],[0,0]];
 const jettyPoints=geoExtra.jetties;
 const wardCoordinates={"1":[106.49906560884284,-5.798666537283355],"13":[106.58379542603814,-5.927396864036517],"40":[106.57822163952837,-5.652480480991292],"61":[106.57155423952842,-5.653233274493168],"62":[106.60313130884235,-5.74104396901335],"93":[106.7063374935009,-5.978529125369738]};
-const featureNames={...geoExtra.features,1:'Jembatan Cinta',94:'Jembatan Cinta',39:'Mercusuar Sebira',30:'Mercusuar Damar',73:'Benteng Martello',48:'Pusat pemerintahan',102:'Suaka burung',65:'Cagar alam',11:'Fasilitas lepas pantai',17:'Kawasan bersejarah',85:'Kawasan bersejarah',95:'Kawasan bersejarah',42:'Pantai & kampung',62:'Kampung pesisir'};
+const featureNames={...geoExtra.features,40:'Tanggul Harapan–Kelapa',61:'Tanggul Harapan–Kelapa',1:'Jembatan Cinta',94:'Jembatan Cinta',39:'Mercusuar Sebira',30:'Mercusuar Damar',73:'Benteng Martello',48:'Pusat pemerintahan',102:'Suaka burung',65:'Cagar alam',11:'Fasilitas lepas pantai',17:'Reruntuhan Onrust',85:'Cipir / Kahyangan',95:'Benteng Bidadari',42:'Pantai & kampung',62:'Kampung pesisir'};
 const tagFor=i=>featureNames[i.id]||(i.settled?'Pulau permukiman':census[i.id-1][0]?'Pesisir & bangunan':'Pesisir alami');
 const TAU=2*Math.PI;
 function metrical(i,p){return [(p[0]-i.box.mx)*UNIT,(p[1]-i.box.mz)*UNIT]}
@@ -27,6 +27,7 @@ function streetPlan(i){
  const [uc,vc]=from(...mid);
  const step=clamp(Math.sqrt(sqm/(count||1))*.155,1.38,2.55);
  const docks=jettyPoints[i.id],port=docks?metrical(i,project(...docks)):null;
+ const data=islandDetail[i.id]||{},poi=islandPOIs(i);
  const homes=[],roads=[],candidates=[],spine=[];
  function sections(u){
     const a=[];
@@ -39,7 +40,7 @@ function streetPlan(i){
     return wide
  }
  const k0=Math.ceil((boundsP.x-uc)/step),k1=Math.floor((boundsP.r-uc)/step);
- if(count){
+ if(count&&!data.main){
     for(let k=k0;k<=k1;k++){
        const u=uc+k*step,E=sections(u),A=sections(u-step*.41),B=sections(u+step*.41);
        if(!E||!A||!B)continue;
@@ -66,6 +67,7 @@ function streetPlan(i){
     candidates.sort((a,b)=>a.pri-b.pri);
 
  }
+ if(data.main)mappedStreets(data,roads,spine,from,step);
  const main=spine.length?spine.reduce((a,b)=>Math.abs(a.u-uc)<Math.abs(b.u-uc)?a:b):null;
  let center=main?to(main.u,main.v):mid;
  if([30,39,73].includes(i.id)){
@@ -73,7 +75,9 @@ function streetPlan(i){
    if(wide)center=to(wide.u,wide.v)
  }
  let pier=null;
- if(port){
+ const piers=(data.pier||[]).map(row=>row.map(islandMetres));
+ if(piers.length)pier=[piers[0][0],piers[0].at(-1)];
+ else if(port){
    const a=nearestPoint(port,ring),e=a;
    let z0=-1,dx=1,dz=0;
    for(let j=0;j<32;j++){
@@ -86,35 +90,33 @@ function streetPlan(i){
    }
    pier=[[a[0]-dx*1.5,a[1]-dz*1.5],[a[0]+dx*5.9,a[1]+dz*5.9]]
  }
- let bridge=null;
- if(i.id===1||i.id===94){
-    const other=getIsle(i.id===1?94:1);
-    let best=Infinity;
-    for(const a of ring)for(const p of other.ring){
-       const b=metrical(i,p),d=(a[0]-b[0])**2+(a[1]-b[1])**2;
-       if(d<best){best=d;bridge=[a,b]}
-    }
- }
- const clearRadius=i.id===73?2.65:[39,30].includes(i.id)?2.15:0;
- if(pier){
+ if(pier&&!piers.length)piers.push(pier);
+ const bridge=data.link?.map(islandMetres)||null;
+ const clearRadius=historic[i.id]?2.65:[39,30].includes(i.id)?2.15:0;
+ if(pier&&!data.roads){
     const j=spine.slice().sort((a,b)=>Math.hypot(...to(a.u,a.v).map((v,k)=>v-pier[0][k]))-Math.hypot(...to(b.u,b.v).map((v,k)=>v-pier[0][k])))[0];
     if(j)roads.push([pier[0],to(j.u,j.v),.62])
  }
- homes.length=0;
+ const nearRoad=roadIndex(roads);
+ const plazas=poi.filter(p=>p.type==='mosque'||p.type==='turtle');
+ const pierLegs=piers.flatMap(legs);
+ const mapped=mappedHomes(data.houses,nearRoad);
+ const parcels=mapped.length?mapped:candidates;
  const cap=Math.min(count,Math.max(1,Math.ceil(i.ha*19)));
- for(const o of candidates){
+ for(const o of parcels){
     const [x,z]=o.p;
     if(clearRadius&&Math.hypot(x-center[0],z-center[1])<clearRadius+Math.hypot(o.l,o.w))continue;
-    if(roads.some(([a,b,w])=>lineGap(x,z,a,b)<Math.max(o.w,o.l)+.49*w+.047))continue;
-    if(pier&&lineGap(x,z,...pier)<Math.hypot(o.w,o.l)+.46)continue;
-    homes.push(o);if(homes.length>=cap)break
+    if(plazas.some(a=>Math.hypot(a.p[0]-x,a.p[1]-z)<Math.max(o.w,o.l)+1.07))continue;
+    if(!o.mapped&&nearRoad(x,z).some(([a,b,w])=>lineGap(x,z,a,b)<Math.max(o.w,o.l)+.49*w+.047))continue;
+    if(pierLegs.some(([a,b])=>lineGap(x,z,a,b)<Math.hypot(o.w,o.l)+.46))continue;
+    homes.push(o);if(!o.mapped&&homes.length>=cap)break
  }
  const wardRef=wardCoordinates[i.id]?metrical(i,project(...wardCoordinates[i.id])):null;
  if(wardRef&&homes.length){
    const delta=p=>Math.hypot(p[0]-wardRef[0],p[1]-wardRef[1]);
    const civic=homes.reduce((a,b)=>delta(a.p)<delta(b.p)?a:b);civic.civic=true
  }
- return i.town={wardRef,clearRadius,count,sqm,ring,center,to,from,c,s,step,homes,roads,port,pier,bridge,spine,mid}
+ return i.town={wardRef,clearRadius,count,sqm,ring,center,to,from,c,s,step,homes,roads,nearRoad,port,pier,piers,bridge,spine,mid,poi}
 }
 function drawPennant(ctx,x,y,s){
  ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.lineJoin='round';ctx.lineCap='round';
@@ -123,8 +125,8 @@ function drawPennant(ctx,x,y,s){
  ctx.beginPath();ctx.moveTo(0,-18);ctx.lineTo(15,-13);ctx.lineTo(0,-8);ctx.closePath();ctx.lineWidth=1.5;ctx.strokeStyle='#0a3c51';ctx.fillStyle='#ffca46';ctx.fill();ctx.stroke();ctx.restore()
 }
 function plotInfrastructure(ctx,i,scale){
- const city=streetPlan(i),px=p=>pxAt(...geographic(i,p));
  if(scale<16)return;
+ const city=streetPlan(i),px=p=>pxAt(...geographic(i,p));
  ctx.save();
  if(scale>115){
     for(const [a,b,w] of city.roads)path(ctx,[px(a),px(b)],'#efdca4bc',clamp(w*scale/UNIT,.88,14));
@@ -132,7 +134,7 @@ function plotInfrastructure(ctx,i,scale){
     for(let j=0;j<city.homes.length;j++){
        const h=city.homes[j],[x,y]=px(h.p);
        if(x< -10||x>innerWidth+10||y< -10||y>innerHeight+10)continue;
-       ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(s,c));
+       ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(h.s??s,h.c??c));
        ctx.fillStyle=['#dc925f','#edcc96','#af7152','#8cb7b1','#b1afa4'][j%5];
        ctx.shadowColor='#08151ca0';ctx.shadowOffsetY=1.5;ctx.shadowBlur=1.2;
        ctx.fillRect(-h.w*k,-h.l*k,2*h.w*k,2*h.l*k);ctx.restore()
@@ -142,11 +144,6 @@ function plotInfrastructure(ctx,i,scale){
    drawPennant(ctx,...px(city.wardRef),1);
  }
  if(city.bridge){path(ctx,city.bridge.map(px),'#593c33',3.6);path(ctx,city.bridge.map(px),'#ffbd7b',1.8)}
- if(city.pier&&scale>=36){
-   path(ctx,city.pier.map(px),'#eed8af',Math.max(1,scale*.006));
-   const [x,y]=px(city.pier[1]);
-   circle(ctx,x,y,9,'#eafaff','#174055',1.5);
-   ctx.save();ctx.translate(x,y);ctx.scale(.54,.54);ctx.translate(-12,-12);ctx.strokeStyle='#173449';ctx.lineWidth=2.25;ctx.stroke(new Path2D(anchorPath));ctx.restore()
- }
+ if(mapState.ports&&scale>=36)for(const row of city.piers)path(ctx,row.map(px),'#eed8af',Math.max(1,scale*.006));
  ctx.restore()
 }

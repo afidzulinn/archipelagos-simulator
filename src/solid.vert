@@ -50,6 +50,11 @@ void main(){
   #endif
 #endif
 
+  #ifdef CLOWN
+   float phase=tm*2.1+instanceMatrix[3].x*1.62+instanceMatrix[3].z;
+   shaped.z+=.036*sin(phase*6.+position.x*11.)*(1.-smoothstep(-.2,.1,position.x));
+   shaped.xy+=vec2(.31*sin(phase),.081*cos(phase*1.38));
+  #endif
   #ifdef WILDLIFE
    float code=abs(info.y);
    if(code>.5&&code<2.5){

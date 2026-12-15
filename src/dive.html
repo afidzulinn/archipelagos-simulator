@@ -5,6 +5,8 @@
     <div><small id="walkType"></small><h2 id="walkTitle"></h2></div></div>
    <div class="tripTools">
     <button id="tripSpecies" class="dockBtn" title="Ikan di sini" aria-label="Ikan di sini" data-ico="fish"></button>
+    <button class="dockBtn" data-audio></button>
+    <button id="tripWeather" class="dockBtn" data-ico="sky" title="Ganti cuaca" aria-label="Ganti cuaca"></button>
     <button id="tripSun" class="dockBtn" title="Ganti waktu" aria-label="Ganti waktu" data-ico="sun"></button>
     <button id="tripShot" class="dockBtn" data-ico="shot" title="Simpan foto" aria-label="Simpan foto"></button>
     <button id="tripInfo" class="dockBtn" data-ico="info" title="Cara bermain" aria-label="Cara bermain"></button>
@@ -15,6 +17,7 @@
  <div id="miniDock">
     <button id="miniTap" title="Ketuk peta untuk pindah posisi" aria-label="Pindah posisi di peta mini"><canvas id="compassMap" width="344" height="344"></canvas></button>
     <div id="nearTag"></div>
+    <button id="toPlace" class="dockBtn" title="Kunjungi tempat penting berikutnya" hidden><i data-ico="pin"></i>Lokasi</button>
  </div>
  <div id="tripFoot">
     <div id="villageActions" class="strip" hidden>
@@ -51,7 +54,7 @@
     <p id="story"></p>
     <div id="seaManual"><p><strong>Kemudikan speedboat</strong><br>W dan S untuk maju atau mundur. A dan D untuk berbelok. Tahan Shift atau Turbo untuk mempercepat dan Spasi atau Rem untuk berhenti. Gunakan tuas di layar sentuh. Seret layar untuk melihat sekeliling.</p><p><strong>Rute dan dermaga</strong><br>Pilih tujuan di bagian atas. Ketuk radar untuk memperbesar rute. Pilih Otomatis untuk mengikuti jalur atau ambil alih dengan kemudi. Dalam jarak 122 m dari pantai, pilih Sandar atau ikon selam.</p></div><div id="landManual"><p><strong>Jalan dan berenang</strong><br>Gunakan WASD, tombol panah, atau tuas sentuh. Tahan Shift untuk berlari. Di pulau berpenghuni, pilih Sepeda atau tekan B, lalu A / D untuk berbelok. Pilih Warung untuk memesan makanan. Dekati seseorang dan tekan Sapa untuk menyapa. Seret layar untuk melihat sekeliling.</p>
     <p><strong>Menyelam</strong><br>Pilih Terumbu untuk langsung menyelam. Tekan Q untuk turun dan E atau Spasi untuk naik. Arah pandang menentukan arah berenang. Pilih Terumbu lagi untuk berpindah ke gugus berikutnya.</p><p><strong>Tabung udara dan satwa</strong><br>Udara berkurang lebih cepat saat berenang dan di kedalaman. Jarak dan waktu penggunaan tabung disimulasikan untuk permainan. Naik ke permukaan untuk mengisi ulang. Saat tabung kosong permainan otomatis membawamu ke permukaan. Pilih Kapal karam (K) atau ketuk penanda jingga berbentuk berlian. Pilih Amati satwa (X) untuk bergantian mengikuti penyu, hiu karang, dan pari. Seret layar untuk kembali ke kamera bebas.</p>
-    <p><strong>Pindah lokasi</strong><br>Ketuk peta mini untuk berpindah. Segitiga putih menunjukkan arah pandang. Lingkaran biru menandai terumbu dan titik jingga menandai daratan. Tekan P untuk mengambil foto dan Esc untuk kembali.</p>
+    <p><strong>Pindah lokasi</strong><br>Ketuk peta mini untuk berpindah. Jika tersedia, ketuk Lokasi di bawah peta mini untuk mengunjungi tempat penting satu per satu. Ikon pengeras suara mengaktifkan atau membisukan audio. Ikon awan mengganti cuaca. Segitiga putih menunjukkan arah pandang. Lingkaran biru menandai terumbu dan titik jingga menandai daratan. Tekan P untuk mengambil foto dan Esc untuk kembali.</p>
     </div><small>Lokasi kapal karam, satwa, permukiman, kedalaman, terumbu dan skala gerak adalah ilustrasi. Detail dan sumber data ada di menu informasi peta.</small>
  </aside></div>
 </section>

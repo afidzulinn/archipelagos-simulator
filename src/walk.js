@@ -34,26 +34,28 @@ function safePoint(x,z,land=false){
 }
 function startTrip(mode){
  if(noMapGPU)return;
- if(atlasMode)openWorld();
+ if(atlasMode)openWorld(mode);
  if(paused)pause();if(photoMode)clean();
  showPanel(false);tween=null;controls.enabled=false;
  controls.enableDamping=false;controls.update();controls.enableDamping=true;
  trip={air:100,follow:-1,since:0,emergency:false,x:0,z:0,y:0,heading:0,pitch:0,spot:0,sub:false,vx:0,vz:0,vy:0,time:0,phase:0,mode:'',eye:view.position.clone(),target:controls.target.clone(),wave:U.waveSize.value,glass:U.clarity.value};
- U.waveSize.value=Math.min(.81,trip.wave);
+ U.waveSize.value=Math.min(1.32,trip.wave);recordVisit(chosen);
  document.body.classList.add('walking');$('ui').hidden=true;$('tripHud').hidden=false;
- $('walkTitle').textContent=place(chosen);$('tripShot').title='Simpan foto (P)';$('placeStory').textContent=place(chosen);
- $('middleName').textContent=local3.town.bridge?'Jembatan':local3.monument?(chosen.id===73?'Benteng':chosen.id===48?'Pusat':'Mercusuar'):chosen.settled?'Kampung':'Daratan';
+ $('walkTitle').textContent=innerWidth<450&&chosen.name?chosen.name:place(chosen);$('tripShot').title='Simpan foto (P)';$('placeStory').textContent=place(chosen);
+ $('middleName').textContent=local3.town.bridge?([40,61].includes(chosen.id)?'Tanggul':'Jembatan'):local3.monument?(historic[chosen.id]?'Sejarah':chosen.id===48?'Pusat':'Mercusuar'):chosen.settled?'Kampung':'Daratan';
  const city=local3.town;
- $('story').textContent=tagFor(chosen)+' · '+city.count.toLocaleString('id-ID')+' jejak bangunan terdeteksi. '+(city.pier?'Titik dermaga menjadi acuan sisi kedatangan. ':'')+(city.wardRef?'Bendera kuning pada peta menunjukkan titik acuan Kelurahan Pulau '+chosen.ward+' dari JDIH Jakarta. ':'')+(chosen.id===1||chosen.id===94?'Jembatan Cinta menghubungkan Tidung Besar dan Tidung Kecil. ':chosen.id===48?'Pulau Pramuka merupakan pusat pemerintahan kabupaten. ':'')+'Denah jalan dan rumah dibuat untuk simulasi.';
+ $('toPlace').hidden=!local3.places?.length;
+ $('story').textContent=tagFor(chosen)+' · '+city.count.toLocaleString('id-ID')+' jejak bangunan terdeteksi. '+(city.pier?'Titik dermaga menjadi acuan sisi kedatangan. ':'')+(city.wardRef?'Bendera kuning pada peta menunjukkan titik acuan Kelurahan Pulau '+chosen.ward+' dari JDIH Jakarta. ':'')+(city.bridge?tagFor(chosen)+' menghubungkan pulau ini dengan '+place(getIsle(islandDetail[chosen.id].to))+'. ':chosen.id===48?'Pulau Pramuka merupakan pusat pemerintahan kabupaten. ':'')+'Jalan dan bangunan mengacu pada data OSM yang tersedia. Bentuk dan ukuran objek disesuaikan untuk simulasi.';
  setResolution(true);sizeTrip();moveTo(mode);warmup=2;last=0;mirrorNeeded=dirty=true;
  $('scene').focus()
 }
 function endTrip(back=true){
  if(!trip)return;
- setRide(false);stopBoat();$('tripNote').hidden=true;const e=trip;clearMovement();trip=null;
+ setRide(false);stopBoat();saveExploration();$('tripNote').hidden=true;const e=trip;clearMovement();trip=null;
  if(garden)garden.visible=false;
  U.waveSize.value=e.wave;U.clarity.value=e.glass;
  document.body.classList.remove('walking','submersed');$('tripHud').hidden=true;$('tripManual').hidden=true;$('ui').hidden=false;
+ if(!back&&!local3)loadIsland(false);
  view.position.copy(e.eye);controls.target.copy(e.target);controls.enabled=true;setResolution(true);frameIsland();controls.update();
  dirty=mirrorNeeded=true;warmup=2;
  if(back)backToMap();else $('scene').focus()
@@ -75,11 +77,11 @@ function moveTo(mode){
  }else{
     let p=local3.landing,q=ct.center;
     if(mode==='shore'){
-       if(ct.pier){p=ct.pier[1];q=ct.pier[0]}
+       if(ct.pier){p=ct.pier[1];q=ct.piers[0].at(-2)}
        else if(local3.shoreLook)q=local3.shoreLook;
        else if(Math.hypot(...p.map((x,i)=>x-q[i]))<1.4)q=ct.ring[0];
     }else if(ct.bridge&&local3.decks.length){
-       const d=local3.decks.at(-1);p=[d.a[0]+d.c*1.15,d.a[1]+d.s*1.15];q=d.b;
+       const d=local3.decks.find(d=>d.bridge);p=[d.a[0]+d.c*1.15,d.a[1]+d.s*1.15];q=d.b;
     }else if(local3.monument&&chosen.id!==48){
        q=local3.monument;
        let best=-Infinity;
@@ -138,7 +140,7 @@ function orientTrip(dt,force=false){
    mirrorNeeded=true
  }
  if(a.riding)keepDistance();
- if(a.sub)animateReef(clock);
+ if(a.sub){animateReef(clock);logDive(a)}
  view.position.set(a.x,a.y,a.z);
  const H=a.heading,A=a.pitch;
  controls.target.set(a.x+Math.sin(H)*Math.cos(A),a.y+Math.sin(A),a.z-Math.cos(H)*Math.cos(A));
@@ -190,6 +192,28 @@ function walkFrame(dt){
  a.wet=wet;a.onDeck=dock>land&&dock>0;
  orientTrip(dt);
 }
+function visitLandmark(){
+ const a=trip;if(!a||a.emergency||cruise||a.sub||!local3.places.length)return;
+ const spots=local3.places,site=spots[a.placeIndex||0],{p,type}=site;
+ a.placeIndex=((a.placeIndex||0)+1)%spots.length;
+ const atSea=type==='villa'||type==='cage';
+ let best=-Infinity,at;
+ for(let j=0;j<32;j++)for(const d of [2.81,4.23,5.76]){
+    const angle=j*TAU/32,u=Math.sin(angle),v=Math.cos(angle);
+    const x=p[0]+d*u,z=p[1]+d*v;
+    if(Math.max(Math.abs(x),Math.abs(z))>=local3.L*.49||closeEnough(x,z))continue;
+    const h=Math.max(local3.ground(x,z),deckHeight(x,z));
+    if(h<.01&&!atSea&&type!=='beach')continue;
+    let score=(h>0?2:0)+v-.35*Math.abs(d-(type==='turtle'?2.81:4.23));
+    for(let r=1.55;r<d;r+=.24)if(closeEnough(p[0]+r*u,p[1]+r*v))score-=2;
+    if(score>best){best=score;at=[x,z,Math.max(.43,h+.605)]}
+ }
+ if(!at){boatMessage(site.name+' · Lihat penanda di peta mini');return}
+ setRide(false);a.shop=null;a.mode='free';a.follow=-1;
+ [a.x,a.z,a.y]=at;a.heading=Math.atan2(p[0]-a.x,a.z-p[1]);
+ a.pitch=type==='mosque'?.16:type==='turtle'?-.14:atSea?.044:-.09;
+ orientTrip(0,true);boatMessage(site.name,3300)
+}
 function mapJump(e){
  if(cruise){cruise.zoom=!cruise.zoom;renderRadar(cruise);return}
  if(trip.emergency)return;
@@ -216,7 +240,7 @@ function setupTrip(){
  $('tripShot').onclick=()=>{dirty=capture=true};
  $('tripSpecies').onclick=()=>showBook('here');
  $('tripSun').onclick=()=>{targetHour=timePresets[(updateSkyIcon()+1)%4][1];autoTime=false;updateTimeUI()};
- $('miniTap').onclick=mapJump;
+ $('miniTap').onclick=mapJump;$('toPlace').onclick=visitLandmark;
  const guide=on=>{clearMovement();$('tripManual').hidden=!on};
  $('tripInfo').onclick=()=>guide(true);$('closeManual').onclick=()=>guide(false);
  $('tripManual').onclick=e=>{if(e.target===$('tripManual'))guide(false)};

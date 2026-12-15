@@ -116,6 +116,7 @@ input[type=range]::-moz-range-track{height:3px;background:#ffffff38;border-radiu
 <div class="tools">
 <button id="goWalk" class="glass disc" data-ico="boots" title="Jalan kaki" aria-label="Jalan kaki"></button><button class="glass disc" id="goDive" data-ico="mask" title="Menyelam" aria-label="Menyelam"></button>
 <button id="goFish" aria-label="Mancing di pulau ini" title="Mancing"><i data-ico="hook"></i><span>Mancing</span></button>
+<button class="disc glass" data-audio></button>
 <button class="disc glass" id="shot" aria-label="Unduh foto" title="Unduh foto (P)"></button>
 <button class="disc glass" id="full" aria-label="Layar penuh" title="Layar penuh (F)"></button>
 <button class="glass settings" id="settings" aria-expanded="false" aria-controls="panel" aria-label="Pengaturan" title="Pengaturan (S)"></button>
@@ -130,7 +131,8 @@ input[type=range]::-moz-range-track{height:3px;background:#ffffff38;border-radiu
 </footer>
 <aside id="panel" hidden aria-label="Pengaturan simulasi">
 <div class="panelTitle"><h2>Pengaturan</h2><button id="close" title="Tutup (Esc)" aria-label="Tutup pengaturan"></button></div>
-<section><h3>Permukaan laut</h3><div id="waterRanges"></div></section>
+<section><h3>Cuaca dan laut</h3>
+<div class="choice"><label for="climate">Cuaca</label><select id="climate"></select></div><div id="waterRanges"></div></section>
 <section><h3>Pencahayaan</h3><div id="skyRanges"></div><label for="cycle">Siklus siang dan malam<input type="checkbox" id="cycle" class="switch"></label></section>
 <section>
 <h3>Grafis</h3>

@@ -1,15 +1,15 @@
 // All lighting calculations are in linear radiance. Store a square-root-encoded
 // 0..4 range in the intermediate buffers to stay compatible with RGBA8 hardware.
 uniform vec3 sun, sunlight;
-uniform float daytime, amber, tm, wind, waveSize, cloudiness;
+uniform float daytime, amber, tm, wind, waveSize, cloudiness, storm;
 uniform sampler2D weather, ripple, coast, mineral;
 uniform vec2 viewport;
-uniform bool mirrorPass;
+uniform bool mirrorPass,shadowsOn;
 uniform highp sampler2DShadow lightZ;
 uniform mat4 lightVP;
 uniform float sailing;
 float shadowAt(vec3 P){
-   if(sailing>.5)return 1.;
+   if(!shadowsOn)return 1.;
    vec3 q=(lightVP*vec4(P,1.)).xyz*.5+.5;
    if(max(abs(q.x-.5),abs(q.y-.5))>.496)return 1.;
    q.z-=.00073;
@@ -27,6 +27,16 @@ float hash12(vec2 p){
 vec3 encodeLight(vec3 c){return sqrt(max(vec3(0),c)*.25);}
 vec3 decodeLight(vec3 c){return 4.*c*c;}
 vec3 finish(vec3 c){
+   if(storm>.001&&cameraPosition.y>0.){
+      vec2 rainUV=gl_FragCoord.xy/viewport.y;
+      rainUV.x+=rainUV.y*.14*wind;
+      vec2 cell=rainUV*vec2(143.,9.);
+      float column=hash12(vec2(floor(cell.x),11.));
+      cell.y+=column*17.+tm*(7.+column*3.);
+      float id=hash12(floor(cell));
+      float streak=1.-smoothstep(.0,.115,abs(fract(cell.x)-.5));
+      c+=vec3(.18,.24,.26)*storm*streak*step(.76,id)*(1.-smoothstep(.0,.27,abs(fract(cell.y)-.5)))*(.32+.68*daytime);
+   }
    // Filmic curve with a soft highlight rolloff, then display transfer.
    c=max(vec3(0.),c*mix(1.32,.83,daytime)-.0016);
    vec3 t=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);
@@ -51,5 +61,7 @@ vec3 atmosphere(vec3 d){
 }
 vec3 atmosphereFog(vec3 c,vec3 ray,float r){
    float a=1.-exp(-r*mix(.0013,.00063,daytime)/(1.+abs(cameraPosition.y)*.0065));
-   return mix(c,horizon(ray),a);
+   vec3 haze=mix(horizon(ray),mix(vec3(.034,.052,.078),vec3(.31,.42,.48),daytime),storm);
+   a=1.-(1.-a)*exp(-storm*r*.0065);
+   return mix(c,haze,a);
 }

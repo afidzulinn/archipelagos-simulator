@@ -17,6 +17,25 @@ body.walking #scene:active{cursor:grabbing}
 #tripHud button,#tripManual,#joystick{pointer-events:auto;touch-action:none}
 #plankton{position:absolute;inset:0;width:100%;height:100%;display:none}
 .submersed #plankton{display:block}
+#ui .tools [data-audio][aria-pressed=true],.dockBtn[data-audio][aria-pressed=true]{color:#9bf4e0}
+#ui .brand,.walkBrand,.walkBrand>div,.fishLocale,.fishLocale>div{min-width:0}
+#walkTitle,#isleHeading,#anglerIsle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ui .tools,.tripTools,.fishToggles,#backMap,#tripBack{flex-shrink:0}
+@media(max-width:550px){
+ #tripHud .tripTools{gap:4px}
+ #tripHud .tripTools button{width:34px;height:36px}
+ #tripHud #tripShot{display:none}
+ #ui .tools{gap:4px}
+ #ui .brand{overflow:visible}
+ #ui .tools .disc,#ui .tools .settings,#ui .tools #goFish{width:34px;height:36px}
+ #tripHud .walkBrand{gap:6px}
+ #walkType{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+}
+@media(max-width:374px){
+ #tripHud .tripTools{gap:2px}
+ #tripHud .tripTools button,#ui .tools .disc,#ui .tools .settings,#ui .tools #goFish{width:31px}
+ #tripBack span,#fishExit span{display:none}
+}
 #walkHeader,.walkBrand,.tripTools,#tripFoot,#portals,#direction,#vertical{display:flex;align-items:center;gap:10px}
 #walkHeader{position:absolute;left:var(--padMap);right:var(--padMap);top:max(var(--padMap),env(safe-area-inset-top));justify-content:space-between}
 .walkBrand{gap:17px}
@@ -33,6 +52,9 @@ body.walking #scene:active{cursor:grabbing}
 #miniDock{position:absolute;bottom:var(--padMap);left:var(--padMap);text-align:center}
 #miniTap{width:clamp(128px,13vw,172px);aspect-ratio:1/1;overflow:hidden;border:2px solid #d4fffd9c;border-radius:100%;box-shadow:0 6px 24px #03192770;cursor:crosshair}
 #compassMap{width:100%;height:100%;display:block}
+#tripHud #toPlace{display:flex;margin:8px auto 0;gap:4px;height:34px;font-size:12px;padding:0 10px}
+#tripHud #toPlace svg{width:16px}
+.sailing #tripHud #toPlace,.submersed #tripHud #toPlace{display:none}
 #nearTag{font-size:12px;color:#effffc;font-weight:620;margin-top:8px}
 #tripFoot{position:absolute;bottom:max(var(--padMap),env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);flex-direction:column;gap:13px}
 #moveHelp{font-size:12.5px;font-weight:550;white-space:pre-wrap;text-align:center}

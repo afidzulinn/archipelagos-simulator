@@ -28,8 +28,8 @@ const U=Object.fromEntries(Object.entries({
    viewport:v2(1,1),clipPlanes:v2(near,far),heading:v2(0,-1),waves:waveTable,
    invProjection:new T.Matrix4(),mirrorVP:new T.Matrix4(),mirrorPass:false,useMirror:true,
    rain:Array.from({length:4},()=>v3(0,0,-30)),rainActive:false,finalColor:null,
-   lightZ:null,lightVP:new T.Matrix4(),atlas:null,beach:null,weather:null,ripple:null,coast:null,mineral:null,
-   background:null,sceneZ:null,reflected:null,cloudiness:.85,
+   lightZ:null,shadowsOn:false,lightVP:new T.Matrix4(),atlas:null,beach:null,weather:null,ripple:null,coast:null,mineral:null,
+   background:null,sceneZ:null,reflected:null,cloudiness:.85,storm:0,
    sun:v3(),sunlight:v3(),daytime:1,amber:.5
 }).map(([k,value])=>[k,{value}]));
 const coasts=[];
@@ -58,7 +58,7 @@ function setSun(h){
    const radius=Math.sqrt(Math.max(.001,1-y*y));
    U.sun.value.set(Math.sin(az)*radius,y,-Math.cos(az)*radius);
    U.daytime.value=day;U.amber.value=dusk;
-   U.sunlight.value.set(lerp(.066,1.46+.69*dusk,day),lerp(.11,1.39-.50*dusk,day),lerp(.213,1.24-1.094*dusk,day));
+   U.sunlight.value.set(lerp(.066,1.46+.69*dusk,day),lerp(.11,1.39-.50*dusk,day),lerp(.213,1.24-1.094*dusk,day)).multiplyScalar(1-.53*U.storm.value);
 }
 function generateOcean(cols,rows){
    const g=new T.BufferGeometry();
@@ -161,7 +161,9 @@ function updateMirror(){
 function draw(){
    const p=view.position;view.updateMatrixWorld();
    U.heading.value.set(controls.target.x-p.x,controls.target.z-p.z).normalize();
-   setSun(hour);if(!cruise)shadow();
+   U.shadowsOn.value=!cruise&&!local3.preview;
+   setSun(hour);
+   if(U.shadowsOn.value){updateFacades();shadow()}
    U.tm.value=clock;
    shoalMesh.visible=!atlasMode&&!cruise;
    const diving=trip&&trip.sub;
@@ -172,7 +174,7 @@ function draw(){
    sail.position.y=surface(x,z,clock)*.61;
    sail.rotation.x=.041*Math.sin(clock*1.39)*U.waveSize.value;
    sail.rotation.z=(surface(x+2,z,clock)-surface(x-2,z,clock))*.132;
-   rockBoats();gulls(clock);animateTown();
+   if(!cruise){rockBoats();gulls(clock);animateTown()}
    if(diving){
       renderer.setRenderTarget(mainRT);renderer.clear();renderer.render(cruise?oceanChart.scene:world,view);
    }else if(angler)prepareCastFrame();
@@ -192,6 +194,7 @@ function frame(now){
    const raw=last?Math.max(0,(now-last)*.001):0;
    last=now;
    const dt=Math.min(.075,raw);
+   updateSound();
    if(bookOpen())return;
    if(atlasMode){
      if(!mapState.freeze){clock+=speed*dt}
@@ -250,6 +253,9 @@ async function start(){
       console.error(gl.getProgramInfoLog(program),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs));
       fallback('Shader tidak dapat dikompilasi. Coba perbarui driver grafis atau buka di browser lain.');
    };
+   // Allocate the depth comparison texture even when the first view is
+   // a lightweight preview or a boat launch, both of which skip shadow().
+   renderer.setRenderTarget(shadowRT);renderer.clear();renderer.setRenderTarget(null);
    const loader=new T.TextureLoader();
    await Promise.all(Object.entries(assets).map(async([name,src])=>{
      const tex=await loader.loadAsync(src);tex.flipY=false;tex.wrapS=T.RepeatWrapping;tex.wrapT=name==='weather'?T.ClampToEdgeWrapping:T.RepeatWrapping;
@@ -272,7 +278,7 @@ async function start(){
    U.background.value=mainRT.texture;U.sceneZ.value=mainRT.depthTexture;U.reflected.value=mirrorRT.texture;
    const sky=screenMesh(/*@sky.frag*/);
    world.add(sky);nauticalSky=sky.clone();
-   sail=sailingBoat();gulls=seabirds();makeShoal();loadIsland();
+   sail=sailingBoat();gulls=seabirds();makeShoal();if(!mobileMap())loadIsland();
    oceanSurface=new T.Mesh(new T.BufferGeometry(),shader(/*@water.vert*/,/*@water.frag*/,{defines:{WAVE_COUNT:waveTable.length},side:T.DoubleSide}));
    oceanSurface.frustumCulled=false;sea.add(oceanSurface);
    composite.add(screenMesh(`uniform sampler2D background;
@@ -283,8 +289,8 @@ async function start(){
    setResolution(true);setupUI();enableRipples(canvas);initMap();
    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback('Koneksi ke GPU terhenti. Menunggu pemulihan…')});
    canvas.addEventListener('webglcontextrestored',()=>location.reload());
-   window.addEventListener('resize',()=>{setResolution();if(atlasMode){resizeMap(false)}else if(trip){sizeTrip()}else{frameIsland();if(angler)sizeRod();else if((cameraMode===0||cameraMode===2)&&!tween)changeCam(cameraMode)}});
+   window.addEventListener('resize',()=>{setResolution();if(atlasMode){if(mobileMap())releaseIsland();resizeMap(false)}else if(trip){sizeTrip()}else{frameIsland();if(angler)sizeRod();else if((cameraMode===0||cameraMode===2)&&!tween)changeCam(cameraMode)}});
    document.addEventListener('visibilitychange',()=>{last=secs=fpsCount=under=over=0;warmup=2;dirty=true});
-   draw();mapTick(performance.now(),0);
+   if(!mobileMap())draw();mapTick(performance.now(),0);
    if(!stopped){$('loading').hidden=true;document.body.classList.add('ready');requestAnimationFrame(frame)}
 }

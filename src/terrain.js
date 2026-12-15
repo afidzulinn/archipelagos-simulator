@@ -22,22 +22,22 @@ function frameIsland(){
    }
    controls.maxDistance=Math.min(limit,1860)
 }
-function loadIsland(){
-   if(globeIndex===chosen.id)return;
-   clearGarden();tidyGroup(local3?.people);
-   if(local3?.boardTex){local3.boardTex.dispose();U.jettyLetter.value=null}
-   globeIndex=chosen.id;
-   for(const m of landscape){world.remove(m);m.geometry.dispose()}
-   landscape=[];if(field3)field3.tex.dispose();
-   coastCasters=null;lastSun.set(0,-2,0);
+function loadIsland(preview=atlasMode){
+   if(globeIndex===chosen.id&&!!local3.preview===preview)return;
+   releaseIsland();globeIndex=chosen.id;
    const d=chosen,b=d.box;
-   const size=Math.max(b.w,b.h),side=Math.max(.56,size*1.93);
+   const size=Math.max(b.w,b.h),span=Math.max(13,size*UNIT);
+   const data=islandDetail[d.id];
+   let side=Math.max(.56,size*1.93);
+   for(const line of [...(data?.pier||[]),data?.link||[]])for(const [x,z] of line)side=Math.max(side,.002*Math.max(Math.abs(x),Math.abs(z))+.045);
+   if(preview){previewIsland(d,side,span);return}
    field3=localField(b.mx,b.mz,side,864);
-   const L=side*UNIT,span=Math.max(13,size*UNIT);
+   const L=side*UNIT,zoneAt=coastalZones(d);
    seed=17254+d.id*941;
    const maxBeach=Math.min(1.6,span*.064),width=Math.min(4,span/13);
    const coastD=(x,z)=>field3.distance(x/UNIT+b.mx,z/UNIT+b.mz)*UNIT;
-   function height(x,z){
+   const city=streetPlan(d),deckLines=[...city.piers,city.bridge||[]].flatMap(legs);
+   function height(x,z,zone=zoneAt(x,z)){
      if(Math.abs(x)>L*.5||Math.abs(z)>L*.5)return -10;
      const dist=coastD(x,z);
      const t=noise(x*.25+89,z*.25)*.095+.063*noise(x,z);
@@ -46,11 +46,17 @@ function loadIsland(){
        const shelf=.135*dist+.018*Math.max(dist-8,0)**1.32;
        const batTarget=1.6+6.8*Math.log1p(bat*.14);
        const depth=lerp(shelf,Math.max(shelf,batTarget*smooth(1.5,14,dist)),smooth(2.5,22,dist));
-       return Math.max(-22,-depth+t+.47*fbm(x*.139,z*.139,3)*smooth(2,10,dist));
+       const bed=Math.max(-22,-depth+t+.47*fbm(x*.139,z*.139,3)*smooth(2,10,dist));
+       if(zone==='mangrove')return Math.max(-.56+t,bed);
+       if(zone==='reef')return Math.max(-3.4+1.3*t,bed);
+       return zone==='beach'?bed*.74:bed;
      }
+     // Some coastline polygons already include reclaimed deck surfaces.
+     if(deckLines.some(([a,b])=>lineGap(x,z,a,b)<1.06))return Math.min(.54,-dist*.4)+t;
+     if(zone==='beach')return Math.min(.62,-dist*.21)+t;
      return Math.min(1.16,-dist*.51)+t+(.34+.42*fbm(x*.111,z*.111,3))*smooth(1,4,-dist)
    }
-   local3={height,coastD,L,span};
+   local3={height,coastD,L,span,zoneAt};
    U.beach.value=field3.tex;U.fieldSide.value=L;
    const terrain=new Batch(),objects=new Batch(),fringe=new Batch();
    // Refine the beach near the casting point without tessellating the full island.
@@ -66,12 +72,12 @@ function loadIsland(){
    const xs=gridAt((tip[0]-b.mx)*UNIT),zs=gridAt((tip[1]-b.mz)*UNIT),n=xs.length-1;
    for(let j=0;j<zs.length;j++)for(let i=0;i<xs.length;i++){
      const x=xs[i],z=zs[j];
-     const dist=coastD(x,z),y=height(x,z);
-     const t=terrain.vertex(x,y,z,[1,1,1],1,dist);
+     const dist=coastD(x,z),zone=zoneAt(x,z),y=height(x,z,zone);
+     const t=terrain.vertex(x,y,z,[+(zone==='beach'),+(zone==='mangrove'),+(zone==='reef')],1,dist);
      if(i&&j)terrain.quad(t-n-2,t-1,t,t-n-1)
    }
    local3.ground=groundMesh(xs,zs,terrain);
-   const city=streetPlan(d);landDetails(d,city);
+   landDetails(d,city);
    // Bring neighbouring coastlines into the same frame, without joining distant shores.
    for(const other of shapes){
       if(other===d||!touches(other.box,b.mx,b.mz,8))continue;
@@ -134,8 +140,8 @@ function loadIsland(){
      for(let x=-b.w*UNIT*.5;x<=b.w*UNIT*.5;x+=spacing){
        const dx=x+(random()-.5)*spacing*.62,dz=z+(random()-.5)*spacing*.62;
        const distance=-coastD(dx,dz),h=local3.ground(dx,dz);
-       if(h<.14||city.clearRadius&&Math.hypot(dx-city.center[0],dz-city.center[1])<city.clearRadius+(d.id===73?1.6:5.2)||local3.decks.some(d=>lineGap(dx,dz,d.a,d.b)<.96)||blockedLand(dx,dz,.30)||local3.roads.some(([a,b,w])=>lineGap(dx,dz,a,b)<w*.61+.16))continue;
-       if(distance<maxBeach*.66)continue;
+       if(h<.14||city.clearRadius&&Math.hypot(dx-city.center[0],dz-city.center[1])<city.clearRadius+(d.id===73?1.6:5.2)||blockedLand(dx,dz,.30)||city.nearRoad(dx,dz).some(([a,b,w])=>lineGap(dx,dz,a,b)<w*.61+.16))continue;
+       if(distance<maxBeach*.66||zoneAt(dx,dz)==='beach'||local3.decks.some(d=>lineGap(dx,dz,d.a,d.b)<2.15))continue;
        if(distance<3.2&&Math.hypot(dx-sx,dz-sz)<15){
           if(distance>1.4&&random()>.6)clusters.push([dx,h-.22,dz]);
           if(random()>.08)continue;
@@ -190,6 +196,7 @@ function loadIsland(){
          }
       }
    }
+   plantCoast(d,city);jakartaHorizon(d);
    const packed=terrain.mesh('FLOOR',T.DoubleSide);
    const things=objects.mesh('FOLIAGE',T.DoubleSide);
    const distant=fringe.mesh('FOLIAGE',T.DoubleSide);

@@ -91,29 +91,41 @@ function findBerth(i,target){
  }
  return null
 }
-function seaIsland(i){
- const m=new Form(),r=i.ring,city=i.id?streetPlan(i):null,random=prng((i.id||1)*15627);
+function seaIsland(i,level=1){
+ const m=new Form(),r=i.ring,city=i.id&&level?streetPlan(i):null,random=prng((i.id||1)*15627);
  const ring=r.slice(0,-1).map(([x,z])=>new T.Vector2(x*NAV,z*NAV)),n=ring.length;
  const sand=0xeac990,greens=[0x457d4a,0x2b6546,0x608541,0x2a693b],roof=[0xb64d2f,0x4f8289,0xe78a52,0x777e80];
  const a=m.pts.length/3;
  for(const p of ring)m.pt([p.x,.56,p.y],0x809a53);
  for(const t of T.ShapeUtils.triangulateShape(ring,[]))m.idx.push(...t.map(k=>a+k));
  const sign=T.ShapeUtils.isClockWise(ring)?1:-1;
+ // Adjacent triangles share their shelf endpoints, including on bends.
+ const shore=ring.map((p,j)=>{
+    const dir=ring[(j+1)%n].clone().sub(p).normalize().add(p.clone().sub(ring[(j+n-1)%n]).normalize()).normalize();
+    return (h,r)=>[p.x-sign*dir.y*r,h,p.y+sign*dir.x*r]
+ });
  for(let j=0;j<n;j++){
-   const A=ring[j],B=ring[(j+1)%n],d=B.clone().sub(A).normalize();
-   const at=(p,h,r)=>[p.x-sign*d.y*r,h,p.y+sign*d.x*r];
-   m.face(at(A,.56,0),at(B,.56,0),at(B,-.25,.74),at(A,-.25,.74),sand);
-   m.face(at(A,-.25,.74),at(B,-.25,.74),at(B,-4.2,8),at(A,-4.2,8),0x9dd2a7)
+   const A=shore[j],B=shore[(j+1)%n];
+   m.face(A(.56,0),B(.56,0),B(-.25,.74),A(-.25,.74),sand);
+   m.face(A(-.25,.74),B(-.25,.74),B(-4.2,8),A(-4.2,8),0x9dd2a7)
  }
  if(city){
    const toWorld=([x,z])=>[i.box.mx*NAV+x,i.box.mz*NAV+z];
-   const skip=Math.ceil(city.homes.length/190);
+   const skip=Math.max(1,Math.ceil(city.homes.length/(level===2?450:140)));
    for(let j=0;j<city.homes.length;j+=skip){
       const h=city.homes[j],[x,z]=toWorld(h.p),w=h.w*2.1,b=h.l*2.1,H=j%7?1.02:1.66;
       m.box(x,.51+H*.5,z,w,H,b,j%3?0xffefd6:0xa9d1c3);
       m.box(x,.57+H,z,w+.18,.257,b+.22,roof[j%4])
    }
-   const pts=city.ring;
+   if(level===2){
+      for(const [a,b,w] of city.roads){
+        const [x,z]=toWorld(a),[u,v]=toWorld(b);
+        m.rod([x,.59,z],[u,.59,v],w*.5,0xd5c79e,w*.5,4)
+      }
+      for(const site of city.poi)if(site.type==='mosque'){
+        const [x,z]=toWorld(site.p);m.box(x,1.38,z,2,1.74,2,0xfff4ce);m.ball(x,2.36,z,.84,.9,.84,0x2f977a)
+      }
+   }
    const step=Math.max(1.22,Math.sqrt(i.ha*162/300));
    for(let z=i.box.z*NAV;z<i.box.b*NAV;z+=step)for(let x=i.box.x*NAV;x<i.box.r*NAV;x+=step){
       const u=x+step*random(),v=z+step*random();
@@ -122,8 +134,7 @@ function seaIsland(i){
       m.rod([u,.52,v],[u,h,v],.135,0x67462d,.068,4);
       m.ball(u,h,v,w,w*(.88+.5*random()),w,greens[Math.floor(random()*4)],6,4)
    }
-   for(const link of [city.pier,city.bridge]){
-      if(!link)continue;
+   for(const path of [...city.piers,...(city.bridge&&i.id<islandDetail[i.id].to?[city.bridge]:[])])for(const link of legs(path)){
       const [x,z]=toWorld(link[0]),[u,v]=toWorld(link[1]);m.rod([x,.75,z],[u,.75,v],.318,0xce9464,.318,5)
    }
    if([39,30].includes(i.id)){
@@ -144,13 +155,24 @@ function nauticalScene(){
 }
 function streamIsles(a){
  const {scene,coasts}=oceanChart;
- if(Math.hypot(a.east-oceanChart.lastX,a.south-oceanChart.lastZ)<.37)return;
+ if(Math.hypot(a.east-oceanChart.lastX,a.south-oceanChart.lastZ)<.12)return;
  oceanChart.lastX=a.east;oceanChart.lastZ=a.south;
  for(const i of shapes){
-    const near=touches(i.box,a.east,a.south,6.8);
-    if(near&&!coasts.has(i)){const m=seaIsland(i);coasts.set(i,m);scene.add(m)}
-    if(!near&&coasts.has(i)&&!touches(i.box,a.east,a.south,8)){
-       const m=coasts.get(i);scene.remove(m);m.geometry.dispose();coasts.delete(i)
+    const prev=coasts.get(i),lod=prev?.userData.lod??-1;
+    // Separate exit radii avoid rebuilding meshes at a band edge.
+    const close=r=>touches(i.box,a.east,a.south,r);
+    const next=!close(lod>=0?8:6.8)?-1:!i.id?0:close(lod===2?.72:.51)?2:close(lod>=1?2.65:2.2)?1:0;
+    if(lod===next)continue;
+    if(prev){tidyGroup(prev);coasts.delete(i)}
+    if(next>=0){
+       const mesh=seaIsland(i,next);mesh.userData.lod=next;
+       coasts.set(i,mesh);scene.add(mesh)
     }
  }
+}
+function clearSailing(){
+ if(!oceanChart)return;
+ for(const mesh of oceanChart.coasts.values())tidyGroup(mesh);
+ oceanChart.coasts.clear();oceanChart.lastX=Infinity;
+ tidyGroup(oceanChart.traffic);oceanChart.traffic=null
 }

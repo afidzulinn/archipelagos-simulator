@@ -18,7 +18,8 @@ function sizeRod(){
 function startFishing(){
   const sourceMap=atlasMode;
   if(noMapGPU)return;
-  if(sourceMap)openWorld();
+  if(sourceMap)openWorld('fish');
+  recordVisit(chosen);
   if(paused)pause();if(photoMode)clean();
   showPanel(false);tween=null;controls.enabled=false;
   controls.enableDamping=false;controls.update();controls.enableDamping=true;
@@ -57,6 +58,7 @@ function quitFishing(toMap=false){
   if(map)backToMap();else $('scene').focus()
 }
 function statusCast(stage,title,hint,action){
+   if(stage==='air')effect('cast');else if(stage==='bite')effect('bite');else if(stage==='result')effect('catch');
    const a=angler;a.stage=stage;a.t=0;a.holding=false;a.tap=0;
    $('fishHud').dataset.stage=stage;$('castTitle').textContent=title;$('castHint').textContent=hint;
    $('castAction').textContent=action;$('castAct').disabled=['air','wait'].includes(stage);
@@ -89,6 +91,7 @@ function throwLine(event){
    statusCast('air','Umpan melayang','Perhatikan pelampung merah.','Melempar…');
 }
 function splashAt(p){
+   effect('splash');
    const slot=U.rain.value.reduce((a,b)=>a.z<b.z?a:b);slot.set(p.x,p.z,clock)
 }
 function beginPull(){

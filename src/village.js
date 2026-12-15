@@ -121,7 +121,14 @@ function visitFood(){
 function greetings(){
  const npc=trip.contact;if(!npc)return;
  const lines=['Selamat datang di '+place(chosen)+'! Warung ada di gang utama.','Pemandangan dari dermaga bagus sekali saat senja.','Coba naik sepeda untuk keliling kampung.','Tadi ada ikan di dekat perahu. Coba menu Mancing di peta.','Dari pantai, pilih Terumbu untuk melihat penyu.','Ada es kelapa dan ikan bakar. Silakan mampir!','Hati-hati di belokan. Sampai ketemu di pantai!'];
- boatMessage(npc.name+' · '+lines[npc.kind],4100)
+ const previous=Math.max(0,(npc.greetUntil||0)-clock);
+ npc.greetStart=clock;npc.greetUntil=clock+3.3;
+ if(npc.route)npc.offset-=(npc.greetUntil-clock-previous)*npc.velocity;
+ const dist=o=>Math.hypot(o.p[0]-npc.x,o.p[1]-npc.z);
+ const poi=local3.town.poi.filter(o=>dist(o)<15&&!o.illustrative).sort((a,b)=>dist(a)-dist(b))[0];
+ const hint=poi?'Di dekat sini ada '+poi.name+'.':local3.town.bridge?'Coba lintasi '+tagFor(chosen)+' ke '+place(getIsle(islandDetail[chosen.id].to))+'.':chosen.id===48?'Sudah mampir ke penangkaran penyu di Pramuka?':chosen.id===42?'Ada Pantai Pasir Perawan di sisi utara Pari.':'Selamat datang di '+place(chosen)+'!';
+ boatMessage(npc.name+' · '+(npc.kind===5||npc.hello?lines[npc.kind]:hint),4100);
+ npc.hello=!npc.hello;effect('hello')
 }
 function serveDish(drink){
  const a=trip;if(!a?.shop)return;

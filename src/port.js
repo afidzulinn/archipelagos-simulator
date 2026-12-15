@@ -1,9 +1,9 @@
 // Kiosks and painted motorboats in the local coordinate frame of each pier.
-function harbor(deck,placeName){
+function harbor(deck,placeName,gate){
  const {a,c,s}=deck;
  const point=(u,v)=>[a[0]+c*u-s*v,a[1]+s*u+c*v];
  const kit=new Batch(),shutter=[.032,.188,.226],cream=[.86,.81,.68],yellow=[1.,.517,.077],red=[.79,.054,.026];
- const pt=(x,y,z)=>{const r=point(x,z);return [r[0],y,r[1]]};
+ const pt=(x,y,z)=>{const r=point(x-2.01+gate,z);return [r[0],y,r[1]]};
  const ctx=document.createElement('canvas');ctx.width=1024;ctx.height=256;
  const g=ctx.getContext('2d');g.fillStyle='#064654';g.fillRect(0,0,1024,256);
  g.strokeStyle='#b7deda';g.lineWidth=5;g.strokeRect(14,14,996,228);g.textAlign='center';
@@ -21,7 +21,7 @@ function harbor(deck,placeName){
  const board=kit.mesh('FOLIAGE',T.DoubleSide);landscape.push(board);
  local3.skiffs=[];
  for(const side of [-1,1]){
-    const [X,Z]=point(side<0?4.37:4.77,side<0?-1.76:1.94);
+    const [X,Z]=point(Math.max(1.9,deck.L*.7),side<0?-1.76:1.94);
     if(local3.ground(X,Z)>-.075)continue;
     const hull=new Batch(),baseColor=side>0?[.013,.263,.597]:[.01,.337,.267];
     const face=(p,q,r,w,col)=>{

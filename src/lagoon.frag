@@ -49,7 +49,8 @@ void main(){
    float b=texture2D(coast,q*.45-.11*dr).b;
    glow+=pow(sat(a*b*1.73),3.);
  }
- ocean+=tone*vec3(.064,.119,.11)*glow*(.53+.73*pow(sunDisc,3.))*(1.-exp(-t*.22));
+ float daylight=daytime*(1.-.72*storm)*exp(-depth*.041);
+ ocean+=daylight*tone*vec3(.119,.212,.19)*glow*(.53+.73*pow(sunDisc,3.))*(1.-exp(-t*.22));
  vec2 pos=uv-.5;
  ocean*=1.-.50*dot(pos,pos);
  gl_FragColor=vec4(finish(ocean),1.);

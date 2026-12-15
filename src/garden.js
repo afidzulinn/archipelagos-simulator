@@ -103,12 +103,13 @@ function makeGarden(){
    ['#757565','#776e69','#776858','#818875','#677273'],
    ['#cd6852','#efa979','#d99747','#c56361','#ec9a37'],
    ['#4f9859','#648f4b','#b4a94d','#449870'],
-   ['#74c0b5','#aebe78','#d2a780','#c7a5ce','#afbe69']];
+   ['#74c0b5','#aebe78','#d2a780','#c7a5ce','#afbe69'],
+   ['#dd5e71','#ef8d5a','#cb609b','#8dc69e']];
  const sample=a=>a[Math.floor(rr()*a.length)];
  const color=s=>new T.Color(s);
- const ranges=[];
+ const anemones=[];
  // Templates are instanced, so a colony shares geometry with distant colonies.
- for(let type=0;type<7;type++){
+ for(let type=0;type<palettes.length;type++){
     const m=new Batch();
     const vertex=(p,l=1,sway=0)=>m.vertex(...p,V,l,sway);
     function branch(a,b,r1,r2,level=1,N=5){
@@ -181,6 +182,19 @@ function makeGarden(){
        branch(v3(),v3(0,.67,0),.16,.064);
        for(let j=0;j<5;j++)lobe(Math.sin(j*2.4)*.26,.19+j*.122,Math.cos(j*2.4)*.22,.53-.04*j,.042,18,4,true);
     }
+    if(type===7){
+       lobe(0,.093,0,.36,.125,10,4);
+       for(let j=0;j<23;j++){
+          const a=j*2.39996,r=.33*Math.sqrt(j/23),h=.32+rr()*.17;
+          for(let k=0;k<5;k++){
+             const f=k/4,x=(r+.104*f*f)*Math.sin(a),z=(r+.104*f*f)*Math.cos(a);
+             const w=.034*(k===4?1.31:1);
+             const p=vertex([x-w,h*f+.08,z],.59+f,3.4);
+             vertex([x+w,h*f+.08,z],.59+f,3.4);
+             if(k)m.quad(p-2,p,p+1,p-1)
+          }
+       }
+    }
     instances.push({geometry:m.geometry(),arr:[]})
  }
  const placeObj=(type,x,y,z,size,rotation,tint)=>{
@@ -196,23 +210,46 @@ function makeGarden(){
        const a=TAU*(i*.618+.071*rr()),d=2.4+Math.pow(i/M,.73)*12;
        const x=site.x+d*Math.cos(a),z=site.z+d*Math.sin(a),h=floor(x,z);
        if(h> -1.62||h< -18||Math.max(Math.abs(x),Math.abs(z))>local3.L*.49)continue;
-       const size=Math.min(-h*.36,.85+rr()*1.46),colony=sample([0,1,6,1,0,4,2,6]);
+       const size=Math.min(-h*.36,.85+rr()*1.46);
+       const family=h> -3?[1,5,6]:h>=-12?[0,0,1,2,4,6]:[3,4,6];
+       const colony=sample(family);
        placeObj(3,x,h-.13,z,size*1.36,rr()*TAU);
        local3.coral.push([x,z,h+size*.84,size*.69]);
        for(let j=0;j<8;j++){
           const k=j*2.39,r=rr()*size*.93,X=x+r*Math.cos(k),Z=z+r*Math.sin(k);
-          const type=j===0?colony:sample([colony,0,1,2,4,5,6,3]);
+          const type=j===0?colony:sample(family);
           const b=floor(X,Z),rockTop=h-.11+.60*size*Math.sqrt(Math.max(0,1-r*r/(size*size)));
           const y=Math.max(b,rockTop)-.13*size;
           if(y>-.91)continue;
           placeObj(type,X,y,Z,Math.min(-.72*y,size*(j===0?.88:.27+rr()*.42)),type===2?(rr()-.5)*1.44:rr()*TAU);
        }
     }
+    // Anchor anemone hosts to the mid-depth shelf around each dive site.
+    for(let j=0,n=0;j<34&&n<5;j++){
+       const theta=j*2.39996,r=2.7+j*.27;
+       const x=site.x+Math.sin(theta)*r,z=site.z-Math.cos(theta)*r,y=floor(x,z);
+       if(y> -3||y< -12||local3.coral.some(([u,v,,R])=>Math.hypot(x-u,z-v)<R+.3))continue;
+       placeObj(7,x,y-.05,z,1.14,rr()*TAU);
+       anemones.push([x,y+.71,z]);n++
+    }
     for(let j=0;j<(group?60:155);j++){
        const a=rr()*TAU,r=2+rr()*14,x=site.x+Math.cos(a)*r,z=site.z+Math.sin(a)*r,h=floor(x,z);
-       if(h<-.8&&h>-18)placeObj(rr()<.54?5:3,x,h-.035,z,.11+rr()*.49,rr()*TAU)
+       if(h<-.5&&h>-18)placeObj(h>=-3?5:3,x,h-.035,z,.11+rr()*.49,rr()*TAU)
     }
  }
+ // Seed shallow meadows independently of the selected offshore dive sites.
+ const ring=local3.town.ring;
+ for(let j=0;j<390;j++){
+    const p=ring[Math.floor(rr()*(ring.length-1))],a=rr()*TAU,r=3+rr()*12;
+    const x=p[0]+Math.cos(a)*r,z=p[1]+Math.sin(a)*r,h=floor(x,z);
+    if(h>-.5||h< -3)continue;
+    for(let t=0;t<3;t++){
+       const u=x+rr()-.5,v=z+rr()-.5,y=floor(u,v);
+       if(y<=-.5&&y>=-3)placeObj(t===0&&rr()<.21?1:5,u,y-.035,v,.34+rr()*.48,rr()*TAU)
+    }
+ }
+ local3.colonies=instances.map(t=>t.arr.length);
+ if(anemones.length)clownfish(anemones);
  for(const {geometry,arr} of instances){
     if(!arr.length){geometry.dispose();continue}
     const mesh=new T.InstancedMesh(geometry,gardenMaterial,arr.length);
@@ -224,6 +261,26 @@ function makeGarden(){
    reefPass=new T.Scene();
    reefPass.add(screenMesh(/*@lagoon.frag*/));
  }
+}
+function clownfish(hosts){
+ const m=new Form(),orange=0xff7119,black=0x291d22;
+ m.rings(15,10,(i,c,s)=>{
+    const t=i/14,r=Math.sin(t*Math.PI)**.57;
+    return [(t-.5)*.39,r*.105*c,r*.069*s]
+ },j=>[3,7,12].includes(j)?0xfff8dc:[2,8,11].includes(j)?black:orange);
+ m.ball(-.208,0,0,.062,.076,.018,orange,8,4);
+ m.ball(0,.083,0,.089,.042,.016,orange,8,4);
+ for(const s of [-1,1])m.ball(.123,.025,s*.054,.016,.018,.011,black,6,4);
+ const fish=new T.InstancedMesh(m.geometry(),solidMaterial('CLOWN',T.DoubleSide),hosts.length*2);
+ const obj=new T.Object3D();
+ hosts.forEach(([x,y,z],k)=>{
+    for(const j of [0,1]){
+       obj.position.set(x+j*.15,y+.12*j,z+.14*j);
+       obj.rotation.y=k*1.43+j*Math.PI;obj.scale.setScalar(1-.34*j);
+       obj.updateMatrix();fish.setMatrixAt(2*k+j,obj.matrix)
+    }
+ });
+ fish.frustumCulled=false;garden.add(fish)
 }
 function reefSchool(t){
  const spots=local3.spots,active=trip.spot;
