@@ -25,8 +25,25 @@ function launchModel(){
    m.box(.348*s,.71,2.286,.427,.11,.471,0x203951);
    m.box(.348*s,.649,2.54,.405,.052,.016,orange);
    m.box(.348*s,.523,2.542,.258,.026,.012,snow);
-   m.box(.348*s,.07,2.345,.177,.624,.252,0x283946)
+   m.box(.348*s,.07,2.345,.177,.624,.252,0x283946);
+   // Twin outboard propeller blades and navigation lamps (port red, starboard green).
+   for(let b=0;b<3;b++){
+      const a=b*TAU/3;
+      m.rod([.348*s,-.12,2.47],[.348*s+Math.cos(a)*.11,-.12+Math.sin(a)*.11,2.50],.022,metal,.014,4)
+   }
+   m.ball(s*.74,1.90,-.86,.042,.042,.05,s<0?0xe83b2c:0x22c870,7,5);
+   // Orange lifebuoy mounted on cabin rail & rubber fender along gunwale.
+   if(s>0)m.wheel(.82,1.22,.56,.17,.044,orange,14);
+   m.rod([s*.86,.42,-1.1],[s*.86,.42,1.1],.045,ink,.045,6)
  }
+ // Steering helm wheel, instrument dashboard, throttle lever, and windshield frame.
+ m.box(0,1.02,-.42,.74,.14,.22,ink);
+ m.wheel(0,1.10,-.22,.16,.022,ink,14,'z');
+ for(let k=0;k<4;k++){const a=k*TAU/4;m.rod([0,1.10,-.22],[Math.cos(a)*.15,1.10+Math.sin(a)*.15,-.22],.012,metal,.01,4)}
+ m.rod([.26,1.04,-.36],[.29,1.22,-.30],.014,metal,.012,5);
+ m.ball(.29,1.24,-.29,.026,.026,.026,orange,6,4);
+ for(const s of [-1,1])m.rod([s*.60,1.15,-.82],[s*.62,1.76,-.46],.022,metal,.022,6);
+ m.rod([-.62,1.76,-.46],[.62,1.76,-.46],.022,metal,.022,6);
  m.box(0,.287,2.028,1.47,.656,.083,snow);
  m.box(0,.57,2.076,1.462,.054,.032,navy);
  m.box(0,.84,-.634,1.15,.688,.444,snow);

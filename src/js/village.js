@@ -23,6 +23,10 @@ function makeBar(){
    m.rod([j*.016,-.121,-.293],[j*.111,-.214,-.41],.0028,grip)
  }
  m.ball(.149,-.082,-.266,.019,.013,.019,0xe99e32);
+ // Brass bell striker, stem display, and woven front basket rim in first-person view.
+ m.rod([.149,-.095,-.266],[.149,-.082,-.266],.006,alloy,.006,6);
+ m.box(0,-.106,-.284,.052,.018,.034,0x182a34);
+ m.box(0,-.192,-.365,.19,.028,.12,0xb48140);
  steeringBar=m.make();world.add(steeringBar);steeringBar.visible=false
 }
 function syncBar(){

@@ -6,7 +6,7 @@ function makeShoal(){
    tex.flipY=false;tex.anisotropy=2;U.pigment={value:tex};
    const geo=new T.InstancedBufferGeometry(),pos=[],uv=[],idx=[];
    const knot=[[.026,.003,.006],[.045,.036,.026],[.105,.068,.05],[.2,.106,.073],[.32,.123,.08],[.43,.12,.073],[.55,.098,.058],[.66,.056,.034],[.742,.031,.019],[.79,.026,.009]];
-   const sections=8;
+   const sections=10;
    for(let i=0;i<knot.length;i++){
       const [x,h,w]=knot[i];
       for(let j=0;j<=sections;j++){
@@ -61,12 +61,16 @@ function makeShoal(){
        vec4 paint=texture2D(pigment,coord);
        if(paint.a<.52)discard;
        vec3 n=normalize(cross(dFdx(fi),dFdy(fi)));
+       if(!gl_FrontFacing)n=-n;
        vec3 v=normalize(cameraPosition-fi);
        float nl=max(.0,dot(n,sun));
-       float ca=texture2D(coast,fi.xz*.32+.025*tm).g;
-       float glow=.72+.42*nl+.09*tilt+.31*ca*ca;
+       float ca=texture2D(coast,(fi.xz+sun.xz*fi.y*.34)*.30+.025*tm).g;
+       float rim=pow(1.-sat(dot(n,v)),2.6);
+       float glow=.70+.44*nl+.10*tilt+.38*ca*ca*max(.2,n.y);
        vec3 rgb=pow(paint.rgb,vec3(2.14))*glow;
-       rgb+=.26*pow(max(.0,dot(n,normalize(v+sun))),24.)*vec3(.57,.81,1.);
+       // Iridescent scale sheen and sharp sun glint on turning fish bodies.
+       rgb+=.34*pow(max(.0,dot(n,normalize(v+sun))),32.)*vec3(.65,.88,1.);
+       rgb+=mix(vec3(.22,.62,.68),vec3(.88,.76,.46),tilt)*rim*.18;
        rgb*=mix(vec3(.12,.22,.37),mix(vec3(.99,1.,1.),vec3(1.,.73,.52),amber),daytime);
        gl_FragColor=vec4(encodeLight(rgb),1.);
      }`,{side:T.DoubleSide});

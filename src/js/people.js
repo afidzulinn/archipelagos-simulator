@@ -37,6 +37,9 @@ function villager(kind){
  // Shirts taper at the waist and wrap the shoulders.
  const torso=[[y-.007,.067,.054],[y+.071,.062,.048],[.486,.083,.055],[.512,.079,.049],[.533,.037,.038]];
  m.rings(torso.length,12,(i,c,s)=>{const [h,w,r]=torso[i];return [c*w,h,base+lean*i/4+s*r]},top);
+ // Belt & shirt collar trim for sharper mid-distance silhouette.
+ m.rod([0,y+.006,base],[0,y+.026,base],.065,black,.065,10);
+ if(!scarf)m.rod([0,.518,base+lean],[0,.536,base+lean],.042,milk,.038,10);
  m.ball(0,y,base,.068,.048,.052,pants,9,5);
  if(!cyclist&&!scarf){
    for(let j=0;j<3;j++)m.box(0,.426+j*.03,base+.055,.01,.01,.008,milk)
@@ -91,7 +94,14 @@ function villager(kind){
    m.rod([-.121,.39,.154],[.121,.39,.154],.007,black);
    m.ball(0,.297,-.069,.059,.017,.061,black);
    m.box(0,.309,.224,.131,.079,.104,0xb48140);
-   m.box(0,.348,.224,.137,.022,.112,0xe0ba78)
+   m.box(0,.348,.224,.137,.022,.112,0xe0ba78);
+   // Bicycle headlamp, chainring, rear fender, and contact shadow under wheels.
+   m.ball(0,.296,.295,.022,.022,.024,0xfff2be,7,5);
+   m.wheel(.025,.12,.03,.042,.007,metal,12);
+   m.ball(0,.008,0,.13,.005,.36,0x101c24,10,3)
+ }else{
+   // Subtle grounded contact shadow beneath standing/walking feet.
+   m.joint=0;m.ball(0,.006,base,.11,.004,.11,0x101c24,10,3)
  }
  const data=m.geometry();
  figureCache.set(kind,data);return data

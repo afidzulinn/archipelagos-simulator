@@ -95,19 +95,28 @@ function loadIsland(preview=atlasMode){
          fringe.quad(p,p+1,p+2,p+3);
       }
    }
-   // Small crowns with normals and individual light variation, batched into one mesh.
-   function crown(x,y,z,r,col){
-     const top=objects.vertex(x,y+r*.87,z,col);
-     const h=5;
+   // Multi-lobe organic canopies with vertical light gradient, batched into one mesh.
+   function lobe(x,y,z,r,col){
+     const hi=col.map(v=>v*1.16),lo=col.map(v=>v*.68);
+     const top=objects.vertex(x,y+r*.86,z,hi);
+     const h=6;
      for(let a=0;a<h;a++){
-        const ang=a/h*2*Math.PI,cc=Math.cos(ang)*r,ss=Math.sin(ang)*r;
-        objects.vertex(x+cc*.68,y+r*(.43+random()*.28),z+ss*.7,col);
-        objects.vertex(x+cc,y-r*.22,z+ss,col);
-        objects.vertex(x+cc*.58,y-r*1.42,z+ss*.67,col);
+        const ang=a/h*TAU,w=r*(.86+random()*.28),cc=Math.cos(ang)*w,ss=Math.sin(ang)*w;
+        objects.vertex(x+cc*.70,y+r*(.44+random()*.24),z+ss*.70,hi);
+        objects.vertex(x+cc,y-r*(.18+random()*.12),z+ss,col);
+        objects.vertex(x+cc*.58,y-r*1.18,z+ss*.62,lo);
      }
      for(let a=0;a<h;a++){
         const p=top+1+a*3,k=top+1+(a+1)%h*3;
         objects.idx.push(top,k,p);objects.quad(p,k,k+1,p+1);objects.quad(p+1,k+1,k+2,p+2)
+     }
+   }
+   function crown(x,y,z,r,col){
+     lobe(x,y,z,r,col);
+     if(r>.55){
+        const ang=random()*TAU;
+        lobe(x+Math.cos(ang)*r*.52,y-r*.22,z+Math.sin(ang)*r*.52,r*.68,col.map(v=>v*.92));
+        lobe(x-Math.cos(ang+.9)*r*.44,y+r*.18,z-Math.sin(ang+.9)*r*.44,r*.60,col.map(v=>v*1.08));
      }
    }
    const urban=d.settled;

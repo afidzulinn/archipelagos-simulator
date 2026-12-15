@@ -59,6 +59,21 @@ function oldVessel(){
    m.ball(x,.541,z,.336,.032,.336,iron);
    for(const y of [.12,.45])m.rod([x,y,z],[x,y+.061,z],.356,brass,.356,12)
  }
+ // Ship helm wheel on stern deck, brass portholes along hull, and iron bow anchor with chain.
+ m.rod([0,1.25,-2.15],[0,1.95,-2.15],.065,wood,.055,8);
+ m.wheel(0,1.98,-1.96,.34,.035,wood,16,'z');
+ for(let k=0;k<8;k++){
+   const a=k*TAU/8;
+   m.rod([0,1.98,-1.96],[Math.cos(a)*.43,1.98+Math.sin(a)*.43,-1.96],.018,brass,.014,5)
+ }
+ for(const s of [-1,1])for(const z of [-2.3,-1.0,.3]){
+   m.wheel(s*1.28,.65,z,.14,.025,brass,10);
+   m.ball(s*1.24,.65,z,.02,.12,.12,iron,7,5)
+ }
+ m.rod([.55,1.28,3.25],[.82,.15,3.72],.038,iron,.038,6);
+ m.rod([.62,1.10,3.34],[1.06,1.02,3.44],.032,iron,.032,6);
+ m.rod([.45,.22,3.66],[1.18,.28,3.78],.042,iron,.018,6);
+ for(let j=0;j<6;j++)m.ball(.52+j*.04,1.32-j*.16,3.20+j*.08,.045,.045,.045,rust,6,4);
  for(let j=0;j<108;j++){
    const u=1+Math.floor(rnd()*4),v=rnd(),side=rnd()>.5?1:-1;
    const y=rnd()*.91+.36,a=at(u-1,side,y),b=at(u,side,y),p=a.map((n,k)=>lerp(n,b[k],v));

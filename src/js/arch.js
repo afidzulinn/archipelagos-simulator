@@ -88,8 +88,12 @@ function landDetails(d,city){
        m=fine;
        const zf=l*side;
        fill(0,zf+side*.009,w,0,.04,.137,ocean);
-       fill(-w*.36,zf+side*.011,.119,0,.053,.549,wood);
-       fill(-w*.36,zf+side*.014,.086,0,.239,.508,slate);
+       // 3D door frame, transom vent, and recessed reflective window with sill & sun hood.
+       add(-w*.36,zf+side*.016,.132,.018,base+.05,.52,wood);
+       fill(-w*.36,zf+side*.027,.086,0,.239,.49,slate,-1);
+       fill(-w*.36,zf+side*.026,.115,0,.58,.645,slate);
+       add(w*.35,zf+side*.024,w*.30,.028,base+.195,.032,white);
+       add(w*.35,zf+side*.030,w*.31,.045,base+.54,.026,ocean);
        fill(w*.35,zf+side*.012,w*.276,0,.217,.535,white);
        for(let k of [-1,1])fill(w*(.35+k*.117),zf+side*.018,w*.102,0,.248,.506,slate,-1);
        const X=w*side*1.01;
@@ -102,7 +106,8 @@ function landDetails(d,city){
        const t=(u,h,v)=>pt(u,h,v*side);
        face(t(-w-.1,y1,l+.11),t(w+.1,y1,l+.11),t(w*.78,top,0),t(-w*.78,top,0),red,.54);
        face(pt((w+.1)*side,y1,l+.11),pt((w+.1)*side,y1,-l-.11),pt(w*.78*side,top,.002),pt(w*.78*side,top,.0),red,.54);
-       fill(0,(l+.111)*side,w+.10,0,y1-.035,y1+.013,white)
+       fill(0,(l+.111)*side,w+.10,0,y1-.035,y1+.013,white);
+       if(side>0)add(0,0,w*.79,.036,base+top-.012,.042,white)
     }
     m=fine;
     const activeShop=mainStalls.some(a=>a.id===j);
@@ -137,6 +142,9 @@ function landDetails(d,city){
        add(0,v,w*.91,.11,base+.715,.039,rnd()>.57?ocean:wood);
        add(0,v,w*.88,.145,base-.147,.194,rock);
        add(-w*.32,v+.157*f,.177,.094,base-.15,.161,white);
+       // Porch wooden bench on residential terraces.
+       add(w*.34,v+.02*f,w*.24,.065,base+.17,.03,wood);
+       add(w*.34,v+.02*f,w*.22,.05,base+.05,.12,wood);
        for(const side of [1,-1])add(w*.79*side,v+.07*f,.021,.021,base-.19,.93,white)
     }
     m=shell;
@@ -195,7 +203,16 @@ function landDetails(d,city){
                 }
              }
              if(bridge||j<steps*.75)box(a,v,side*w,t*.56,.026,y+.32,.045,arch?[.85,.147,.055]:white,c,s);
-             if(arch)box(a,v,side*w,t*.56,.068,y-.24,.15,[.68,.085,.025],c,s)
+             if(arch)box(a,v,side*w,t*.56,.068,y-.24,.15,[.68,.085,.025],c,s);
+             // Side stringer beam, iron mooring bollards, and rubber tire fenders on piers.
+             if(!stone)box(a,v,side*(w-.04),t*.51,.035,y-.22,.10,wood,c,s);
+             if(!bridge&&j>2&&j%6===0){
+                const bx=a[0]+v*c-side*(w-.07)*s,bz=a[1]+v*s+side*(w-.07)*c;
+                pole(bx,bz,y,y+.18,.038,slate,.045,6);
+             }
+             if(!bridge&&j>3&&j%4===2){
+                box(a,v,side*(w+.055),.095,.042,y-.28,.22,ink,c,s);
+             }
           }
        }
        decks.push({a,b,w,L,h,c,s,bridge});
@@ -218,6 +235,8 @@ function landDetails(d,city){
     const p=city.center,[x,z]=p,y=height(x,z);
     monument=p;
     if(d.id===73){
+       // Martello Fort (Kelor): double concentric brick ring, embrasures, and stone plinth.
+       pole(x,z,y-.6,y+.08,1.72,rock,1.68,24);
        for(let j=0;j<48;j++){
           const a=TAU*j/48,c=Math.cos(a),s=Math.sin(a),tone=[.385+.1*rnd(),.118+.032*rnd(),.05+.022*rnd()];
           const gap=j%6===0;
@@ -225,15 +244,31 @@ function landDetails(d,city){
           box(p,0,1.46,.119,.205,y+.86,.37+.12*rnd(),tone,c,s,.51);
           if(j%3!==0)box(p,0,1.46,.116,.223,y+1.211,.105+.088*rnd(),[.26,.081,.044],c,s,.51);
           box(p,0,1.46,.118,.232,y+.31,.051,[.21,.09,.057],c,s);
+          if(j%2===0)box(p,0,1.04,.14,.14,y-.4,1.35,tone,c,s,.51);
+          if(gap)box(p,0,1.46,.08,.18,y+.92,.26,ink,c,s);
        }
        blocks.push({p,w:1.58,l:1.58});
     }else{
        const H=d.id===39?5.65:6.7;
-       pole(x,z,y-.35,y+H,.77,white,.347,15);
-       for(let k=1;k<5;k++)pole(x,z,y+k*H/5,y+k*H/5+.083,.825-.081*k,slate,.83-.085*k,16);
-       pole(x,z,y+H,y+H+.145,.58,slate,.58,16);
-       pole(x,z,y+H+.145,y+H+.654,.303,[1.,.773,.352],.306,12);
-       pole(x,z,y+H+.652,y+H+.978,.45,[.447,.112,.052],.022,16);
+       pole(x,z,y-.35,y+H,.77,white,.347,18);
+       for(let k=1;k<5;k++)pole(x,z,y+k*H/5,y+k*H/5+.083,.825-.081*k,slate,.83-.085*k,18);
+       // Entrance door, vertical tower windows, observation gallery railing, and glowing lantern.
+       box(p,0,.76,.19,.08,y-.05,.62,wood,1,0);
+       for(let k=1;k<=4;k++){
+          const r=lerp(.74,.39,k/5);
+          box(p,0,r,.075,.04,y+k*H/5+.22,.22,slate,1,0,-1);
+          box(p,0,-r,.075,.04,y+k*H/5+.22,.22,slate,1,0,-1);
+       }
+       pole(x,z,y+H,y+H+.145,.62,slate,.62,18);
+       for(let j=0;j<12;j++){
+          const a=j*TAU/12,rx=x+.58*Math.cos(a),rz=z+.58*Math.sin(a);
+          pole(rx,rz,y+H+.14,y+H+.48,.018,white,.018,5);
+       }
+       pole(x,z,y+H+.45,y+H+.49,.59,white,.59,18);
+       pole(x,z,y+H+.145,y+H+.68,.31,[1.,.80,.38],.31,14);
+       box(p,0,0,.22,.22,y+H+.22,.36,[1.,.86,.52],1,0,-2);
+       pole(x,z,y+H+.66,y+H+1.04,.46,[.447,.112,.052],.022,18);
+       pole(x,z,y+H+1.02,y+H+1.26,.022,slate,.008,6);
        blocks.push({p,w:.66,l:.66})
     }
  }

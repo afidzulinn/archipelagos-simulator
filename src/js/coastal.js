@@ -8,31 +8,44 @@ function localLandmarks(i,city,blocks){
  for(const {type,p} of city.poi){
    const [x,z]=p,y=Math.max(.35,height(x,z));
    if(type==='mosque'){
-      m.box(x,y+.35,z,1.82,1.53,1.57,cream);
-      m.box(x,y+1.14,z,1.99,.15,1.71,jade);
+      // Mosque with stepped veranda, colonnade, reflective arched windows, octagonal drum, and glowing minaret.
+      m.box(x,y-.12,z,2.14,.28,2.12,stone);
+      m.box(x,y+.38,z,1.82,1.53,1.57,cream);
+      m.box(x,y+1.16,z,2.04,.16,1.76,jade);
+      m.box(x,y+.96,z+.96,1.86,.10,.46,jade);
+      for(let j=-1;j<=1;j++)m.rod([x+j*.74,y+.02,z+1.08],[x+j*.74,y+.96,z+1.08],.052,cream,.046,8);
+      m.finish=-1;
       for(const sign of [-1,1])for(let j=-1;j<=1;j++){
-         m.box(x+j*.52,y+.42,z+sign*.793,.267,.56,.036,0x19505a);
-         m.ball(x+j*.52,y+.69,z+sign*.793,.134,.139,.018,0x19505a,8,4)
+         m.box(x+j*.52,y+.44,z+sign*.793,.255,.54,.036,0x19505a);
+         m.ball(x+j*.52,y+.70,z+sign*.793,.128,.134,.018,0x19505a,8,4)
       }
-      m.ball(x,y+1.24,z,.65,.74,.65,jade,14,9);
-      m.rod([x,y+1.94,z],[x,y+2.26,z],.054,bronze,.01);
-      m.ball(x,y+2.12,z,.071,.077,.071,bronze);
-      const u=x+.88,v=z-.61;
-      m.rod([u,y-.37,v],[u,y+2.48,v],.189,cream,.113,9);
-      for(const h of [1.6,2.18,2.44])m.rod([u,y+h,v],[u,y+h+.072,v],.193,bronze,.19,9);
-      m.ball(u,y+2.51,v,.177,.268,.177,jade);
-      reserve(p,1.02,.83)
+      m.finish=0;
+      m.rod([x,y+1.22,z],[x,y+1.44,z],.72,cream,.68,8);
+      m.ball(x,y+1.44,z,.66,.74,.66,jade,16,10);
+      m.rod([x,y+2.14,z],[x,y+2.48,z],.054,bronze,.01,8);
+      m.ball(x,y+2.32,z,.074,.08,.074,bronze,8,6);
+      const u=x+.92,v=z-.64;
+      m.rod([u,y-.37,v],[u,y+2.62,v],.195,cream,.115,10);
+      for(const h of [1.65,2.24,2.54])m.rod([u,y+h,v],[u,y+h+.078,v],.215,bronze,.21,10);
+      m.finish=-2;m.box(u,y+2.39,v,.14,.16,.14,0xffe09c);m.finish=0;
+      m.ball(u,y+2.64,v,.182,.274,.182,jade,12,8);
+      m.rod([u,y+2.88,v],[u,y+3.08,v],.024,bronze,.006,6);
+      reserve(p,1.08,.96)
    }else if(type==='turtle'){
-      m.box(x,y-.15,z,2.66,.52,1.76,stone);
+      m.box(x,y-.15,z,2.72,.54,1.82,stone);
+      m.box(x,y+.14,z,2.76,.05,1.86,cream);
       for(const j of [-1,1])for(const k of [-1,1]){
          const u=x+.63*j,v=z+.395*k;
-         m.box(u,y+.119,v,1.125,.05,.67,0x269c9a);
-         m.ball(u,y+.156,v,.136,.041,.156,0x54743e);
-         m.ball(u,y+.16,v+.17,.042,.037,.052,0x91a268);
-         for(const sign of [-1,1])m.ball(u+.128*sign,y+.152,v+.044,.101,.017,.038,0x77895d)
+         m.box(u,y+.132,v,1.12,.055,.66,0x1ea6a3);
+         m.ball(u,y+.168,v,.136,.042,.156,0x54743e,9,5);
+         m.ball(u,y+.172,v+.17,.042,.037,.052,0x91a268,7,4);
+         for(const sign of [-1,1])m.ball(u+.128*sign,y+.164,v+.044,.101,.017,.038,0x77895d,6,4)
       }
-      for(const j of [-1,1])for(const k of [-1,1])m.box(x+j*1.24,y+.59,z+k*.79,.051,1.18,.051,wood);
-      m.box(x,y+1.22,z,2.84,.062,1.96,0x1c6669);reserve(p,1.35,.91)
+      for(const j of [-1,1])for(const k of [-1,1])m.box(x+j*1.26,y+.60,z+k*.81,.06,1.22,.06,wood);
+      for(const k of [-1,1])m.box(x,y+1.16,z+k*.81,2.62,.06,.06,wood);
+      m.box(x,y+1.24,z,2.90,.07,2.04,0x1c6669);
+      m.box(x,y+1.31,z,2.94,.04,.16,bronze);
+      reserve(p,1.38,.94)
    }
  }
  let monument=null;
@@ -51,17 +64,33 @@ function localLandmarks(i,city,blocks){
     m.finish=0;reserve(monument,1.81,1.56)
  }
  function shelter(x,y,z,cottage){
-    for(const s of [-1,1])for(const t of [-1,1])m.box(x+.64*s,y-.22,z+.56*t,.077,2.48,.077,wood);
-    m.box(x,y,z,1.62,.12,1.48,wood);
+    const deckW=cottage?2.05:1.62,deckL=cottage?1.98:1.48;
+    for(const s of [-1,1])for(const t of [-1,1])m.box(x+(deckW*.40)*s,y-.22,z+(deckL*.38)*t,.082,2.52,.082,wood);
+    m.box(x,y,z,deckW,.12,deckL,wood);
     if(cottage){
-       m.box(x,y+.54,z-.08,1.38,1.02,1.08,cream);
-       m.box(x,y+.47,z+.47,.38,.84,.035,0x29565c);
-       for(const s of [-1,1])m.box(x+s*.7,y+.61,z,.032,.47,.48,0x398e96)
-    }else m.box(x,y+.2,z-.41,1.29,.18,.27,0xbc8749);
-    m.rod([x,y+1.02,z],[x,y+1.71,z],1.42,0xb15c32,.045,4);
-    m.rod([x,y+1.67,z],[x,y+1.84,z],.098,bronze,.027,6);
+       m.box(x,y+.54,z-.22,1.42,1.04,1.12,cream);
+       m.box(x,y+.47,z+.35,.40,.86,.038,0x29565c);
+       m.finish=-1;
+       for(const s of [-1,1])m.box(x+s*.72,y+.61,z-.18,.034,.48,.52,0x29565c);
+       m.box(x+.42,y+.58,z+.35,.32,.46,.034,0x29565c);
+       m.finish=0;
+       // Deck railings, water-access ladder, two sun loungers, and warm terrace lantern.
+       for(const s of [-1,1]){
+          m.box(x+s*(deckW*.48),y+.34,z+.05,.04,.04,deckL*.92,wood);
+          m.box(x+s*(deckW*.48),y+.18,z+.05,.03,.28,.03,wood);
+          m.box(x+s*.42,y+.14,z+.66,.34,.06,.52,0xd8c39b);
+       }
+       for(const r of [0,1,2])m.box(x-.64,y-.14-r*.22,z+deckL*.50,.28,.035,.04,wood);
+       for(const s of [-1,1])m.box(x-.64+s*.13,y-.28,z+deckL*.50,.035,.84,.035,wood);
+       m.finish=-2;m.box(x-.24,y+.88,z+.38,.07,.09,.07,0xffd78a);m.finish=0;
+    }else{
+       m.box(x,y+.22,z-.42,1.32,.18,.28,0xbc8749);
+       for(const s of [-1,1])m.box(x+s*.54,y+.22,z+.08,.22,.16,.84,0xbc8749);
+    }
+    m.rod([x,y+1.02,z-(cottage?.18:0)],[x,y+1.76,z-(cottage?.18:0)],cottage?1.52:1.42,0xb15c32,.045,4);
+    m.rod([x,y+1.72,z-(cottage?.18:0)],[x,y+1.90,z-(cottage?.18:0)],.098,bronze,.027,6);
     if(cottage&&!local3.places.some(o=>o.type==='villa'))local3.places.push({p:[x,z],type:'villa',name:'Vila panggung · ilustrasi'});
-    reserve([x,z],.78,.69)
+    reserve([x,z],deckW*.48,deckL*.48)
  }
  // Sample a seaward normal. Avoid putting floating structures on another
  // island or on a pier, even when the shoreline is concave.
@@ -81,11 +110,16 @@ function localLandmarks(i,city,blocks){
     for(const s of [-1,0,1]){
        m.box(x+1.39*s,.18,z,.131,.147,2.95,wood);m.box(x,.18,z+s*1.37,2.91,.15,.143,wood);
        for(const t of [-1,1]){
-          m.rod([x+1.39*s,.019,z+1.36*t],[x+1.39*s,.29,z+1.36*t],.156,0x2483a8);
+          m.rod([x+1.39*s,.019,z+1.36*t],[x+1.39*s,.29,z+1.36*t],.162,0x2483a8,.162,10);
           m.box(x+1.39*s,.446,z+1.36*t,.049,.69,.049,cream);
           for(let j=-6;j<=6;j++)m.box(x+j*.215,-.29,z+1.36*t,.023,.94,.025,0x204847)
        }
     }
+    // Guard shed at corner of the floating fish farm.
+    m.box(x+1.05,.24,z+1.02,.76,.08,.76,wood);
+    for(const s of [-1,1])for(const t of [-1,1])m.box(x+1.05+s*.32,.68,z+1.02+t*.32,.04,.84,.04,wood);
+    m.box(x+1.05,1.12,z+1.02,.92,.06,.92,0x1c6669);
+    m.finish=-2;m.box(x+1.05,1.02,z+1.02,.06,.06,.06,0xffd78a);m.finish=0;
  });
  if(i.settled||resorts.has(i.id)){
     for(const p of city.ring){
@@ -130,18 +164,49 @@ function plantCoast(i,city){
     if(!positions.length)continue;
     const m=new Form();
     if(type===0){
-       for(let j=0;j<7;j++){
-          const a=TAU*j/7,k=[.48*Math.cos(a),.64,.48*Math.sin(a)];
-          m.rod([0,1.1,0],k,.062,0x604933,.046,4);
-          m.rod(k,[k[0]*1.29,-1.22,k[2]*1.29],.047,0x735337,.036,4)
+       // Stilt-rooted Rhizophora mangrove with secondary prop roots and layered foliage.
+       for(let j=0;j<9;j++){
+          const a=TAU*j/9,c=Math.cos(a),s=Math.sin(a),k=[.46*c,.58+.16*(j%2),.46*s];
+          m.rod([0,1.08,0],k,.058,0x5a432f,.042,5);
+          m.rod(k,[k[0]*1.38,-1.24,k[2]*1.38],.043,0x6e4e34,.032,5);
+          if(j%2===0)m.rod([k[0]*.85,.28,k[2]*.85],[k[0]*1.62,-1.18,k[2]*1.62],.028,0x674931,.022,4);
        }
-       m.rod([0,.4,0],[0,1.72,0],.112,0x5d4632,.067);
-       for(let j=0;j<4;j++)m.ball(.354*Math.sin(j*2.4),1.59+j*.14,.356*Math.cos(j*2.4),.69,.55,.68,j%2?0x337648:0x456f32,7,4)
+       m.rod([0,.35,0],[0,1.76,0],.115,0x58422f,.064,6);
+       for(let j=0;j<3;j++){
+          const a=j*TAU/3+.4;
+          m.rod([0,1.42,0],[.52*Math.cos(a),1.92,.52*Math.sin(a)],.048,0x5b4531,.028,5);
+       }
+       m.finish=1;
+       for(let j=0;j<7;j++){
+          const a=j*2.4,rad=j?(.46+.12*(j%2)):0;
+          m.ball(rad*Math.sin(a),1.62+(j?((j%3)*.19):.42),rad*Math.cos(a),.62-(j%2)*.08,.44,.60-(j%2)*.06,[0x2c6e42,0x3c7538,0x498134][j%3],8,5);
+       }
+       m.finish=0;
     }else if(type===1){
-       m.rod([0,-.22,0],[0,3.54,0],.081,0x805842,.036);
-       for(let j=0;j<4;j++)m.ball(.14*Math.sin(j*2.4),1.61+j*.57,0,1.31-.22*j,.46,1.27-.21*j,j%2?0x598135:0x44773a,8,4)
+       // Tiered coastal sea almond (Ketapang) with horizontal radiating limbs.
+       m.rod([0,-.24,0],[0,3.62,0],.11,0x76513d,.042,7);
+       for(let j=0;j<4;j++){
+          const y=1.55+j*.56,span=1.34-.20*j;
+          for(let b=0;b<3;b++){
+             const a=b*TAU/3+j*1.1;
+             m.rod([0,y-.14,0],[Math.cos(a)*span*.68,y+.04,Math.sin(a)*span*.68],.034,0x704c38,.018,4);
+          }
+          m.finish=1;
+          m.ball(.12*Math.sin(j*2.4),y+.14,.12*Math.cos(j*2.4),span,.34,span*.96,j%2?0x4f7c33:0x3c6f38,9,5);
+          m.ball(-.22*Math.cos(j*2.1),y+.26,.22*Math.sin(j*2.1),span*.66,.26,span*.66,0x5e8b38,7,4);
+          m.finish=0;
+       }
     }else{
-       for(let j=0;j<4;j++)m.ball(.26*Math.sin(j*2.4),.19+.05*j,.21*Math.cos(j*2.4),.3,.3,.35,j%2?0x89a038:0x527b30,6,4)
+       // Coastal pandanus / sea lettuce rosette blades.
+       m.finish=1;
+       for(let j=0;j<10;j++){
+          const a=j*TAU/10+.25,c=Math.cos(a),s=Math.sin(a),len=.48+.16*(j%3);
+          const col=[0x799834,0x4b772d,0x648b31][j%3];
+          m.rod([0,.04,0],[c*len*.55,.28+.08*(j%2),s*len*.55],.075,col,.055,4);
+          m.rod([c*len*.55,.28+.08*(j%2),s*len*.55],[c*len,.14,s*len],.055,col,.012,4);
+       }
+       m.ball(0,.26,0,.22,.18,.22,0x85a33b,7,4);
+       m.finish=0;
     }
     const mesh=new T.InstancedMesh(m.geometry(),solidMaterial('FOLIAGE',T.DoubleSide),positions.length);
     positions.forEach((p,k)=>{

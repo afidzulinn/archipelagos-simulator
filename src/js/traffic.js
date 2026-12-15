@@ -25,6 +25,11 @@ function ojekModel(){
  }
  m.box(0,.21,2.51,1.24,.87,.08,paint);
  m.box(0,1.84,0,.54,.18,3.95,trim);
+ // Cabin windshield, roof lifebuoy, side fenders, and bow/stern lamps.
+ m.face([-.62,1.14,-1.72],[.62,1.14,-1.72],[.58,1.62,-1.44],[-.58,1.62,-1.44],0x274c5e);
+ m.wheel(0,1.96,-.65,.22,.058,0xf26330,14,'y');
+ for(const s of [-1,1])for(const z of [-.9,.7])m.ball(.82*s,.44,z,.09,.14,.14,0x1a2229,6,4);
+ m.ball(0,1.94,-1.92,.06,.06,.06,0xfff0b2,6,4);
  m.rod([0,1.77,1.29],[0,2.69,1.29],.027,ivory);
  for(let k=0;k<2;k++)m.box(0,2.41+k*.168,1.575,.029,.17,.56,k?0xe94936:ivory);
  return m.geometry()

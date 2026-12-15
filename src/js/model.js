@@ -42,8 +42,11 @@ class Form extends Batch{
       const [z,y,w,h,x=0]=rows[i];return [x+c*w,y+s*h,z]
    },t)
  }
- wheel(x,y,z,R,r,t,n=20){
-   this.rings(n+1,5,(i,c,s)=>[x+r*s,y+(R+r*c)*Math.sin(TAU*i/n),z+(R+r*c)*Math.cos(TAU*i/n)],t)
+ wheel(x,y,z,R,r,t,n=20,axis='x'){
+   this.rings(n+1,5,(i,c,s)=>{
+     const a=(R+r*c)*Math.sin(TAU*i/n),b=(R+r*c)*Math.cos(TAU*i/n);
+     return axis==='y'?[x+b,y+r*s,z+a]:axis==='z'?[x+b,y+a,z+r*s]:[x+r*s,y+a,z+b]
+   },t)
  }
  make(kind='BOAT'){return new T.Mesh(this.geometry(),solidMaterial(kind,T.DoubleSide))}
 }

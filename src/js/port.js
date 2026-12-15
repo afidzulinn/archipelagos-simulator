@@ -55,6 +55,10 @@ function harbor(deck,placeName,gate){
     cuboid(1.455,.425,0,.149,.064,.136,red);
     cuboid(.855,.97,.164,.014,.684,.014,cream);
     for(const j of [0,1])cuboid(1.043,1.36+.117*j,.164,.178,.12,.01,j?red:cream);
+    // Side rubber fenders, steering console, and safety buoy on moored skiffs.
+    for(const s of [-1,1])for(const u of [-.55,.45])cuboid(u,.16,s*.46,.07,.11,.05,[.04,.05,.06]);
+    cuboid(-.74,.38,0,.09,.24,.16,cream);
+    cuboid(.15,.46,.36,.12,.12,.04,yellow);
     const obj=hull.mesh('BOAT',T.DoubleSide);
     obj.position.set(X,0,Z);obj.rotation.y=-Math.atan2(s,c)+side*.069;obj.scale.setScalar(side>0?.975:.821);
     landscape.push(obj);local3.skiffs.push(obj);
