@@ -80,13 +80,24 @@ const gardenFrag=`
  void main(){
    vec3 N=normalize(vN);
    if(!gl_FrontFacing)N=-N;
+   vec3 V=normalize(cameraPosition-vPos);
    vec2 q=vPos.xz+vec2(.46,.78)*vPos.y;
+   vec2 bump=texture2D(ripple,q*.85).rg-.5;
+   N=normalize(N+vec3(bump.x,bump.y*.5,-bump.x)*.22);
    float pore=texture2D(coast,q*3.4).b;
    float grain=texture2D(coast,q*.8).b;
-   float diff=.36+.58*abs(dot(N,sun))+.10*N.y;
-   float sheen=pow(1.-abs(clamp(dot(normalize(cameraPosition-vPos),N),-1.,1.)),2.);
-   vec3 col=vColor*(.52+grain*.64+pore*.34)*diff*vInfo.x;
-   col+=vColor*.23*sheen;
+   float nl=sat(dot(N,sun));
+   float diff=.34+.56*mix(nl,abs(dot(N,sun)),step(.01,vInfo.y))+.12*N.y;
+   float sheen=pow(1.-abs(clamp(dot(V,N),-1.,1.)),2.2);
+   // Directional sun-aligned underwater caustics on upward-facing reef surfaces.
+   vec2 cp=(vPos.xz+sun.xz*vPos.y*.34)*.21;
+   vec2 dr=vec2(tm*.019,-tm*.024);
+   float ca=texture2D(coast,cp+dr).g*texture2D(coast,cp.yx*1.23-dr*.8).g;
+   float caust=pow(sat(ca*1.65),1.8)*daytime*(1.-.65*storm)*max(0.,N.y)*exp(vPos.y*.09);
+   vec3 col=vColor*(.50+grain*.62+pore*.36)*diff*vInfo.x*(1.+vec3(.42,.78,.86)*caust*.85);
+   // Soft backlit translucency on swaying seagrass, gorgonians, and anemones.
+   float sss=step(.01,vInfo.y)*pow(sat(dot(-V,sun)),2.5)*.42;
+   col+=vColor*(.22*sheen+sss);
    col*=mix(vec3(.25,.38,.51),vec3(1.),daytime);
    gl_FragColor=vec4(encodeLight(col),1.);
  }`;

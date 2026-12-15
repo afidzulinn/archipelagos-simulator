@@ -23,5 +23,13 @@ void main(){
     vec3 b=.25*(tl+tr+bl+br);
     c=mix(center,mix(a,b,.31),.62);
   }
+  // Subtle highlight bloom on bright sun glints & warm night lamps (runs only when detail > 0).
+  vec2 sp=px*2.35;
+  vec3 h0=texture2D(finalColor,uv+vec2(sp.x,sp.y)).rgb;
+  vec3 h1=texture2D(finalColor,uv+vec2(-sp.x,sp.y)).rgb;
+  vec3 h2=texture2D(finalColor,uv+vec2(sp.x,-sp.y)).rgb;
+  vec3 h3=texture2D(finalColor,uv+vec2(-sp.x,-sp.y)).rgb;
+  vec3 glow=max(h0-.78,0.)+max(h1-.78,0.)+max(h2-.78,0.)+max(h3-.78,0.);
+  c=min(vec3(1.),c+glow*.115);
   gl_FragColor=vec4(c,1.);
 }

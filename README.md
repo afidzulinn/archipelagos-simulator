@@ -75,19 +75,22 @@ Uji integrasi opsional membutuhkan Chrome dan paket Python `playwright`. Jalanka
 ```text
 .
 ├── index.html                  # Hasil build single-HTML siap deploy statis (~8,70 MB)
-├── src/                        # Kode sumber JS, GLSL shaders, HTML, CSS, tekstur, font & JSON peta
+├── src/                        # Kode sumber terstruktur
 │   ├── build.cjs               # Bundler deterministik tanpa dependensi eksternal
-│   ├── islands.json            # 110 poligon & metadata Kepulauan Seribu
-│   ├── mainland.json           # Garis pantai daratan sekitar (Jakarta/Tangerang)
-│   ├── island-detail.json      # Paket OSM per pulau, termasuk 5.691 jejak bangunan ringkas
-│   └── geo-extra.json          # 67 dermaga OSM, grid BATNAS 120×200, zona OBIS, label fitur
+│   ├── js/                     # 35 modul simulasi, peta, 3D, selam, memancing, & audio
+│   ├── shaders/                # 9 GLSL vertex & fragment shader (.glsl, .vert, .frag)
+│   ├── views/                  # Template & fragmen HTML (template, chart, dive, fish, voyage)
+│   ├── styles/                 # 5 stylesheet CSS (chart, dive, fish, guide, voyage)
+│   ├── data/                   # islands.json, mainland.json, geo-extra.json, island-detail.json
+│   ├── assets/                 # Tekstur PNG/WebP, font Base64 (.b64), & berkas lisensi
+│   └── vendor/                 # Three.js (r160) & OrbitControls
 ├── scripts/
 │   ├── browser-check.py        # Uji Chrome opsional dengan Playwright
 │   └── smoke-test.cjs          # Verifikasi otomatis build, 110 pulau, NPC, spesies, dan rute A*
 ├── seribu_datasets/            # Pipeline unduh & pra-pemrosesan dataset geografis offline
 │   ├── download_datasets.py    # Pengunduh dataset mentah (OSM, BIG, BATNAS, DEMNAS, OBIS, dll.)
-│   ├── preprocess.py           # Filter & pemadatan data mentah -> src/islands.json & src/geo-extra.json
-│   ├── detail.py               # Ekstraksi jalan, dermaga, POI, zona, dan jejak bangunan OSM
+│   ├── preprocess.py           # Filter & pemadatan data mentah -> src/data/islands.json & geo-extra.json
+│   ├── detail.py               # Ekstraksi jalan, dermaga, POI, zona, dan jejak bangunan OSM -> src/data/island-detail.json
 │   ├── processed/              # Indeks 110 pulau, laporan cakupan, dan hasil praproses
 │   └── README.md               # Catatan teknis sumber & pengunduhan dataset mentah
 └── CODEX_HANDOFF.md            # Catatan arsitektur dan riwayat pengembangan

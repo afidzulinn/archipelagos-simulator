@@ -500,10 +500,10 @@ def process_bathymetry(isles: list[dict]) -> tuple[dict, dict]:
 
 
 def process_obis() -> tuple[dict, dict]:
-    """Cross-check 6,361 OBIS records against src/species.js (150 species) & north/south zones."""
+    """Cross-check 6,361 OBIS records against src/js/species.js (150 species) & north/south zones."""
     W, S, E, N = SERIBU_BBOX
     obis_raw = json.loads((RAW / "obis/occurrences.json").read_text(encoding="utf-8"))
-    sp_js = (ROOT / "src/species.js").read_text(encoding="utf-8")
+    sp_js = (ROOT / "src/js/species.js").read_text(encoding="utf-8")
     src_species = re.findall(r'\["([A-Z][a-z]+ [a-z]+)"', sp_js)
     sp_to_id = {name: idx for idx, name in enumerate(src_species)}
 
@@ -580,16 +580,16 @@ def process_obis() -> tuple[dict, dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--apply", action="store_true", help="Copy processed outputs into src/islands.json and src/geo-extra.json")
+    parser.add_argument("--apply", action="store_true", help="Copy processed outputs into src/data/islands.json and src/data/geo-extra.json")
     args = parser.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
-    # Read original islands.json from src/ (or backup if already applied once)
+    # Read original islands.json from src/data/ (or backup if already applied once)
     orig_backup = OUT / "islands_original_backup.json"
     if orig_backup.exists():
         src_isles = json.loads(orig_backup.read_text(encoding="utf-8"))
     else:
-        raw_text = (ROOT / "src/islands.json").read_text(encoding="utf-8")
+        raw_text = (ROOT / "src/data/islands.json").read_text(encoding="utf-8")
         orig_backup.write_text(raw_text, encoding="utf-8")
         src_isles = json.loads(raw_text)
 
@@ -626,9 +626,9 @@ def main() -> None:
     (OUT / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 
     if args.apply:
-        (ROOT / "src/islands.json").write_text(islands_txt, encoding="utf-8")
-        (ROOT / "src/geo-extra.json").write_text(extra_txt, encoding="utf-8")
-        print("Applied outputs to src/islands.json and src/geo-extra.json")
+        (ROOT / "src/data/islands.json").write_text(islands_txt, encoding="utf-8")
+        (ROOT / "src/data/geo-extra.json").write_text(extra_txt, encoding="utf-8")
+        print("Applied outputs to src/data/islands.json and src/data/geo-extra.json")
 
     print(f"Processed islands.json : {len(islands_txt):,} bytes ({island_stats['refined_from_big_count']} refined from BIG RBI, {len(island_stats['polygon_overlaps'])} overlaps)")
     print(f"Processed geo-extra.json: {len(extra_txt):,} bytes (jetties={pier_stats['total_jetties']}, bathy={bathy['w']}x{bathy['h']} [{bathy_stats['base64_bytes']:,} B b64], obis={obis_stats['matched']}/150)")

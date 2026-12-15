@@ -17,7 +17,7 @@ from shapely import STRtree, get_parts, line_merge, union_all
 from shapely.geometry import LineString, Point, Polygon
 
 ROOT = Path(__file__).resolve().parent
-SRC = ROOT.parent / "src"
+SRC = ROOT.parent / "src" / "data"
 RAW = ROOT / "raw" / "osm"
 X, Z = 110770, -110590
 # Midpoints of opposing edges, audited on the named pier ways. Preserve the
@@ -239,7 +239,7 @@ def generate():
         index.append({
             "id": i, "name": island["name"], "x": round(x * .128, 4),
             "z": round(z * .128, 4), "radius": round(radius * .128, 4),
-            "chunk": f"src/island-detail.json#/{i}" if i in data else None,
+            "chunk": f"src/data/island-detail.json#/{i}" if i in data else None,
             "pier": "way" if i in way_ids else "point" if str(i) in ports else None,
         })
     return data, report, index
@@ -247,7 +247,7 @@ def generate():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--apply", action="store_true", help="Write src/island-detail.json")
+    parser.add_argument("--apply", action="store_true", help="Write src/data/island-detail.json")
     args = parser.parse_args()
     chunks, report, index = generate()
     packed = json.dumps(chunks, separators=(",", ":"), ensure_ascii=False, sort_keys=True)

@@ -5,7 +5,7 @@
     "x": -1628.8379,
     "z": 1961.3039,
     "radius": 247.7571,
-    "chunk": "src/island-detail.json#/1",
+    "chunk": "src/data/island-detail.json#/1",
     "pier": "way"
   },
   {
@@ -77,7 +77,7 @@
     "x": -805.7038,
     "z": 2298.2194,
     "radius": 76.2906,
-    "chunk": "src/island-detail.json#/9",
+    "chunk": "src/data/island-detail.json#/9",
     "pier": "point"
   },
   {
@@ -86,7 +86,7 @@
     "x": -130.783,
     "z": 2783.4707,
     "radius": 22.3113,
-    "chunk": "src/island-detail.json#/10",
+    "chunk": "src/data/island-detail.json#/10",
     "pier": "way"
   },
   {
@@ -95,7 +95,7 @@
     "x": -3078.4844,
     "z": -2559.1694,
     "radius": 38.8914,
-    "chunk": "src/island-detail.json#/11",
+    "chunk": "src/data/island-detail.json#/11",
     "pier": "way"
   },
   {
@@ -104,7 +104,7 @@
     "x": -68.8483,
     "z": 2793.7476,
     "radius": 72.7051,
-    "chunk": "src/island-detail.json#/12",
+    "chunk": "src/data/island-detail.json#/12",
     "pier": "point"
   },
   {
@@ -113,7 +113,7 @@
     "x": -343.7358,
     "z": 3819.5606,
     "radius": 81.5269,
-    "chunk": "src/island-detail.json#/13",
+    "chunk": "src/data/island-detail.json#/13",
     "pier": "way"
   },
   {
@@ -122,7 +122,7 @@
     "x": -445.1012,
     "z": -1701.8799,
     "radius": 8.112,
-    "chunk": "src/island-detail.json#/14",
+    "chunk": "src/data/island-detail.json#/14",
     "pier": "point"
   },
   {
@@ -149,7 +149,7 @@
     "x": 1772.0627,
     "z": 5287.4633,
     "radius": 24.7833,
-    "chunk": "src/island-detail.json#/17",
+    "chunk": "src/data/island-detail.json#/17",
     "pier": "point"
   },
   {
@@ -185,7 +185,7 @@
     "x": -358.6609,
     "z": -1266.4802,
     "radius": 19.1175,
-    "chunk": "src/island-detail.json#/21",
+    "chunk": "src/data/island-detail.json#/21",
     "pier": "point"
   },
   {
@@ -194,7 +194,7 @@
     "x": -862.2741,
     "z": -1124.7155,
     "radius": 50.3187,
-    "chunk": "src/island-detail.json#/22",
+    "chunk": "src/data/island-detail.json#/22",
     "pier": "point"
   },
   {
@@ -221,7 +221,7 @@
     "x": -1106.8174,
     "z": -1485.7641,
     "radius": 22.4666,
-    "chunk": "src/island-detail.json#/25",
+    "chunk": "src/data/island-detail.json#/25",
     "pier": "way"
   },
   {
@@ -230,7 +230,7 @@
     "x": -904.4433,
     "z": -1024.8596,
     "radius": 29.8181,
-    "chunk": "src/island-detail.json#/26",
+    "chunk": "src/data/island-detail.json#/26",
     "pier": "point"
   },
   {
@@ -239,7 +239,7 @@
     "x": -598.7393,
     "z": 29.4683,
     "radius": 42.3544,
-    "chunk": "src/island-detail.json#/27",
+    "chunk": "src/data/island-detail.json#/27",
     "pier": "point"
   },
   {
@@ -266,7 +266,7 @@
     "x": 3321.7502,
     "z": 4212.1859,
     "radius": 46.6932,
-    "chunk": "src/island-detail.json#/30",
+    "chunk": "src/data/island-detail.json#/30",
     "pier": "way"
   },
   {
@@ -275,7 +275,7 @@
     "x": -741.8435,
     "z": -1247.1792,
     "radius": 30.4397,
-    "chunk": "src/island-detail.json#/31",
+    "chunk": "src/data/island-detail.json#/31",
     "pier": "point"
   },
   {
@@ -284,7 +284,7 @@
     "x": -738.1536,
     "z": -983.6798,
     "radius": 10.372,
-    "chunk": "src/island-detail.json#/32",
+    "chunk": "src/data/island-detail.json#/32",
     "pier": "point"
   },
   {
@@ -320,7 +320,7 @@
     "x": -161.827,
     "z": 2893.2538,
     "radius": 28.4082,
-    "chunk": "src/island-detail.json#/36",
+    "chunk": "src/data/island-detail.json#/36",
     "pier": "point"
   },
   {
@@ -338,7 +338,7 @@
     "x": -909.1612,
     "z": -505.1787,
     "radius": 32.298,
-    "chunk": "src/island-detail.json#/38",
+    "chunk": "src/data/island-detail.json#/38",
     "pier": "way"
   },
   {
@@ -347,7 +347,7 @@
     "x": -2109.6988,
     "z": -6434.9578,
     "radius": 49.9216,
-    "chunk": "src/island-detail.json#/39",
+    "chunk": "src/data/island-detail.json#/39",
     "pier": "point"
   },
   {
@@ -356,7 +356,7 @@
     "x": -448.4551,
     "z": -110.2637,
     "radius": 42.7723,
-    "chunk": "src/island-detail.json#/40",
+    "chunk": "src/data/island-detail.json#/40",
     "pier": "way"
   },
   {
@@ -365,7 +365,7 @@
     "x": -130.3364,
     "z": 1061.4071,
     "radius": 37.1973,
-    "chunk": "src/island-detail.json#/41",
+    "chunk": "src/data/island-detail.json#/41",
     "pier": "way"
   },
   {
@@ -374,7 +374,7 @@
     "x": 146.0938,
     "z": 2818.6004,
     "radius": 170.7394,
-    "chunk": "src/island-detail.json#/42",
+    "chunk": "src/data/island-detail.json#/42",
     "pier": "way"
   },
   {
@@ -383,7 +383,7 @@
     "x": -383.9859,
     "z": 2864.7602,
     "radius": 16.9852,
-    "chunk": "src/island-detail.json#/43",
+    "chunk": "src/data/island-detail.json#/43",
     "pier": null
   },
   {
@@ -428,7 +428,7 @@
     "x": 54.3698,
     "z": 1215.7907,
     "radius": 60.13,
-    "chunk": "src/island-detail.json#/48",
+    "chunk": "src/data/island-detail.json#/48",
     "pier": "way"
   },
   {
@@ -446,7 +446,7 @@
     "x": -220.1718,
     "z": 3930.9596,
     "radius": 60.7297,
-    "chunk": "src/island-detail.json#/50",
+    "chunk": "src/data/island-detail.json#/50",
     "pier": "point"
   },
   {
@@ -455,7 +455,7 @@
     "x": -375.8665,
     "z": -569.1298,
     "radius": 30.3237,
-    "chunk": "src/island-detail.json#/51",
+    "chunk": "src/data/island-detail.json#/51",
     "pier": "point"
   },
   {
@@ -464,7 +464,7 @@
     "x": -1172.7087,
     "z": -1287.126,
     "radius": 39.8903,
-    "chunk": "src/island-detail.json#/52",
+    "chunk": "src/data/island-detail.json#/52",
     "pier": "point"
   },
   {
@@ -482,7 +482,7 @@
     "x": -627.8862,
     "z": 719.358,
     "radius": 5.9315,
-    "chunk": "src/island-detail.json#/54",
+    "chunk": "src/data/island-detail.json#/54",
     "pier": "way"
   },
   {
@@ -491,7 +491,7 @@
     "x": -614.6221,
     "z": -152.9023,
     "radius": 44.0936,
-    "chunk": "src/island-detail.json#/55",
+    "chunk": "src/data/island-detail.json#/55",
     "pier": "way"
   },
   {
@@ -500,7 +500,7 @@
     "x": -456.7162,
     "z": -672.6618,
     "radius": 78.1628,
-    "chunk": "src/island-detail.json#/56",
+    "chunk": "src/data/island-detail.json#/56",
     "pier": "way"
   },
   {
@@ -509,7 +509,7 @@
     "x": 3405.5965,
     "z": 5261.3067,
     "radius": 2.1363,
-    "chunk": "src/island-detail.json#/57",
+    "chunk": "src/data/island-detail.json#/57",
     "pier": null
   },
   {
@@ -536,7 +536,7 @@
     "x": -1263.4316,
     "z": 4204.7755,
     "radius": 48.033,
-    "chunk": "src/island-detail.json#/60",
+    "chunk": "src/data/island-detail.json#/60",
     "pier": "way"
   },
   {
@@ -545,7 +545,7 @@
     "x": -579.0935,
     "z": -79.2582,
     "radius": 78.6568,
-    "chunk": "src/island-detail.json#/61",
+    "chunk": "src/data/island-detail.json#/61",
     "pier": "way"
   },
   {
@@ -554,7 +554,7 @@
     "x": -127.5886,
     "z": 1131.0338,
     "radius": 63.3675,
-    "chunk": "src/island-detail.json#/62",
+    "chunk": "src/data/island-detail.json#/62",
     "pier": "point"
   },
   {
@@ -572,7 +572,7 @@
     "x": 1451.0409,
     "z": 498.0974,
     "radius": 26.7974,
-    "chunk": "src/island-detail.json#/64",
+    "chunk": "src/data/island-detail.json#/64",
     "pier": "way"
   },
   {
@@ -581,7 +581,7 @@
     "x": 295.1047,
     "z": 4020.0573,
     "radius": 43.7355,
-    "chunk": "src/island-detail.json#/65",
+    "chunk": "src/data/island-detail.json#/65",
     "pier": null
   },
   {
@@ -590,7 +590,7 @@
     "x": -1180.0263,
     "z": -1451.582,
     "radius": 23.624,
-    "chunk": "src/island-detail.json#/66",
+    "chunk": "src/data/island-detail.json#/66",
     "pier": "point"
   },
   {
@@ -599,7 +599,7 @@
     "x": -479.0368,
     "z": 685.4881,
     "radius": 10.098,
-    "chunk": "src/island-detail.json#/67",
+    "chunk": "src/data/island-detail.json#/67",
     "pier": "way"
   },
   {
@@ -608,7 +608,7 @@
     "x": 3364.2355,
     "z": 4594.4175,
     "radius": 14.2583,
-    "chunk": "src/island-detail.json#/68",
+    "chunk": "src/data/island-detail.json#/68",
     "pier": null
   },
   {
@@ -617,7 +617,7 @@
     "x": -533.8653,
     "z": -459.5094,
     "radius": 15.1409,
-    "chunk": "src/island-detail.json#/69",
+    "chunk": "src/data/island-detail.json#/69",
     "pier": "way"
   },
   {
@@ -626,7 +626,7 @@
     "x": -360.0213,
     "z": -1062.553,
     "radius": 40.4742,
-    "chunk": "src/island-detail.json#/70",
+    "chunk": "src/data/island-detail.json#/70",
     "pier": null
   },
   {
@@ -635,7 +635,7 @@
     "x": -810.7145,
     "z": -600.6831,
     "radius": 69.4733,
-    "chunk": "src/island-detail.json#/71",
+    "chunk": "src/data/island-detail.json#/71",
     "pier": "point"
   },
   {
@@ -653,7 +653,7 @@
     "x": 1917.4829,
     "z": 5178.2102,
     "radius": 12.285,
-    "chunk": "src/island-detail.json#/73",
+    "chunk": "src/data/island-detail.json#/73",
     "pier": "point"
   },
   {
@@ -662,7 +662,7 @@
     "x": -804.1512,
     "z": -991.9764,
     "radius": 34.3414,
-    "chunk": "src/island-detail.json#/74",
+    "chunk": "src/data/island-detail.json#/74",
     "pier": "way"
   },
   {
@@ -671,7 +671,7 @@
     "x": -974.6768,
     "z": -1235.2036,
     "radius": 39.0105,
-    "chunk": "src/island-detail.json#/75",
+    "chunk": "src/data/island-detail.json#/75",
     "pier": "way"
   },
   {
@@ -680,7 +680,7 @@
     "x": -1200.5207,
     "z": -1952.2663,
     "radius": 19.1264,
-    "chunk": "src/island-detail.json#/76",
+    "chunk": "src/data/island-detail.json#/76",
     "pier": "way"
   },
   {
@@ -689,7 +689,7 @@
     "x": -1667.3093,
     "z": -3384.9345,
     "radius": 39.6434,
-    "chunk": "src/island-detail.json#/77",
+    "chunk": "src/data/island-detail.json#/77",
     "pier": null
   },
   {
@@ -698,7 +698,7 @@
     "x": -1010.2947,
     "z": 574.3206,
     "radius": 69.2337,
-    "chunk": "src/island-detail.json#/78",
+    "chunk": "src/data/island-detail.json#/78",
     "pier": null
   },
   {
@@ -707,7 +707,7 @@
     "x": -380.6872,
     "z": 1457.8536,
     "radius": 38.5274,
-    "chunk": "src/island-detail.json#/79",
+    "chunk": "src/data/island-detail.json#/79",
     "pier": null
   },
   {
@@ -716,7 +716,7 @@
     "x": -531.1764,
     "z": -588.4669,
     "radius": 12.0449,
-    "chunk": "src/island-detail.json#/80",
+    "chunk": "src/data/island-detail.json#/80",
     "pier": "point"
   },
   {
@@ -725,7 +725,7 @@
     "x": -690.9907,
     "z": -562.4059,
     "radius": 8.6821,
-    "chunk": "src/island-detail.json#/81",
+    "chunk": "src/data/island-detail.json#/81",
     "pier": "point"
   },
   {
@@ -734,7 +734,7 @@
     "x": -1107.7276,
     "z": 424.6904,
     "radius": 14.3476,
-    "chunk": "src/island-detail.json#/82",
+    "chunk": "src/data/island-detail.json#/82",
     "pier": null
   },
   {
@@ -743,7 +743,7 @@
     "x": -851.3162,
     "z": -2233.3447,
     "radius": 110.2836,
-    "chunk": "src/island-detail.json#/83",
+    "chunk": "src/data/island-detail.json#/83",
     "pier": "way"
   },
   {
@@ -752,7 +752,7 @@
     "x": -966.5453,
     "z": -1840.2459,
     "radius": 42.9174,
-    "chunk": "src/island-detail.json#/84",
+    "chunk": "src/data/island-detail.json#/84",
     "pier": "way"
   },
   {
@@ -761,7 +761,7 @@
     "x": 1784.7333,
     "z": 5368.3677,
     "radius": 14.81,
-    "chunk": "src/island-detail.json#/85",
+    "chunk": "src/data/island-detail.json#/85",
     "pier": "way"
   },
   {
@@ -797,7 +797,7 @@
     "x": -1056.7919,
     "z": -2074.7179,
     "radius": 54.3581,
-    "chunk": "src/island-detail.json#/89",
+    "chunk": "src/data/island-detail.json#/89",
     "pier": "point"
   },
   {
@@ -806,7 +806,7 @@
     "x": -1214.7687,
     "z": -2580.7941,
     "radius": 32.2479,
-    "chunk": "src/island-detail.json#/90",
+    "chunk": "src/data/island-detail.json#/90",
     "pier": null
   },
   {
@@ -824,7 +824,7 @@
     "x": -588.7576,
     "z": -952.3622,
     "radius": 26.4235,
-    "chunk": "src/island-detail.json#/92",
+    "chunk": "src/data/island-detail.json#/92",
     "pier": "way"
   },
   {
@@ -833,7 +833,7 @@
     "x": 1372.6604,
     "z": 4496.4422,
     "radius": 65.5586,
-    "chunk": "src/island-detail.json#/93",
+    "chunk": "src/data/island-detail.json#/93",
     "pier": "way"
   },
   {
@@ -842,7 +842,7 @@
     "x": -1231.8971,
     "z": 2039.0673,
     "radius": 101.2809,
-    "chunk": "src/island-detail.json#/94",
+    "chunk": "src/data/island-detail.json#/94",
     "pier": "way"
   },
   {
@@ -851,7 +851,7 @@
     "x": 1939.615,
     "z": 5319.6161,
     "radius": 23.3024,
-    "chunk": "src/island-detail.json#/95",
+    "chunk": "src/data/island-detail.json#/95",
     "pier": "point"
   },
   {
@@ -860,7 +860,7 @@
     "x": -410.3133,
     "z": -1192.7937,
     "radius": 23.8057,
-    "chunk": "src/island-detail.json#/96",
+    "chunk": "src/data/island-detail.json#/96",
     "pier": "way"
   },
   {
@@ -878,7 +878,7 @@
     "x": -825.8728,
     "z": -1071.4313,
     "radius": 7.9218,
-    "chunk": "src/island-detail.json#/98",
+    "chunk": "src/data/island-detail.json#/98",
     "pier": "way"
   },
   {
@@ -887,7 +887,7 @@
     "x": -1170.348,
     "z": -2073.7837,
     "radius": 23.5904,
-    "chunk": "src/island-detail.json#/99",
+    "chunk": "src/data/island-detail.json#/99",
     "pier": "point"
   },
   {
@@ -896,7 +896,7 @@
     "x": -706.646,
     "z": 1567.1067,
     "radius": 23.9319,
-    "chunk": "src/island-detail.json#/100",
+    "chunk": "src/data/island-detail.json#/100",
     "pier": "way"
   },
   {
@@ -905,7 +905,7 @@
     "x": -420.0895,
     "z": -350.8163,
     "radius": 73.3748,
-    "chunk": "src/island-detail.json#/101",
+    "chunk": "src/data/island-detail.json#/101",
     "pier": "way"
   },
   {
@@ -914,7 +914,7 @@
     "x": 1166.8955,
     "z": 4451.4156,
     "radius": 66.9535,
-    "chunk": "src/island-detail.json#/102",
+    "chunk": "src/data/island-detail.json#/102",
     "pier": "way"
   },
   {
@@ -923,7 +923,7 @@
     "x": 2427.0221,
     "z": 4872.8721,
     "radius": 28.6843,
-    "chunk": "src/island-detail.json#/103",
+    "chunk": "src/data/island-detail.json#/103",
     "pier": "way"
   },
   {
@@ -932,7 +932,7 @@
     "x": 59.4918,
     "z": 2753.1743,
     "radius": 12.7569,
-    "chunk": "src/island-detail.json#/104",
+    "chunk": "src/data/island-detail.json#/104",
     "pier": "way"
   },
   {
@@ -941,7 +941,7 @@
     "x": -1960.9849,
     "z": -3482.8624,
     "radius": 28.2255,
-    "chunk": "src/island-detail.json#/105",
+    "chunk": "src/data/island-detail.json#/105",
     "pier": "point"
   },
   {
@@ -950,7 +950,7 @@
     "x": -716.8255,
     "z": -929.9894,
     "radius": 43.7789,
-    "chunk": "src/island-detail.json#/106",
+    "chunk": "src/data/island-detail.json#/106",
     "pier": "way"
   },
   {
@@ -959,7 +959,7 @@
     "x": -704.9339,
     "z": 130.2485,
     "radius": 10.7361,
-    "chunk": "src/island-detail.json#/107",
+    "chunk": "src/data/island-detail.json#/107",
     "pier": "way"
   },
   {

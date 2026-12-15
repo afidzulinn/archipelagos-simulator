@@ -105,9 +105,9 @@ try {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
 
-console.log('2. Validating src/islands.json & src/geo-extra.json...');
-const islands = JSON.parse(readSrc('islands.json'));
-const chunks = JSON.parse(readSrc('island-detail.json'));
+console.log('2. Validating src/data/islands.json & src/data/geo-extra.json...');
+const islands = JSON.parse(readSrc('data/islands.json'));
+const chunks = JSON.parse(readSrc('data/island-detail.json'));
 const metadata = JSON.parse(fs.readFileSync(path.join(root, 'seribu_datasets', 'processed', 'islands_metadata.json'), 'utf8'));
 assert.equal(metadata.length, islands.length);
 const mappedPiers = Object.values(chunks).filter(v => v.pier);
@@ -125,7 +125,7 @@ for (const [id, chunk] of Object.entries(chunks)) {
 }
 assert(footprints > 5000);
 ok(footprints + ' compact OSM footprints, 37 mapped piers and finite road coordinates');
-const geoExtra = JSON.parse(readSrc('geo-extra.json'));
+const geoExtra = JSON.parse(readSrc('data/geo-extra.json'));
 assert.equal(islands.length, 110, 'Expected 110 islands');
 islands.forEach((isle, idx) => {
   assert.equal(isle.id, idx + 1, `Island ID mismatch at index ${idx}`);
@@ -154,13 +154,13 @@ assert(Object.keys(obisZones).length >= 80, 'Expected >=80 OBIS-verified species
 ok(`Data OK: 110 islands, 11/11 settled piers (${jettyIds.length} total), ${geoExtra.bathy.w}x${geoExtra.bathy.h} BATNAS, ${Object.keys(obisZones).length} OBIS species`);
 
 console.log('3. Running headless engine simulation (all 110 islands)...');
-const engine = '!' + readSrc('three.min.js').slice(readSrc('three.min.js').indexOf('/**'));
+const engine = '!' + readSrc('vendor/three.min.js').slice(readSrc('vendor/three.min.js').indexOf('/**'));
 const modules = [
   'main.js', 'field.js', 'geo.js', 'utility.js', 'terrain.js', 'trees.js',
   'species.js', 'journal.js', 'places.js', 'arch.js', 'port.js', 'garden.js',
   'walk.js', 'model.js', 'cutter.js', 'helm.js', 'fauna.js', 'wreck.js', 'people.js', 'village.js', 'island.js', 'coastal.js', 'traffic.js', 'explore.js', 'sound.js'
 ];
-const appCode = modules.map(readSrc).join('\n').replace(/\/\*@([\w.]+)\*\//g, (_, name) => '`\n' + readSrc(name) + '`');
+const appCode = modules.map(f => readSrc('js/' + f)).join('\n').replace(/\/\*@([\w.]+)\*\//g, (_, name) => '`\n' + readSrc('shaders/' + name) + '`');
 const els = new Map();
 const mockDoc = {
   body: { classList: { contains: () => false, toggle() {} } },
@@ -171,10 +171,10 @@ const THREE = {};
 new Function('exports', 'module', engine)(THREE, { exports: THREE });
 const harness = [
   `'use strict';`,
-  `const source = ${readSrc('islands.json')};`,
-  `const shorelines = ${readSrc('mainland.json')};`,
-  `const geoExtra = ${readSrc('geo-extra.json')};`,
-  `const islandDetail = ${readSrc('island-detail.json')};`,
+  `const source = ${readSrc('data/islands.json')};`,
+  `const shorelines = ${readSrc('data/mainland.json')};`,
+  `const geoExtra = ${readSrc('data/geo-extra.json')};`,
+  `const islandDetail = ${readSrc('data/island-detail.json')};`,
   `const assets = {}, icons = {};`,
   `function updateCam(){}`,
   `function islandsFish(){}`,
@@ -232,7 +232,7 @@ const reefSample = new Set([...settledIds, 3, 24, 47, 57, 70, 84, 94]);
 for (const isle of sim.isles) {
   const entry = metadata[isle.id-1];
   assert.equal(entry.id, isle.id);
-  assert.equal(entry.chunk, chunks[isle.id] ? 'src/island-detail.json#/' + isle.id : null);
+  assert.equal(entry.chunk, chunks[isle.id] ? 'src/data/island-detail.json#/' + isle.id : null);
   assert(Math.abs(entry.x-isle.box.mx*128) < .001 && Math.abs(entry.z-isle.box.mz*128) < .001, 'Stale detail origin');
   assert(isle.ring.every(([x,z])=>Math.hypot(x*128-entry.x,z*128-entry.z) < entry.radius+.001), 'Invalid chunk radius');
   const ti = Date.now();

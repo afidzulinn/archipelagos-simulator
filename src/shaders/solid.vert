@@ -50,6 +50,16 @@ void main(){
   #endif
 #endif
 
+  #ifdef PALM
+   float bend=smoothstep(.7,3.4,position.y);
+   float breeze=.45+.65*wind+storm*.85;
+   float gust=sin(tm*(1.35+.45*wind)+position.x*.18+position.z*.15);
+   float flutter=info.x*sin(tm*(3.4+wind)+position.x*1.7-position.z*1.5)*.022;
+   float dx=(.085*gust*bend+flutter)*breeze;
+   shaped.x+=dx;
+   shaped.z+=dx*.65;
+   shaped.y-=abs(dx)*.16*info.x;
+  #endif
   #ifdef CLOWN
    float phase=tm*2.1+instanceMatrix[3].x*1.62+instanceMatrix[3].z;
    shaped.z+=.036*sin(phase*6.+position.x*11.)*(1.-smoothstep(-.2,.1,position.x));
