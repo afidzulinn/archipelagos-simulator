@@ -15550,8 +15550,9 @@ body{--padMap:clamp(24px,3vw,56px);--cardW:clamp(308px,23.8vw,372px);--sea:#89e7
 #mapPage #legend svg{height:15px;width:15px;stroke-width:2}
 #mapBottom{right:var(--padMap);bottom:var(--padMap);gap:19px;color:#d4e9ed;text-shadow:0 1px 5px #001621;align-items:flex-end}
 #location,#scaleBar{font-family:Consolas,monospace;font-size:11.5px;letter-spacing:.25px}
-#scaleBar{display:flex;gap:6px;align-items:center;margin-bottom:1px}
-#scaleBar b{font-weight:500}#scaleBar i{display:inline-block;border:1px solid currentColor;border-top:none;height:6px}
+#scaleBar{display:flex;gap:7px;align-items:center;margin-bottom:1px;font-variant-numeric:tabular-nums}
+#scaleRatio{font-style:normal;font-weight:600;color:#f3fbfc;padding-right:8px;border-right:1px solid #d4e9ed4d;white-space:nowrap}
+#scaleBar b{font-weight:500;white-space:nowrap}#scaleBar i{display:inline-block;border:1px solid currentColor;height:5px;background:repeating-linear-gradient(90deg,currentColor 0 25%,transparent 25% 50%)}
 #sourceBtn{color:inherit;font-size:11.8px;text-shadow:inherit;line-height:1.12}
 #hoverInfo{position:fixed;pointer-events:none;background:#05212ff2;border:1px solid #d7f0ff44;padding:9px 13px;box-shadow:var(--shadow);border-radius:11px;font-size:13px;z-index:8}
 #hoverInfo span{font-size:12px;color:#c1d6df;display:block;margin-top:3px}
@@ -15590,7 +15591,7 @@ body{--padMap:clamp(24px,3vw,56px);--cardW:clamp(308px,23.8vw,372px);--sea:#89e7
  #islandCard{bottom:max(36px,calc(env(safe-area-inset-bottom) + 24px));left:12px;width:calc(100vw - 24px);border-radius:17px}
  #cardCopy{padding:13px 15px 14px}#category{font-size:9px}#iName{font-size:26px;margin:6px 0 3px}#iWard{font-size:11px}
  #actions{margin-top:10px}#actions button{height:35px;font-size:12px}#actions #visit{flex:1}#mapPage #visit i:last-child{display:flex}
- #mapBottom{bottom:max(12px,env(safe-area-inset-bottom));left:16px;right:16px;justify-content:space-between}#scaleBar,#sourceBtn{font-size:10.5px}
+ #mapBottom{bottom:max(12px,env(safe-area-inset-bottom));left:16px;right:16px;justify-content:space-between;gap:8px}#scaleBar,#sourceBtn{font-size:10.5px}#scaleBar{gap:5px}#scaleRatio{padding-right:6px}
  #mapPage #meter{top:132px;bottom:auto;max-width:93vw;width:max-content}#layersPanel{top:66px}
  #mapPage .menu{max-height:calc(100dvh - 142px);overflow:auto}#results{max-height:calc(100dvh - 235px)}
  #isleHeading{font-size:19px;max-width:36vw}#ui .brand{gap:8px}#backMap{font-size:12px;padding:8px 11px}
@@ -16098,7 +16099,7 @@ body.walking #scene:active{cursor:grabbing}
     <button class="sheet" id="fit" aria-label="Lihat seluruh kepulauan" title="Lihat semua pulau" data-ico="fit"></button>
   </div>
   <div id="legend"><span><i class="solidPt"></i>Permukiman</span><span><i class="openPt"></i>Pulau lain</span><span><i data-ico="anchor"></i>Pelabuhan</span></div>
-  <div id="mapBottom"><span id="scaleBar"><b></b><i></i></span><span id="location"></span><button id="sourceBtn">© OpenStreetMap · Sumber</button></div>
+  <div id="mapBottom"><span id="scaleBar" title="Skala numerik perkiraan (96 DPI) &amp; skala grafis · Referensi pantai RBI 1:25.000"><em id="scaleRatio"></em><b id="scaleDist"></b><i></i></span><span id="location"></span><button id="sourceBtn">© OpenStreetMap · Sumber</button></div>
   <div id="hoverInfo" hidden></div>
   <div class="veil" hidden id="infoPane">
     <article class="sheet" role="dialog" aria-modal="true" aria-label="Informasi peta">
@@ -19539,6 +19540,12 @@ function seaWord(g,q,lon,lat,size,spacing,angle=0){
    if('letterSpacing'in g)g.letterSpacing=spacing+'px';
    g.shadowBlur=4;g.shadowColor='#003344cc';g.fillText(q,0,0);g.restore()
 }
+function mapRatio(k){
+  // Representative fraction at CSS 96 DPI (1 CSS px = 0.0254/96 m; 1 world unit = 1 km).
+  const raw=3779527.559/Math.max(k,.1);
+  const step=raw>=100000?1000:raw>=10000?500:raw>=2000?100:50;
+  return '1 : '+Math.max(50,Math.round(raw/step)*step).toLocaleString('id-ID')
+}
 function paintInk(){
   const s=mapState,g=mapContext,w=innerWidth,h=innerHeight,k=s.k,small=compact(),mob=mobileMap();
   const [x0,z0]=worldAt(0,0),[x1,z1]=worldAt(w,h);
@@ -19677,8 +19684,9 @@ function paintInk(){
     if(v.length===2)path(g,v,'#ffe5aa',2.3,[7,5]);
     for(const p of v)circle(g,p[0],p[1],5.1,'#f49445','#fff',2)
   }
-  const len=[.005,.01,.02,.05,.1,.2,.5,1,2,5,10,20,50].filter(d=>d*k<(small?62:105)).pop()||.005;
-  $('scaleBar').firstElementChild.textContent=len<1?Math.round(len*1000)+' m':len+' km';
+  const len=[.005,.01,.02,.05,.1,.2,.5,1,2,5,10,20,50].filter(d=>d*k<(small?54:105)).pop()||.005;
+  $('scaleRatio').textContent=mapRatio(k);
+  $('scaleDist').textContent=len<1?Math.round(len*1000)+' m':len+' km';
   $('scaleBar').lastElementChild.style.width=(len*k)+'px';
   if(!s.hover)$('location').textContent=active?coords(chosen.x,chosen.z):coords(s.x,s.z);
 }

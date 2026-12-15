@@ -120,6 +120,12 @@ function seaWord(g,q,lon,lat,size,spacing,angle=0){
    if('letterSpacing'in g)g.letterSpacing=spacing+'px';
    g.shadowBlur=4;g.shadowColor='#003344cc';g.fillText(q,0,0);g.restore()
 }
+function mapRatio(k){
+  // Representative fraction at CSS 96 DPI (1 CSS px = 0.0254/96 m; 1 world unit = 1 km).
+  const raw=3779527.559/Math.max(k,.1);
+  const step=raw>=100000?1000:raw>=10000?500:raw>=2000?100:50;
+  return '1 : '+Math.max(50,Math.round(raw/step)*step).toLocaleString('id-ID')
+}
 function paintInk(){
   const s=mapState,g=mapContext,w=innerWidth,h=innerHeight,k=s.k,small=compact(),mob=mobileMap();
   const [x0,z0]=worldAt(0,0),[x1,z1]=worldAt(w,h);
@@ -258,8 +264,9 @@ function paintInk(){
     if(v.length===2)path(g,v,'#ffe5aa',2.3,[7,5]);
     for(const p of v)circle(g,p[0],p[1],5.1,'#f49445','#fff',2)
   }
-  const len=[.005,.01,.02,.05,.1,.2,.5,1,2,5,10,20,50].filter(d=>d*k<(small?62:105)).pop()||.005;
-  $('scaleBar').firstElementChild.textContent=len<1?Math.round(len*1000)+' m':len+' km';
+  const len=[.005,.01,.02,.05,.1,.2,.5,1,2,5,10,20,50].filter(d=>d*k<(small?54:105)).pop()||.005;
+  $('scaleRatio').textContent=mapRatio(k);
+  $('scaleDist').textContent=len<1?Math.round(len*1000)+' m':len+' km';
   $('scaleBar').lastElementChild.style.width=(len*k)+'px';
   if(!s.hover)$('location').textContent=active?coords(chosen.x,chosen.z):coords(s.x,s.z);
 }
