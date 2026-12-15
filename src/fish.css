@@ -1,0 +1,69 @@
+#mapPage #mapGuide{background:#092a3d;color:#a9f4e6}
+#mapPage #startFish,#goFish,#castAct,#release{background:#ffca88;color:#162933;font-weight:710}
+#mapPage #startFish{flex:1.03;padding:0 9px;gap:6px}
+#mapPage #actions{gap:7px}
+#mapPage #visit{padding:0 8px;gap:6px;color:#96eee0;background:#104451;border-color:#77eadc62;flex:1.16}
+#mapPage #visit i:last-child{margin-left:0}
+#mapPage .cardOver #shareCoord{display:inline-flex!important;margin-left:auto;margin-right:5px;height:27px;width:27px;color:#cde4e6}
+#mapPage #shareCoord svg{width:16px;height:16px}
+.noGPU #mapPage #startFish{display:none}
+#mapPage #focusIsland{width:39px}
+#goFish{height:var(--btn);padding:0 19px;gap:7px}
+#mapPage #startFish:hover,#goFish:hover,#castAct:enabled:hover,#release:hover{background:#ffdcaa}
+#fishHud{position:fixed;inset:0;pointer-events:none;z-index:4;background:linear-gradient(#021a2bc4,transparent 21%,transparent 67%,#021727a8)}
+body.fishing #fishHud .dockBtn{backdrop-filter:none} .fishing #scene,.fishing #scene:active{cursor:crosshair}
+#fishHud button,#landed{pointer-events:auto;touch-action:manipulation}
+#tackle{position:absolute;inset:0;width:100%;height:100%}
+.castHead,.fishLocale,.fishToggles,.castButtons,.catchBtns,.catchMeta,.bookTitle,.bookTools,.fishFilters,.fishTabs,.specTop,#bookFoot,#bookFoot div,.reelLabel{display:flex;align-items:center;gap:10px}
+.castHead,.reelLabel,.specTop,.bookTitle,#bookFoot{justify-content:space-between}
+.castHead{position:absolute;left:var(--padMap);right:var(--padMap);top:max(env(safe-area-inset-top),var(--padMap))}
+.fishLocale{gap:17px;text-shadow:0 2px 11px #00132188}
+.fishLocale small,.fishOver{text-transform:uppercase;font-size:10px;letter-spacing:2px;font-weight:730}
+.fishLocale small{display:block;margin-bottom:3px;color:#fff5df}
+.fishLocale b{display:block;font:500 clamp(23px,2.15vw,38px)/1.03 News,Georgia;letter-spacing:-.04em}
+.dockBtn{height:43px;padding:0 16px;border:1px solid #d3eeff45;color:#f6fbff;backdrop-filter:blur(18px);background:#062133b8;font-size:13px;font-weight:590;gap:7px}
+.dockBtn:hover,.fromIsland:hover{background:#184158}
+.dockBtn svg{width:18px;height:18px}
+#logBtn b{display:grid;place-items:center;font-size:11px;font-weight:770;min-width:21px;height:21px;padding:0 5px;background:#96eadf;border-radius:20px;color:#052030}
+#localFish{position:absolute;bottom:max(var(--padMap),env(safe-area-inset-bottom));left:var(--padMap);height:65px;gap:15px;border-radius:17px;text-align:left;background:#031d2bcf}
+#localFish small{display:block;color:#acd4dc;margin-top:2px;font-size:11px;font-weight:440}
+#fishCluster{display:flex;align-items:center}
+#fishCluster canvas{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 3px 4px #0008)}
+#fishCluster canvas:nth-child(2){margin:-22px -34px 0 -18px}
+#fishCluster canvas:last-child{margin:21px 0 0}
+#fishStation{position:absolute;bottom:max(28px,4.2vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(394px,91vw);box-shadow:0 16px 55px #02161e44;padding:19px;background:#041e2ee8;border:1px solid #e2fbff44;border-radius:23px;text-align:center}
+#castTips b{display:block;font:500 27px/1.1 News,Georgia;letter-spacing:-.04em}
+#castHint{display:block;font-size:12.7px;line-height:1.42;color:#cfdee5;margin-top:4px}
+.castButtons{margin-top:14px}
+#fishHud #castAct{flex:1;touch-action:none;-webkit-touch-callout:none;height:46px;font-size:14px;border-radius:12px}
+#castAct kbd{color:#264153;width:auto;height:auto;font:630 10px DM,Arial;padding:3px 6px;border-radius:5px;border:1px solid #012b4055;background:#fff3}
+#castAct:disabled{cursor:default;background:#ffffff14;color:#abc2cc}
+#castAct:disabled kbd{display:none}
+#castAct:active{transform:scale(.985)}
+#castCancel{width:45px;height:45px;background:#ffffff12;border:1px solid #fffc;border-radius:12px}
+#battle{padding-top:5px}
+.reelLabel{margin:7px 0 4px;font-size:11.5px;font-variant-numeric:tabular-nums}
+#strain,#retrieval{position:relative;height:7px;border-radius:9px;background:#ffffff21;overflow:hidden}
+#strain i,#retrieval i{display:block;height:100%;background:#ffcb88;border-radius:9px}
+#strain em{position:absolute;width:28%;height:100%;right:0;top:0;background:#f2716677;border-left:2px solid #ffa386}
+#retrieval i{background:var(--sea)}
+#fishHud[data-stage="bite"] #fishStation{animation:nibble .56s ease-in-out alternate infinite}
+#fishHud[data-stage="bite"] #castAct,#fishStation.warning #castAct{background:#ff916e;color:#071c28}
+#fishHud[data-stage="bite"] #castTitle,#fishStation.warning #castTitle{color:#ffb993}
+#fishStation #castAct.pulling{background:#86e4d5}
+@keyframes nibble{from{border-color:#ffdfa2}to{border-color:#ff9269;box-shadow:0 0 0 8px #ffc77744,0 10px 51px #17253675}}
+.oceanPanel{background:radial-gradient(ellipse at 40% -18%,#164451 0,transparent 53%),#071d2a;border-radius:26px;color:var(--paper);border:1px solid #d0fff836;box-shadow:0 20px 105px #0012206b;padding:0}
+#landed{display:grid;place-items:center;position:absolute;inset:0;background:#02192572;backdrop-filter:blur(6px)}
+#fishHud[data-stage=result] #fishStation{display:none}
+#landed .oceanPanel{width:min(406px,93vw);padding:27px;max-height:95dvh;overflow:auto;text-align:center}
+.fishOver{color:#95eade;display:flex;gap:8px;align-items:center}
+#catchTitle{justify-content:center;color:#ffd295}
+#catchArt{display:flex;justify-content:center;align-items:center;height:clamp(113px,25vh,205px);background:radial-gradient(ellipse closest-side,#529ca858,transparent)}
+#catchArt canvas{width:94%;max-height:100%;object-fit:contain;filter:drop-shadow(0 14px 12px #02142484)}
+.oceanPanel h2{font:490 37px/1.06 News,Georgia;letter-spacing:-.043em;margin:9px 0 0}
+#catchLatin{font-size:15px;color:#b2d2d9;font-style:italic;margin:3px 0 16px}
+.catchMeta{justify-content:center;border-block:1px solid #ffffff24;padding:14px 0;font-weight:550;font-size:14px}
+#catchSize{color:#ffcc8d;font-size:18px;border-right:1px solid #fff4;padding-right:12px}
+#catchNote{font-size:12.6px;color:#c0d5da;margin:15px 0 20px}
+#release{height:43px;flex:1;border-radius:12px}
+#catchBook{border-radius:12px}

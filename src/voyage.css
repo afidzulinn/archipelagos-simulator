@@ -1,0 +1,115 @@
+#scubaHud{position:absolute;right:var(--padMap);top:calc(var(--padMap) + 64px);display:flex;gap:9px;align-items:center;min-width:137px;border:1px solid #c2eaff58;background:#042432b8;color:#9ef3de;border-radius:15px;padding:11px 13px}
+#tripHud #scubaHud svg{width:24px;height:29px}
+#scubaHud span{display:grid;grid-template-columns:auto auto;gap:7px 12px;align-items:center}
+#scubaHud small{font-size:10px;text-transform:uppercase;letter-spacing:.11em;font-weight:600}
+#tankPct{font-size:13px;color:white;text-align:right}
+#scubaHud b{grid-column:1/3;display:block;background:#88aaad57;height:5px;border-radius:5px;overflow:hidden}
+#tankLevel{display:block;width:100%;height:100%;background:currentColor;transform-origin:0 50%}
+#tripHud #scubaHud.low{color:#ffae79;background:#3e211cce}
+#villageActions{padding:4px 6px;border-radius:15px}
+#villageActions button{min-height:32px;font-size:12px}
+#villageActions button[aria-pressed=true]{color:#ffd19b;background:#104557}
+#eatHere{display:flex;gap:3px}
+#eatHere button{background:#135365;color:white}
+#villageActions #leaveShop{color:#90edda}
+@media(max-width:950px),(pointer:coarse){
+ .walking #moveHelp{display:none}
+ #tripHud #joystick{bottom:151px}
+ #tripHud #villageActions button{font-size:11px;padding:0 8px;gap:4px}
+ .sailing #tripHud #joystick{bottom:103px}
+}
+@media(max-height:520px){#tripHud #joystick,.sailing #tripHud #joystick{bottom:17px}}
+#seaActions{padding:4px 6px;border-radius:15px}
+#seaActions button{min-height:32px;font-size:12px}
+#seaActions button[aria-pressed=true]{color:#ffd19b;background:#104557}
+.sailing #scubaHud,.sailing #seaActions{display:none!important}
+@media(max-width:950px),(pointer:coarse){
+ #scubaHud{top:calc(var(--padMap) + 112px);min-width:0;padding:8px 10px}
+ #tripHud #scubaHud svg{width:18px;height:24px}
+ .submersed #moveHelp{display:none}
+ .submersed #heightBox,.submersed #joystick{bottom:149px}
+}
+@media(max-height:520px){
+ #scubaHud{top:65px}
+ .submersed #direction{display:none}
+ .submersed #joystick,.submersed #heightBox{bottom:18px}
+ .submersed #tripFoot{gap:4px}
+ #seaActions button{min-height:26px}
+}
+#mapPage #exploreLinks button{padding:0 4px;gap:4px;font-size:12px}
+#mapPage #exploreLinks #mapBoat{background:#88ebde;color:#072933}
+#mapPage #exploreLinks #mapDive{background:#194654;color:white}
+#mapPage #exploreLinks svg{width:16px;height:16px}
+#tripNote{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);border-radius:11px;box-shadow:0 5px 24px #00162429;background:#03212fe8;color:white;padding:11px 15px;font-size:13px;font-weight:560;max-width:80vw;width:max-content;text-align:center;z-index:4}
+.sailing #tripFoot,.sailing .aimDot,.sailing #heightBox,.sailing #landManual,body:not(.sailing) #seaManual{display:none!important}
+.sailing #direction{top:calc(var(--padMap) + 91px)}
+#throttle,#navGoal,#shipBar{position:absolute;text-shadow:0 1px 6px #031c2b9e}
+#navGoal,#shipBar{left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px}
+#navGoal{top:var(--padMap);padding:12px 17px 12px 11px;background:#042737e6;box-shadow:0 4px 26px #06233730;border:1px solid #a3ebec55;border-radius:16px}
+#routeArrow{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#104758;color:#ffce83;border:1px solid #81d8cd57}
+#navGoal svg{width:22px;height:22px}
+#navGoal small,#throttle small{display:block;text-transform:uppercase;color:#adebdf;font-size:10px;font-weight:670;letter-spacing:.16em;margin-bottom:4px}
+#navGoal strong{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:19vw}
+#navGoal b{font-size:14px;font-weight:630;color:#ffce83;white-space:nowrap}
+#navGoal i{font:normal 20px/1 DM}
+#destinations{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;cursor:pointer;opacity:0;background-color:white;color:#132d35}
+#shipBar{bottom:var(--padMap);flex-direction:column}
+.strip{display:flex;padding:6px;gap:4px;align-items:center;border-radius:18px;border:1px solid #b9f4ec70;box-shadow:0 4px 27px #06192134;background:#032332e3}
+.strip button{min-height:44px;padding:0 13px;font-size:13px;gap:7px;border-radius:12px;font-weight:610;white-space:nowrap}
+.strip button:hover{background:#286575}
+#dropAnchor:not(:disabled){background:#8de9da;color:#062b38}
+#pilot[aria-pressed=true]{background:#ffcd8d;color:#102736}
+.strip button:disabled{opacity:.53}
+#helmHint,#nearestSea{font-size:12px;font-weight:600;text-shadow:0 1px 7px #001219,0 0 3px #001219}
+#helmHint{white-space:nowrap}
+#throttle{right:var(--padMap);bottom:var(--padMap);display:grid;justify-items:end}
+#throttle b{font:520 39px/1 News;letter-spacing:-.03em}
+#throttle>div{display:flex;gap:8px;margin-top:14px}
+#throttle .dockBtn{height:40px;font-size:13px;border-radius:12px}
+#tripHud #throttle .dockBtn:active{background:#48ad9f}
+#navGoal:focus-within{outline:2px solid #96f4e5}
+#portals button{padding-inline:12px}
+#portals{white-space:nowrap}
+@media(max-width:1030px){
+ .sailing #navGoal{top:calc(70px + var(--padMap));padding:9px 12px;gap:8px}
+ .sailing #direction{top:calc(76px + var(--padMap));left:auto;right:var(--padMap);transform:none}
+ #helmHint{display:none}
+ #shipBar{bottom:18px}
+ #throttle{bottom:106px}
+ #navGoal strong{max-width:28vw}
+}
+@media(max-width:760px){
+ #mapPage #exploreLinks button{font-size:11px}
+ #portals{width:min(455px,96vw)}
+ #portals button{padding:0 5px;min-width:0;font-size:10.5px}
+ .sailing #miniDock{top:calc(127px + var(--padMap))}
+ .sailing #direction{top:calc(127px + var(--padMap))}
+ .sailing #navGoal{top:calc(56px + var(--padMap));width:max-content;max-width:96%;border-radius:13px}
+ #navGoal strong{max-width:46vw;font-size:13px}
+ #navGoal b{font-size:12px}
+ #routeArrow{width:32px;height:32px}
+ #shipBar{max-width:98vw}
+ .strip{max-width:96vw}
+ .strip button{padding:0 8px;font-size:11px;gap:5px}
+ #dropAnchor{min-width:0}
+ #anchorLabel{overflow:hidden;text-overflow:ellipsis}
+ #throttle b{font-size:32px}
+ #throttle .dockBtn{padding-inline:11px}
+ #throttle>div{gap:5px}
+ #tripNote{bottom:31%;max-width:91vw;font-size:12px}
+}
+@media(max-height:530px){
+ .sailing #direction{display:none}
+ #navGoal{scale:.92;transform-origin:0 0}
+ .sailing #navGoal{top:59px}
+ .sailing #miniDock{top:64px}
+ #throttle{bottom:15px}
+ #throttle>div{margin-top:5px}
+ #throttle b{font-size:24px}
+ #throttle .dockBtn{padding:0 8px;font-size:11px}
+ .strip button{min-height:33px}
+ #shipBar{bottom:11px;max-width:55vw}
+ .strip{max-width:55vw}
+ #dropAnchor{min-width:0}#anchorLabel{overflow:hidden;text-overflow:ellipsis}
+ #nearestSea,#throttle small{display:none}
+}

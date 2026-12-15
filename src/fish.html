@@ -1,0 +1,68 @@
+<section id="fishHud" hidden aria-label="Permainan memancing">
+ <canvas id="tackle" aria-hidden="true"></canvas>
+ <div class="castHead">
+  <div class="fishLocale"><button class="dockBtn" id="fishExit"><i data-ico="prev"></i><span id="leaveText">Peta</span></button>
+   <div><small>Memancing</small><b id="anglerIsle"></b></div>
+  </div>
+  <div class="fishToggles"><button class="dockBtn" id="fishTime" aria-label="Ganti waktu"></button>
+   <button class="dockBtn" id="logBtn" aria-label="Jurnal tangkapan"><i data-ico="journal"></i><span>Jurnal</span><b id="catchNum">0</b></button>
+  </div>
+ </div>
+ <button id="localFish" class="dockBtn" aria-label="Katalog ikan di sini"><i id="fishCluster"></i><span>12 jenis ikan <small id="localCount"></small></span><i data-ico="ne"></i></button>
+ <div id="fishStation">
+  <div id="castTips" role="status" aria-live="polite"><b id="castTitle"></b><span id="castHint"></span></div>
+  <div id="battle" hidden>
+    <div class="reelLabel"><span>Tegangan senar</span><b id="strainText"></b></div>
+    <div id="strain"><i></i><em></em></div>
+    <div class="reelLabel"><span>Gulungan</span><b id="distanceText"></b></div>
+    <div id="retrieval"><i></i></div>
+  </div>
+  <div class="castButtons">
+    <button id="castAct"><i data-ico="hook"></i><span id="castAction">Lempar umpan</span><kbd>Spasi</kbd></button>
+    <button id="castCancel" aria-label="Batalkan lemparan" title="Batalkan lemparan" data-ico="x" hidden></button>
+  </div>
+ </div>
+ <div id="landed" role="dialog" aria-modal="true" aria-labelledby="catchTitle" hidden>
+   <section class="oceanPanel">
+    <div class="fishOver" id="catchTitle">Tangkapan baru</div>
+    <div id="catchArt"></div>
+    <h2 id="catchName"></h2><div id="catchLatin"></div>
+    <div class="catchMeta"><span id="catchSize"></span><span id="catchIsle"></span></div>
+    <p id="catchNote"></p>
+    <div class="catchBtns"><button class="dockBtn" id="catchBook" aria-label="Lihat jurnal"><i data-ico="journal"></i>Jurnal</button><button id="release">Lanjut mancing <i data-ico="ne"></i></button></div>
+   </section>
+ </div>
+</section>
+<dialog id="fishBook" class="oceanPanel" aria-labelledby="bookTitle">
+ <div class="bookFlex">
+  <div class="bookTitle"><div><div class="fishOver"><i data-ico="fish"></i> Kepulauan Seribu</div><h2 id="bookTitle">Katalog ikan</h2></div>
+    <div class="bookTools"><button id="fishCSV" class="dockBtn" aria-label="Unduh CSV" title="Unduh CSV"><i data-ico="download"></i><span>Unduh CSV</span></button><button id="bookClose" class="dockBtn" data-ico="x" aria-label="Tutup katalog"></button></div>
+  </div>
+  <div class="fishTabs">
+    <button data-tab="guide">Simulasi <i>30</i></button>
+    <button data-tab="here">Di sini <i>12</i></button>
+    <button data-tab="journal">Jurnal <i id="tabCount">0</i></button>
+    <button data-tab="all">Daftar ikan <i>150</i></button>
+  </div>
+  <div class="fishFilters">
+     <label><i data-ico="search"></i><input id="findSpecies" placeholder="Cari nama atau nama ilmiah…" aria-label="Cari ikan" type="search" autocomplete="off" spellcheck="false"></label>
+     <button id="onlyCatch" class="dockBtn" aria-pressed="false"><i data-ico="hook"></i>Bisa dipancing</button>
+  </div>
+  <div class="bookSummary" id="bookSummary"></div>
+  <div id="specList" tabindex="0" aria-label="Daftar hasil"></div>
+  <div id="bookFoot"><div><span>Data regional</span><a href="https://terangi.or.id/lama/publications/pdf/tkj2007_web.pdf#page=101" target="_blank" rel="noopener">TERANGI 2003–2007 ↗</a><a href="https://ejournal-balitbang.kkp.go.id/index.php/jppi/article/viewFile/1117/1040#page=6" target="_blank" rel="noopener">KKP 2010 ↗</a><a href="https://obis.org/" target="_blank" rel="noopener">OBIS ↗</a></div><button id="citeBtn">Tentang data</button></div>
+ </div>
+ <div id="refPane" hidden>
+   <button id="backBook" class="dockBtn"><i data-ico="prev"></i>Kembali</button>
+   <div class="fishOver">Sumber dan cakupan</div><h2>Ikan Kepulauan Seribu</h2>
+   <p>Katalog memuat 150 nama ilmiah pilihan dari dua rujukan kawasan. Daftar ini belum mencakup semua ikan di Kepulauan Seribu. Penamaan ilmiah mengikuti publikasi asal dengan koreksi ejaan <a href="https://www.cmar.csiro.au/data/caab/taxon_report.cfm?caab_code=37384102" target="_blank" rel="noopener">Diproctacanthus xanthurus</a>. Sebagian nama dapat berubah seiring perkembangan taksonomi. Nama Indonesia mencakup nama kelompok serta julukan berdasarkan ciri visual.</p>
+   <h3>Data lapangan</h3>
+   <p><a href="https://terangi.or.id/lama/publications/pdf/tkj2007_web.pdf#page=101" target="_blank" rel="noopener">Yayasan TERANGI · Terumbu Karang Jakarta ↗</a><br>Lampiran 6 memuat catatan ikan karang dari pengamatan 2003–2007. Katalog mengambil 140 nama dari lampiran tersebut.</p>
+   <p><a href="https://ejournal-balitbang.kkp.go.id/index.php/jppi/article/viewFile/1117/1040#page=6" target="_blank" rel="noopener">Hartati, Wagiyo &amp; Prihatiningsih (2011) · KKP ↗</a><br>Sepuluh nama tambahan berasal dari Tabel 7 tentang hasil pancing ulur pada Juli dan November 2010 di perairan Kepulauan Seribu.</p>
+   <p><a href="https://obis.org/" target="_blank" rel="noopener">OBIS · Ocean Biodiversity Information System ↗</a><br>Verifikasi silang 5.705 catatan kemunculan biota laut (509 spesies ikan) di Kepulauan Seribu mencocokkan 85 dari 150 spesies katalog (22 dari 30 ikan simulasi) untuk pembobotan kecenderungan zona Utara–Selatan. Catatan OBIS mencerminkan lokasi survei, bukan sensus populasi menyeluruh.</p>
+   <p><a href="https://doi.org/10.29244/jitkt.18.2.71330" target="_blank" rel="noopener">Silaban dkk. (2026) · Jurnal Ilmu dan Teknologi Kelautan Tropis ↗</a><br>Sebagai pembanding, survei video di Panjang, Pelangi, Belanda, dan Kelapa mengidentifikasi 215 spesies ikan karang. Angka dari survei berbeda dapat mencakup spesies yang sama.</p>
+   <h3>Aturan simulasi</h3>
+   <p>Tiga puluh jenis memiliki model 3D. Setiap lokasi menampilkan 192 ikan dari 12 jenis. Delapan jenis bisa dipancing, empat lainnya hanya untuk diamati. Semua tangkapan otomatis dilepas. Komposisi per pulau, ukuran, pola warna, dan peluang tangkapan merupakan ilustrasi permainan. Peta ini tidak menunjukkan stok ikan atau zona izin memancing.</p>
+   <p>Jurnal menyimpan hingga 500 tangkapan terakhir di browser ini jika penyimpanan lokal tersedia. Ekspor CSV untuk membawa catatan ke perangkat lain. Katalog dan permainan dapat digunakan tanpa koneksi. Tautan sumber memerlukan internet.</p>
+ </div>
+</dialog>

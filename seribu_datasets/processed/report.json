@@ -1,0 +1,926 @@
+{
+  "seribu_bbox_wgs84": [
+    106.36,
+    -6.06,
+    106.88,
+    -5.18
+  ],
+  "utara_selatan_lat_split": -5.785,
+  "output_sizes_bytes": {
+    "islands_json": 92922,
+    "geo_extra_json": 35072
+  },
+  "islands_and_big": {
+    "total_islands": 110,
+    "named_count": 106,
+    "unnamed_shoals_or_reefs": 4,
+    "total_vertices_before": 2920,
+    "total_vertices_after": 3178,
+    "big_seribu_lines": 266,
+    "big_seribu_closed_polygons": 117,
+    "refined_from_big_count": 41,
+    "refined_sample": [
+      {
+        "id": 4,
+        "name": "Opak Kecil",
+        "iou": 0.821,
+        "old_verts": 13,
+        "new_verts": 17,
+        "old_ha": 1.99,
+        "new_ha": 1.64
+      },
+      {
+        "id": 7,
+        "name": "Pelangi",
+        "iou": 0.807,
+        "old_verts": 14,
+        "new_verts": 42,
+        "old_ha": 11.1,
+        "new_ha": 12.44
+      },
+      {
+        "id": 8,
+        "name": "Penjaliran Timur",
+        "iou": 0.894,
+        "old_verts": 25,
+        "new_verts": 30,
+        "old_ha": 20.2,
+        "new_ha": 21.22
+      },
+      {
+        "id": 9,
+        "name": "Payung Besar",
+        "iou": 0.663,
+        "old_verts": 49,
+        "new_verts": 47,
+        "old_ha": 35.18,
+        "new_ha": 24.43
+      },
+      {
+        "id": 10,
+        "name": "Kongsi",
+        "iou": 0.872,
+        "old_verts": 19,
+        "new_verts": 21,
+        "old_ha": 3.21,
+        "new_ha": 3.36
+      },
+      {
+        "id": 11,
+        "name": "Pabelokan",
+        "iou": 0.849,
+        "old_verts": 23,
+        "new_verts": 27,
+        "old_ha": 12.22,
+        "new_ha": 14.0
+      },
+      {
+        "id": 20,
+        "name": "Rengit",
+        "iou": 0.812,
+        "old_verts": 16,
+        "new_verts": 19,
+        "old_ha": 10.03,
+        "new_ha": 11.11
+      },
+      {
+        "id": 21,
+        "name": "Sepa Timur",
+        "iou": 0.912,
+        "old_verts": 12,
+        "new_verts": 15,
+        "old_ha": 2.92,
+        "new_ha": 3.01
+      },
+      {
+        "id": 26,
+        "name": "Melintang Kecil",
+        "iou": 0.886,
+        "old_verts": 16,
+        "new_verts": 22,
+        "old_ha": 6.8,
+        "new_ha": 7.41
+      },
+      {
+        "id": 29,
+        "name": "Pantara Barat",
+        "iou": 0.942,
+        "old_verts": 25,
+        "new_verts": 29,
+        "old_ha": 11.48,
+        "new_ha": 11.14
+      },
+      {
+        "id": 31,
+        "name": "Semut Besar",
+        "iou": 0.711,
+        "old_verts": 17,
+        "new_verts": 19,
+        "old_ha": 5.51,
+        "new_ha": 7.23
+      },
+      {
+        "id": 34,
+        "name": "Semut",
+        "iou": 0.839,
+        "old_verts": 11,
+        "new_verts": 12,
+        "old_ha": 1.01,
+        "new_ha": 1.02
+      },
+      {
+        "id": 35,
+        "name": "Yu Kecil",
+        "iou": 0.93,
+        "old_verts": 16,
+        "new_verts": 17,
+        "old_ha": 5.98,
+        "new_ha": 5.54
+      },
+      {
+        "id": 36,
+        "name": "Burung",
+        "iou": 0.722,
+        "old_verts": 17,
+        "new_verts": 23,
+        "old_ha": 4.41,
+        "new_ha": 3.41
+      },
+      {
+        "id": 39,
+        "name": "Sebira",
+        "iou": 0.909,
+        "old_verts": 43,
+        "new_verts": 49,
+        "old_ha": 11.78,
+        "new_ha": 11.32
+      }
+    ],
+    "skipped_merged_big": [
+      {
+        "id": 40,
+        "name": "Harapan",
+        "merged_with": [
+          61
+        ]
+      },
+      {
+        "id": 61,
+        "name": "Kelapa",
+        "merged_with": [
+          40
+        ]
+      }
+    ],
+    "polygon_overlaps": [],
+    "unnamed_verification": {
+      "3": {
+        "lon": 106.55361,
+        "lat": -5.467971,
+        "ha": 12.19,
+        "assigned_name": null,
+        "alias": "Gosong Penjaliran Barat",
+        "ward": "Harapan",
+        "district": "Utara",
+        "feature_label": "Gosong pasir (OSM)",
+        "evidence": "OSM way/157521752 (natural=shoal, surface=sand/gravel/stones), 166 m selatan Pulau Penjaliran Barat; tidak tercatat daratan kering di BIG RBI 1:25k maupun Kepmendagri 2025."
+      },
+      "24": {
+        "lon": 106.743747,
+        "lat": -6.025885,
+        "ha": 0.02,
+        "assigned_name": null,
+        "alias": "Gosong Kelor Barat",
+        "ward": "Untung Jawa",
+        "district": "Selatan",
+        "feature_label": "Gosong dekat Kelor",
+        "evidence": "Gosong kecil 0,02 ha berjarak 122 m barat Pulau Kelor; tidak memiliki nama resmi maupun garis pantai daratan di BIG RBI 1:25k."
+      },
+      "47": {
+        "lon": 106.554844,
+        "lat": -5.771986,
+        "ha": 0.06,
+        "assigned_name": null,
+        "alias": "Gosong Karang Beras Kecil",
+        "ward": "Panggang",
+        "district": "Utara",
+        "feature_label": "Gosong dekat Karang Beras",
+        "evidence": "OSM way/439019219 (place=islet tanpa nama), 46 m selatan Pulau Karang Beras Kecil."
+      },
+      "57": {
+        "lon": 106.850169,
+        "lat": -6.031674,
+        "ha": 0.03,
+        "assigned_name": "Nirwana",
+        "alias": "Nyamuk Besar, Karang Nirwana",
+        "ward": "Untung Jawa",
+        "district": "Selatan",
+        "feature_label": "Bekas pulau & terumbu",
+        "evidence": "OSM way/156132814 (Pulau Nirwana / alt_name Pulau Nyamuk Besar, natural=reef) & way/1444128460; terabrasi menjadi gosong/suar, tidak lagi tercatat daratan kering di BIG RBI 1:25k."
+      },
+      "70": {
+        "lon": 106.584668,
+        "lat": -5.584804,
+        "ha": 14.9,
+        "assigned_name": null,
+        "alias": "Terumbu Pelangi Barat",
+        "ward": "Harapan",
+        "district": "Utara",
+        "feature_label": "Terumbu dangkal (OSM)",
+        "evidence": "OSM way/1533151245 (natural=reef), 230 m barat Pulau Pelangi; bukan daratan kering pada BIG RBI 1:25k."
+      }
+    }
+  },
+  "osm_piers": {
+    "total_jetties": 67,
+    "settled_with_jetty": 11,
+    "settled_total": 11,
+    "osm_pier": 35,
+    "osm_amenity": 32,
+    "fallback_retained": 0,
+    "pari_old_vs_new": {
+      "old_erroneous_coord_on_karang_kudus": [
+        106.6143,
+        -5.8524
+      ],
+      "new_osm_pari_coord": [
+        106.61934,
+        -5.85873
+      ]
+    },
+    "settled_details": [
+      {
+        "id": 1,
+        "island": "Tidung Besar",
+        "settled": true,
+        "origin": "osm_amenity",
+        "score": 434.51,
+        "coord": [
+          106.49959,
+          -5.79946
+        ],
+        "name": "Dermaga Utama Dishub",
+        "osm_id": "way/513771486",
+        "source": "amenity",
+        "len_m": 37.6,
+        "out_m": 0.0
+      },
+      {
+        "id": 9,
+        "island": "Payung Besar",
+        "settled": true,
+        "origin": "osm_amenity",
+        "score": 230.0,
+        "coord": [
+          106.55478,
+          -5.82345
+        ],
+        "name": "Pelabuhan Perhubungan",
+        "osm_id": "node/4366452875",
+        "source": "amenity",
+        "len_m": 0.0,
+        "out_m": 0.0
+      },
+      {
+        "id": 13,
+        "island": "Lancang Besar",
+        "settled": true,
+        "origin": "osm_amenity",
+        "score": 236.93,
+        "coord": [
+          106.58332,
+          -5.92845
+        ],
+        "name": "Pelabuhan Pulau Lancang",
+        "osm_id": "way/513601173",
+        "source": "amenity",
+        "len_m": 57.7,
+        "out_m": 0.0
+      },
+      {
+        "id": 39,
+        "island": "Sebira",
+        "settled": true,
+        "origin": "osm_amenity",
+        "score": 140.0,
+        "coord": [
+          106.46081,
+          -5.20625
+        ],
+        "name": null,
+        "osm_id": "node/9873534076",
+        "source": "amenity",
+        "len_m": 0.0,
+        "out_m": 0.0
+      },
+      {
+        "id": 40,
+        "island": "Harapan",
+        "settled": true,
+        "origin": "osm_amenity",
+        "score": 430.0,
+        "coord": [
+          106.57831,
+          -5.65013
+        ],
+        "name": "Dermaga Utama Pulau Harapan",
+        "osm_id": "node/5112813063",
+        "source": "amenity",
+        "len_m": 0.0,
+        "out_m": 0.0
+      },
+      {
+        "id": 42,
+        "island": "Pari",
+        "settled": true,
+        "origin": "osm_amenity",
+        "score": 139.42,
+        "coord": [
+          106.61934,
+          -5.85873
+        ],
+        "name": null,
+        "osm_id": "node/9873534028",
+        "source": "amenity",
+        "len_m": 0.0,
+        "out_m": 3.9
+      },
+      {
+        "id": 48,
+        "island": "Pramuka",
+        "settled": true,
+        "origin": "osm_pier",
+        "score": 310.0,
+        "coord": [
+          106.61282,
+          -5.74417
+        ],
+        "name": "Dermaga Utama Pulau Pramuka",
+        "osm_id": "node/5114146600",
+        "source": "pier",
+        "len_m": 0.0,
+        "out_m": 0.0
+      },
+      {
+        "id": 55,
+        "island": "Kelapa Dua",
+        "settled": true,
+        "origin": "osm_amenity",
+        "score": 229.89,
+        "coord": [
+          106.56847,
+          -5.65023
+        ],
+        "name": "Dermaga Kelapa Dua",
+        "osm_id": "node/5142119869",
+        "source": "amenity",
+        "len_m": 0.0,
+        "out_m": 0.7
+      },
+      {
+        "id": 61,
+        "island": "Kelapa",
+        "settled": true,
+        "origin": "osm_amenity",
+        "score": 230.0,
+        "coord": [
+          106.56662,
+          -5.65267
+        ],
+        "name": "Dermaga Cinok",
+        "osm_id": "node/5112813066",
+        "source": "amenity",
+        "len_m": 0.0,
+        "out_m": 0.0
+      },
+      {
+        "id": 62,
+        "island": "Panggang",
+        "settled": true,
+        "origin": "osm_amenity",
+        "score": 429.87,
+        "coord": [
+          106.60043,
+          -5.73737
+        ],
+        "name": "Dermaga Utama Pulau Panggang",
+        "osm_id": "node/5114147132",
+        "source": "amenity",
+        "len_m": 0.0,
+        "out_m": 0.9
+      },
+      {
+        "id": 93,
+        "island": "Untung Jawa",
+        "settled": true,
+        "origin": "osm_pier",
+        "score": 309.99,
+        "coord": [
+          106.70458,
+          -5.97892
+        ],
+        "name": "Dermaga Utama Pulau Untung Jawa",
+        "osm_id": "node/5111975487",
+        "source": "pier",
+        "len_m": 0.0,
+        "out_m": 0.1
+      }
+    ],
+    "non_settled_sample": [
+      {
+        "id": 10,
+        "island": "Kongsi",
+        "settled": false,
+        "origin": "osm_amenity",
+        "score": 132.06,
+        "coord": [
+          106.60036,
+          -5.85738
+        ],
+        "name": null,
+        "osm_id": "node/4367833250",
+        "source": "amenity",
+        "len_m": 0.0,
+        "out_m": 52.9
+      },
+      {
+        "id": 11,
+        "island": "Pabelokan",
+        "settled": false,
+        "origin": "osm_pier",
+        "score": 78.75,
+        "coord": [
+          106.39222,
+          -5.47737
+        ],
+        "name": null,
+        "osm_id": "way/1593247310",
+        "source": "pier",
+        "len_m": 210.2,
+        "out_m": 74.5
+      },
+      {
+        "id": 12,
+        "island": "Tengah",
+        "settled": false,
+        "origin": "osm_amenity",
+        "score": 140.0,
+        "coord": [
+          106.60554,
+          -5.85865
+        ],
+        "name": null,
+        "osm_id": "node/4380784379",
+        "source": "amenity",
+        "len_m": 0.0,
+        "out_m": 0.0
+      },
+      {
+        "id": 14,
+        "island": "Laga",
+        "settled": false,
+        "origin": "osm_pier",
+        "score": 76.93,
+        "coord": [
+          106.57814,
+          -5.53958
+        ],
+        "name": null,
+        "osm_id": "way/1533122745",
+        "source": "pier",
+        "len_m": 448.9,
+        "out_m": 77.0
+      },
+      {
+        "id": 17,
+        "island": "Onrust",
+        "settled": false,
+        "origin": "osm_amenity",
+        "score": 140.0,
+        "coord": [
+          106.73488,
+          -6.03483
+        ],
+        "name": null,
+        "osm_id": "node/12500983381",
+        "source": "amenity",
+        "len_m": 0.0,
+        "out_m": 0.0
+      },
+      {
+        "id": 21,
+        "island": "Sepa Timur",
+        "settled": false,
+        "origin": "osm_pier",
+        "score": 77.26,
+        "coord": [
+          106.58462,
+          -5.57167
+        ],
+        "name": null,
+        "osm_id": "way/1533151241",
+        "source": "pier",
+        "len_m": 319.9,
+        "out_m": 60.6
+      },
+      {
+        "id": 22,
+        "island": "Melintang Besar",
+        "settled": false,
+        "origin": "osm_pier",
+        "score": 66.12,
+        "coord": [
+          106.54965,
+          -5.58314
+        ],
+        "name": null,
+        "osm_id": "way/1533142343",
+        "source": "pier",
+        "len_m": 231.3,
+        "out_m": 43.0
+      },
+      {
+        "id": 25,
+        "island": "Kelor Timur",
+        "settled": false,
+        "origin": "osm_pier",
+        "score": 89.63,
+        "coord": [
+          106.53309,
+          -5.55464
+        ],
+        "name": null,
+        "osm_id": "way/1533132141",
+        "source": "pier",
+        "len_m": 319.5,
+        "out_m": 88.1
+      },
+      {
+        "id": 26,
+        "island": "Melintang Kecil",
+        "settled": false,
+        "origin": "osm_pier",
+        "score": 52.81,
+        "coord": [
+          106.5467,
+          -5.58867
+        ],
+        "name": null,
+        "osm_id": "way/1533142355",
+        "source": "pier",
+        "len_m": 129.2,
+        "out_m": 38.5
+      },
+      {
+        "id": 27,
+        "island": "Kaliage Besar",
+        "settled": false,
+        "origin": "osm_amenity",
+        "score": 139.47,
+        "coord": [
+          106.56985,
+          -5.6604
+        ],
+        "name": null,
+        "osm_id": "node/11210152147",
+        "source": "amenity",
+        "len_m": 0.0,
+        "out_m": 3.5
+      },
+      {
+        "id": 30,
+        "island": "Damar Besar",
+        "settled": false,
+        "origin": "osm_amenity",
+        "score": 133.5,
+        "coord": [
+          106.84222,
+          -5.95853
+        ],
+        "name": null,
+        "osm_id": "node/12500983383",
+        "source": "amenity",
+        "len_m": 0.0,
+        "out_m": 43.3
+      },
+      {
+        "id": 31,
+        "island": "Semut Besar",
+        "settled": false,
+        "origin": "osm_pier",
+        "score": 61.31,
+        "coord": [
+          106.55779,
+          -5.57275
+        ],
+        "name": null,
+        "osm_id": "way/1533142336",
+        "source": "pier",
+        "len_m": 256.4,
+        "out_m": 25.1
+      },
+      {
+        "id": 32,
+        "island": "Kayu Angin Putri",
+        "settled": false,
+        "origin": "osm_pier",
+        "score": 78.18,
+        "coord": [
+          106.55838,
+          -5.5897
+        ],
+        "name": null,
+        "osm_id": "way/1533142387",
+        "source": "pier",
+        "len_m": 220.0,
+        "out_m": 97.2
+      },
+      {
+        "id": 36,
+        "island": "Burung",
+        "settled": false,
+        "origin": "osm_amenity",
+        "score": 137.51,
+        "coord": [
+          106.59948,
+          -5.8626
+        ],
+        "name": null,
+        "osm_id": "node/12500983403",
+        "source": "amenity",
+        "len_m": 0.0,
+        "out_m": 16.6
+      },
+      {
+        "id": 38,
+        "island": "Genteng Kecil",
+        "settled": false,
+        "origin": "osm_amenity",
+        "score": 136.41,
+        "coord": [
+          106.54791,
+          -5.62373
+        ],
+        "name": null,
+        "osm_id": "node/12500983423",
+        "source": "amenity",
+        "len_m": 0.0,
+        "out_m": 23.9
+      }
+    ]
+  },
+  "bathymetry_batnas": {
+    "native_shape": [
+      684,
+      432
+    ],
+    "grid_shape": [
+      200,
+      120
+    ],
+    "cell_spacing_m": [
+      484.0,
+      489.0
+    ],
+    "depth_min_m": 0.0,
+    "depth_median_m": 30.24,
+    "depth_p95_m": 54.28,
+    "depth_max_m": 100.31,
+    "base64_bytes": 32000,
+    "demnas_note": "DEMNAS BIG ImageServer mengembalikan NoData (-1.13e38 / tile kosong) pada 110/110 pulau kecil Kepulauan Seribu (cakupan hanya daratan Jawa); elevasi daratan tetap prosedural, sedangkan batimetri dasar laut menggunakan BATNAS (100% cakupan).",
+    "island_samples": [
+      {
+        "id": 48,
+        "name": "Pramuka",
+        "center_m": 2.5,
+        "near_min_m": 0.0,
+        "near_med_m": 26.0,
+        "near_max_m": 48.5
+      },
+      {
+        "id": 1,
+        "name": "Tidung Besar",
+        "center_m": 0.0,
+        "near_min_m": 0.0,
+        "near_med_m": 47.5,
+        "near_max_m": 71.0
+      },
+      {
+        "id": 42,
+        "name": "Pari",
+        "center_m": 15.0,
+        "near_min_m": 0.0,
+        "near_med_m": 23.5,
+        "near_max_m": 43.5
+      },
+      {
+        "id": 73,
+        "name": "Kelor",
+        "center_m": 5.0,
+        "near_min_m": 1.0,
+        "near_med_m": 8.0,
+        "near_max_m": 10.0
+      },
+      {
+        "id": 39,
+        "name": "Sebira",
+        "center_m": 20.5,
+        "near_min_m": 20.5,
+        "near_med_m": 20.5,
+        "near_max_m": 20.5
+      },
+      {
+        "id": 61,
+        "name": "Kelapa",
+        "center_m": 1.5,
+        "near_min_m": 0.0,
+        "near_med_m": 2.5,
+        "near_max_m": 29.0
+      },
+      {
+        "id": 93,
+        "name": "Untung Jawa",
+        "center_m": 4.5,
+        "near_min_m": 0.0,
+        "near_med_m": 15.5,
+        "near_max_m": 22.0
+      },
+      {
+        "id": 17,
+        "name": "Onrust",
+        "center_m": 1.0,
+        "near_min_m": 0.5,
+        "near_med_m": 5.0,
+        "near_max_m": 8.0
+      },
+      {
+        "id": 30,
+        "name": "Damar Besar",
+        "center_m": 0.0,
+        "near_min_m": 0.0,
+        "near_med_m": 8.0,
+        "near_max_m": 31.5
+      },
+      {
+        "id": 102,
+        "name": "Rambut",
+        "center_m": 0.0,
+        "near_min_m": 0.0,
+        "near_med_m": 8.0,
+        "near_max_m": 17.0
+      }
+    ]
+  },
+  "obis_biodiversity": {
+    "total": 6361,
+    "seribu": 5705,
+    "fish": 1975,
+    "fishSpecies": 509,
+    "matched": 85,
+    "matchedLive": 22,
+    "unique_seribu_binomials": 937,
+    "utara_only_matched": 4,
+    "selatan_only_matched": 39,
+    "both_zones_matched": 42,
+    "synonym_matches": {
+      "Amphiprion biaculeatus -> Premnas biaculeatus": 16,
+      "Taeniamia zosterophora -> Archamia zosterophora": 2,
+      "Chlorurus spilurus -> Chlorurus sordidus": 2,
+      "Ostorhinchus compressus -> Apogon compressus": 2
+    },
+    "live_breakdown": [
+      {
+        "id": 0,
+        "latin": "Caesio cuning",
+        "utara": 6,
+        "selatan": 13
+      },
+      {
+        "id": 2,
+        "latin": "Lethrinus lentjan",
+        "utara": 1,
+        "selatan": 1
+      },
+      {
+        "id": 3,
+        "latin": "Lutjanus fulviflamma",
+        "utara": 0,
+        "selatan": 11
+      },
+      {
+        "id": 6,
+        "latin": "Epinephelus fasciatus",
+        "utara": 1,
+        "selatan": 2
+      },
+      {
+        "id": 7,
+        "latin": "Cephalopholis miniata",
+        "utara": 0,
+        "selatan": 3
+      },
+      {
+        "id": 8,
+        "latin": "Siganus guttatus",
+        "utara": 0,
+        "selatan": 2
+      },
+      {
+        "id": 9,
+        "latin": "Siganus virgatus",
+        "utara": 1,
+        "selatan": 14
+      },
+      {
+        "id": 10,
+        "latin": "Parupeneus barberinus",
+        "utara": 0,
+        "selatan": 5
+      },
+      {
+        "id": 11,
+        "latin": "Sphyraena barracuda",
+        "utara": 0,
+        "selatan": 6
+      },
+      {
+        "id": 13,
+        "latin": "Rastrelliger kanagurta",
+        "utara": 0,
+        "selatan": 2
+      },
+      {
+        "id": 16,
+        "latin": "Epinephelus malabaricus",
+        "utara": 0,
+        "selatan": 2
+      },
+      {
+        "id": 17,
+        "latin": "Lutjanus malabaricus",
+        "utara": 0,
+        "selatan": 8
+      },
+      {
+        "id": 18,
+        "latin": "Lutjanus vitta",
+        "utara": 0,
+        "selatan": 17
+      },
+      {
+        "id": 20,
+        "latin": "Amphiprion ocellaris",
+        "utara": 7,
+        "selatan": 8
+      },
+      {
+        "id": 21,
+        "latin": "Chaetodon octofasciatus",
+        "utara": 7,
+        "selatan": 9
+      },
+      {
+        "id": 22,
+        "latin": "Chromis viridis",
+        "utara": 1,
+        "selatan": 5
+      },
+      {
+        "id": 23,
+        "latin": "Abudefduf vaigiensis",
+        "utara": 1,
+        "selatan": 2
+      },
+      {
+        "id": 24,
+        "latin": "Dascyllus trimaculatus",
+        "utara": 1,
+        "selatan": 0
+      },
+      {
+        "id": 26,
+        "latin": "Scarus ghobban",
+        "utara": 0,
+        "selatan": 5
+      },
+      {
+        "id": 27,
+        "latin": "Thalassoma lunare",
+        "utara": 2,
+        "selatan": 31
+      },
+      {
+        "id": 28,
+        "latin": "Pomacentrus moluccensis",
+        "utara": 2,
+        "selatan": 2
+      },
+      {
+        "id": 29,
+        "latin": "Labroides dimidiatus",
+        "utara": 4,
+        "selatan": 4
+      }
+    ]
+  }
+}

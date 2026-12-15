@@ -1,0 +1,19 @@
+<div id="tripNote" role="status" hidden></div>
+<div id="boatPanel" hidden>
+  <label id="navGoal" for="destinations">
+   <span id="routeArrow"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 1L21 22L12 17L3 22Z"/></svg></span>
+   <span><small>Tujuan</small><strong id="nextPort"></strong></span>
+   <b id="legDist"></b><i>⌄</i>
+   <select aria-label="Pilih tujuan kapal" id="destinations"></select>
+  </label>
+  <div id="throttle"><small id="helmState">Tenaga</small><b id="helmSpeed">0%</b><span id="nearestSea"></span>
+    <div><button id="halt" class="dockBtn">Rem</button><button id="boost" class="dockBtn">Turbo</button></div>
+  </div>
+  <div id="shipBar"><div id="helmHint">W / S &nbsp; Gas &amp; mundur　 A / D &nbsp; Kemudi　 Shift &nbsp; Turbo　 Spasi &nbsp; Rem</div>
+   <div class="strip">
+    <button id="pilot"><i data-ico="pilot"></i><span id="pilotTitle">Otomatis</span></button>
+    <button id="dropAnchor" disabled><i data-ico="anchor"></i><span id="anchorLabel">Sandar</span></button>
+    <button id="destDive" disabled title="Menyelam di pulau terdekat" aria-label="Menyelam"><i data-ico="mask"></i></button>
+   </div>
+  </div>
+</div>

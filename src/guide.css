@@ -1,0 +1,142 @@
+#fishBook{width:min(925px,94vw);height:min(834px,92dvh);max-height:none;max-width:none;inset:0;margin:auto;overflow:hidden;color:#f2fbff}
+#fishBook::backdrop{background:#02142198;backdrop-filter:blur(7px)}
+.bookFlex{height:100%;display:flex;flex-direction:column}
+.bookTitle{padding:24px 28px 14px}
+.bookTitle .fishOver svg{width:22px;height:22px}
+#bookTitle{margin-top:7px;font-size:37px}
+#fishBook .dockBtn{border-radius:12px;height:38px;font-size:12px;background:#0b2839}
+#fishBook .dockBtn:hover{background:#1a4556}
+#fishBook .dockBtn:disabled{opacity:.45}
+#bookClose{width:38px;padding:0}
+.fishTabs{padding:0 27px;gap:22px;border-bottom:1px solid #ffffff20}
+.fishTabs button{border-bottom:2px solid transparent;border-radius:0;color:#b6c9d1;font-size:13px;font-weight:520;padding:9px 0 11px;gap:7px}
+.fishTabs i{background:#ffffff12;border-radius:7px;padding:2px 6px;font-size:11px;font-style:normal}
+.fishTabs button[aria-pressed=true]{border-color:var(--sea);color:var(--sea)}
+.fishFilters{padding:17px 26px 0}
+.fishFilters label{border:1px solid #ffffff30;border-radius:12px;display:flex;align-items:center;gap:10px;padding:0 15px;background:#163445;height:39px;flex:1;min-width:30px}
+.fishFilters svg{width:16px;height:16px}
+.fishFilters input{width:100%;cursor:text;outline:none;border:none;background:none;color:#fff;font-size:13px}
+.fishFilters label:focus-within{border-color:var(--sea)}
+.fishFilters input::placeholder{color:#b2cbd4}
+#fishBook #onlyCatch[aria-pressed=true]{background:#ffca88;border-color:#ffca88;color:#082634}
+.bookSummary{font-size:12px;font-weight:430;color:#bad0d8;padding:12px 28px}
+#specList{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:3px 25px 16px;scrollbar-width:thin;outline:none}
+#specList.asCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start}
+.asCards article{background:radial-gradient(ellipse at 50% 34%,#1661716e,transparent 69%),#0b2a3c;border-radius:16px;padding:14px 16px;border:1px solid #cef6ff22;display:flex;flex-direction:column;min-width:0}
+.specTop span,.specTop i{display:flex;gap:5px;align-items:center;font-size:11.5px;color:#f7c990;font-weight:570}
+.specTop .watch,.specTop i{color:#9aeddb}
+.specTop svg{width:15px;height:15px}
+.specImage{display:flex;justify-content:center;align-items:center;height:108px;margin-bottom:6px}
+.specImage canvas{width:100%;max-width:211px;height:107px;object-fit:contain;filter:drop-shadow(0 8px 7px #001824b8)}
+.asCards article>b{font-size:16px;letter-spacing:-.03em;font-weight:620}
+.asCards em{font-size:13px;color:#bcd4dc;margin:3px 0 11px}
+.asCards small{display:block;border-top:1px solid #fff2;padding-top:12px;font-size:11.25px;color:#a6becc;margin-top:auto}
+.fromIsland{border-radius:7px;gap:5px;font-size:12px;font-weight:550;color:#a0ecdf;text-align:left;justify-content:flex-start;margin-top:5px;line-height:1.45}
+.fromIsland svg{width:14px;height:14px}
+.fromIsland svg:last-child{margin-left:auto}
+.asList article{display:grid;grid-template-columns:1fr 120px 87px;align-items:center;gap:10px;padding:12px 13px;border-bottom:1px solid #fff2}
+.asList article:nth-child(odd){background:#17374655}
+.asList b,.asList small{display:block}
+.asList b{font-size:15px;font-weight:535;font-style:italic;letter-spacing:-.015em}
+.asList small,.asList span{color:#c0d4db;font-size:12px;margin-top:3px}
+.asList a{text-align:right;font-size:11.5px;font-weight:620}
+.emptyLog{grid-column:1/-1;text-align:center;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:9px;min-height:215px;margin:auto}
+.emptyLog svg{width:43px;height:43px;color:var(--sea)}
+.emptyLog b{font:500 26px News,serif}
+.emptyLog span{color:#c0d7e1;font-size:13px;max-width:323px;line-height:1.55}
+#bookFoot{font-size:11.5px;color:#bbd0d8;padding:15px 26px;border-top:1px solid #fff2;background:#041925}
+#bookFoot div{flex-wrap:wrap;gap:6px 13px}
+#bookFoot button{border-radius:4px;color:#d6ebf4;font-weight:550}
+#fishBook a{color:#87dece;text-decoration:none}
+#fishBook a:hover,#bookFoot button:hover{text-decoration:underline}
+#refPane{position:absolute;inset:0;overflow-y:auto;background:#0a2332;padding:30px;line-height:1.65;user-select:text}
+#refPane .fishOver{margin-top:27px}
+#refPane h3{font-size:17px;margin:20px 0 8px}
+#refPane p{color:#c1d7e0;margin:0 0 15px;max-width:78ch;font-size:14px}
+#refPane h2{margin-bottom:15px}
+#refPane a{font-weight:620}
+@media(max-width:1160px){
+ #mapTools #mapGuide span{display:none}#mapTools #mapGuide{padding:0}
+ #localFish{padding:0 13px;gap:9px}
+}
+@media(max-width:1070px){
+ #mapPage #startFish,#mapPage #visit{font-size:12px;padding:0 4px;gap:4px}
+ #mapPage #actions svg{width:16px;height:16px}
+ #mapPage #mapTools .topTool{min-width:39px}
+}
+@media(max-width:890px){
+ #mapPage #actions #visit i{display:none}
+ #mapPage .cardOver #shareCoord{margin-right:0}
+ #mapPage #category{font-size:9px}
+ #localFish{height:46px;left:auto;right:var(--padMap);bottom:auto;top:calc(var(--padMap) + 55px);font-size:12px;border-radius:12px}
+ #fishCluster{display:none}#localFish small{font-size:10px}
+ #goFish{height:var(--btn);width:var(--btn);padding:0}#goFish span{display:none}
+ #specList.asCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px),(max-height:555px){
+ #mapPage #mapTools #mapGuide{width:36px;min-width:36px;padding:0}
+ #mapPage #mapTools .topTool{min-width:36px}
+ #mapPage #mapTools{gap:5px}
+ #mapPage #actions #visit i{display:flex}
+ #mapPage #actions #visit{flex:1.1}
+ #mapPage #focusIsland{width:35px}
+ #mapPage #actions{gap:6px}
+ #fishBook{width:100vw;height:100dvh;border:0;border-radius:0}
+ .bookTitle{padding:16px 14px 12px}.bookTools{gap:6px}
+ #bookTitle{font-size:27px}.fishOver{font-size:9px;letter-spacing:1.2px}
+ .fishTabs{padding:0 14px;gap:0;justify-content:space-between}
+ .fishTabs button{font-size:12px;gap:4px}
+ .fishTabs i{font-size:10px;padding:2px 4px}
+ .fishFilters{padding:12px 14px 0;gap:6px}.fishFilters label{padding:0 10px;gap:6px}
+ #fishCSV span{display:none}#fishCSV{width:38px}
+ #fishBook #onlyCatch{font-size:11px;padding:0 9px;gap:4px}
+ .bookSummary{padding:10px 15px;font-size:11px}
+ #specList{padding:0 13px 15px}
+ #specList.asCards{gap:9px}
+ .asCards article{padding:11px;border-radius:14px}
+ .asCards article>b{font-size:14px}
+ .asCards em,.fromIsland{font-size:11px}
+ .specTop span,.asCards small{font-size:10px}
+ .specImage,.specImage canvas{height:76px;max-width:100%;min-width:0}
+ .asList article{grid-template-columns:1fr 80px 70px;gap:6px;padding:10px 7px}
+ .asList b{font-size:12px}
+ .asList span,.asList a,.asList small{font-size:10.5px}
+ #bookFoot{padding:12px 14px max(12px,env(safe-area-inset-bottom));font-size:10.5px}
+ #bookFoot span{display:none}#bookFoot div{gap:5px 10px}
+ #refPane{padding:20px}
+ .castHead{gap:7px}.fishLocale{gap:10px}
+ .fishLocale b{font-size:19px}.fishLocale small{font-size:8.5px;letter-spacing:1.2px}
+ .fishToggles{gap:6px}.dockBtn{height:38px;padding:0 10px;border-radius:12px}
+ .castHead button span,#castAct kbd{display:none}
+ #fishStation{padding:15px;bottom:max(16px,env(safe-area-inset-bottom))}
+ #castTips b{font-size:24px}#castHint{font-size:12px}
+ .castButtons{margin-top:11px}
+ #catchBook{font-size:12px}
+}
+@media(max-width:575px){
+ #ui .tools #shot{display:none}
+ #mapTools .topTool#about{display:none}
+ #mapPage .cardOver #shareCoord{margin-right:4px}
+ #mapPage #mapTools{gap:6px}
+ #localFish{top:calc(max(var(--padMap),env(safe-area-inset-top)) + 54px);right:auto;left:var(--padMap);height:39px;background:#042437af}
+ #localFish span{display:flex;align-items:center;gap:8px}#localFish small{font-size:11px}
+}
+@media(max-width:370px){
+ .fishTabs i{display:none}
+ #mapPage #actions #visit i,#mapPage #startFish i{display:none}
+ #landed .oceanPanel{padding:18px}.catchBtns{gap:6px}
+}
+@media(max-height:555px) and (min-width:530px){
+ #fishStation{padding:10px 13px;width:308px;left:var(--padMap);transform:none;bottom:11px;border-radius:16px}
+ .fishToggles .dockBtn,#localFish{height:34px}
+ #fishHud #castAct,#castCancel{height:34px;font-size:12px}
+ .castButtons{margin-top:7px}
+ .reelLabel{margin:4px 0 2px}
+ #castTips b{font-size:21px}#castHint{font-size:11px}
+ #landed .oceanPanel{padding:14px}
+ #catchArt,#catchArt canvas{height:89px}
+ #catchLatin{margin:2px 0 6px}
+ #catchName{font-size:27px}
+ .catchMeta{padding:7px}
+ #catchNote{margin:7px 0}
+}

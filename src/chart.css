@@ -1,0 +1,134 @@
+body{--padMap:clamp(24px,3vw,56px);--cardW:clamp(308px,23.8vw,372px);--sea:#89e7db;--apricot:#ffc17d}
+#mapPage{display:none}
+.atlas #mapPage{display:block;position:fixed;inset:0;isolation:isolate}
+.atlas #ui{display:none}
+.atlas #scene{position:absolute;display:block;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;cursor:pointer}
+.atlas.noGPU #scene,.noGPU #thumb,.noGPU #visit{display:none!important} .noGPU #actions #shareCoord{display:flex!important} .noGPU #actions #focusIsland{flex:1}
+#chart,#ink,#atlasShade{position:absolute;display:block;inset:0;width:100%;height:100%;outline:none}
+#chart{pointer-events:none}#ink{touch-action:none;cursor:grab;z-index:1}
+#ink:active{cursor:grabbing}
+#atlasShade{pointer-events:none;z-index:2;background:linear-gradient(90deg,#02132399 0%,#03182955 17%,transparent 44%),linear-gradient(180deg,#00162644,transparent 19%,transparent 85%,#021625aa)}
+#titleArea,#islandCard,#mapTools,#mapNav,#layersPanel,#meter,#mapBottom,#legend{position:absolute;z-index:3}
+#titleArea{left:var(--padMap);top:var(--padMap);z-index:7}
+.mapbrand,.mapbrand span,.searchBar,#mapTools,.topTool,#thumb span,#actions,.cardOver,#metrics,#mapBottom,#legend,#legend span,#meter,.chips,.sheet label{display:flex;align-items:center}
+.mapbrand{gap:10px;font-size:13.5px;font-weight:770;letter-spacing:2.45px;line-height:1.4}
+.mapbrand svg{width:33px;height:27px;color:var(--sea)}
+.mapbrand i{height:15px;width:1px;background:#ffffff57;margin:0 5px 0 4px}
+.mapbrand span{font-size:13px;letter-spacing:.2px;font-weight:465;color:#d2e5eb}
+.mapTitle{font:415 clamp(42px,3.55vw,65px)/1.1 News,Georgia,serif;letter-spacing:-.049em;margin:21px 0 16px;color:#fff;pointer-events:none}
+#finder{width:var(--cardW);position:relative}
+#mapPage .sheet{background:rgba(6,29,44,.87);border:1px solid #bef4ff35;backdrop-filter:blur(23px) saturate(122%);-webkit-backdrop-filter:blur(23px) saturate(122%);box-shadow:0 9px 31px #00122033}
+#mapPage svg:not(#north svg){width:19px;height:19px;stroke-width:1.75}
+#mapPage .mapbrand svg:not(#north svg){width:32px;height:27px}
+#mapPage .searchBar{height:48px;border-radius:14px;gap:12px;padding:0 11px 0 15px;background:#e5faff14;border-color:#daf6ff42}
+#mapPage .searchBar:focus-within{border-color:#a3eee2;background:#052333eb}
+.searchBar input{width:0;flex:1;height:100%;cursor:text;border:0;background:transparent;outline:none;color:white;font-size:14px}
+.searchBar input::placeholder{color:#c0d2d9;opacity:1}
+.searchBar input::-webkit-search-cancel-button{display:none}
+.searchBar button{width:27px;height:31px}kbd{width:23px;line-height:23px;color:#c7dbdf;border:1px solid #e4fcff47;border-radius:6px;font-size:13px}
+.menu{border-radius:16px;padding:12px}
+#matches{position:absolute;top:57px;width:100%}
+.chips{gap:4px}.chips button{flex:1;min-width:0;font-size:12px;font-weight:520;height:33px;background:#c6eafb0f;border-radius:9px;padding:0 7px}
+.chips button[aria-pressed=true]{color:#0b363a;background:var(--sea);font-weight:660}
+.chips [data-filter=people]{flex:1.88}
+#found{padding:13px 6px 9px;font-size:12px;color:#aac4ce}
+#results{max-height:min(422px,calc(100dvh - 360px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d7eef366 transparent}
+#results button{justify-content:flex-start;text-align:left;gap:12px;width:100%;padding:11px;border-radius:10px;line-height:1.4;font-size:14px;font-weight:510}
+#results button span{flex:1}#results small{display:block;color:#a9c7d2;font-size:11.5px;font-weight:430}
+#results button.on{background:#c2f5ff14}
+#islandCard{left:var(--padMap);bottom:var(--padMap);width:var(--cardW);border-radius:21px;overflow:hidden}
+#thumb{display:flex;justify-content:space-between;align-items:flex-start;isolation:isolate;position:relative;border-radius:0;overflow:hidden;width:100%;height:clamp(111px,17.4vh,195px);background:#05778a}
+#thumb span,#thumb>i{position:relative;z-index:2;margin:13px;line-height:1;border:1px solid #ffffff35;background:#02212b8c;backdrop-filter:blur(8px);padding:7px 9px;border-radius:8px;gap:6px;font-size:11.5px;font-weight:550}
+#mapPage #thumb svg{width:15px;height:15px}
+#cardCopy{padding:19px 21px 21px}.cardOver{justify-content:space-between;height:17px}
+#category,.mapSub{text-transform:uppercase;color:var(--sea);font-size:10.3px;font-weight:675;letter-spacing:1.64px}
+#category{display:flex;align-items:center;gap:8px}#category.home{color:var(--apricot)}
+#category:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+#dismiss{color:#cbdee2;margin-right:-6px;width:28px;height:28px}
+#iName{font:440 33px/1.02 News,Georgia,serif;letter-spacing:-1.1px;margin:13px 0 4px;color:white}
+#iWard{color:#b7cdd5;font-size:12.8px;letter-spacing:.01em}
+#metrics{border-top:1px solid #eefaff24;padding-top:14px;margin-top:17px}
+#metrics div{flex:1}#metrics div+div{border-left:1px solid #cbf3ff2d;padding-left:17px}
+#metrics strong,#metrics small{display:block}
+#metrics small{font-size:11.5px;color:#b0c6d0;margin-bottom:3px}#metrics strong{font-size:17px;font-weight:515;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+#actions{gap:8px;margin-top:18px}#actions button,#exportGeo{height:41px;border-radius:11px;font-size:13px;font-weight:640}
+#visit{flex:1;gap:8px;color:#042635;background:var(--sea);padding:0 14px}
+#mapPage #visit i:last-child{margin-left:auto}
+.outline{width:41px;color:#e6f3f4;border:1px solid #c1e4f23d;background:#f7feff09}
+#mapTools{right:var(--padMap);top:var(--padMap);gap:9px;z-index:6}
+.topTool{min-width:43px;height:43px;font-size:13px;gap:9px;font-weight:535;border-radius:13px}
+#mapTools button:has(span){padding:0 16px}
+#mapTools .topTool[aria-pressed=true]{background:var(--sea);color:#062637}
+#layersPanel{top:calc(var(--padMap) + 55px);right:var(--padMap);width:280px;padding:20px;z-index:6}
+#layersPanel .chips{margin:13px 0 17px;padding-bottom:16px;border-bottom:1px solid #fff2}
+#layersPanel label{justify-content:space-between;margin:15px 0 2px;font-size:13.5px}
+#mapNav{right:var(--padMap);display:flex;align-items:center;flex-direction:column;gap:10px;top:48%;transform:translateY(-50%)}
+#mapNav button{width:44px;height:44px;border-radius:12px}
+#mapNav #north{height:70px;margin-bottom:12px;filter:drop-shadow(0px 2px 8px #00172666)}
+#north svg{width:55px;height:70px;overflow:visible;stroke-width:1.12;stroke:#cae7e9d1}
+#north text{fill:white;stroke:none;font:bold 12px DM,Arial;text-anchor:middle}
+.ztools{border-radius:13px}.ztools>i{display:block;height:1px;background:#d0e6ef33;margin:auto;width:25px}
+.ztools button{display:flex}
+#mapPage #meter{left:50%;transform:translateX(-50%);bottom:100px;padding:8px 11px 8px 17px;border-radius:17px;gap:11px;z-index:6;font-weight:525}
+#meterLabel{font-size:13px}#meter>i{color:var(--apricot)}#meter button{width:31px;height:31px}
+#legend{gap:20px;right:var(--padMap);bottom:calc(var(--padMap) + 44px);font-size:12px;font-weight:510;text-shadow:0 1px 8px #001729;pointer-events:none}
+#legend span{gap:8px}
+.solidPt,.openPt{display:inline-block;width:9px;height:9px;border-radius:50%;box-shadow:0 1px 6px #001e30bc;flex-shrink:0}
+.solidPt{background:var(--apricot);border:1px solid #fcf2e3}.openPt{background:#0b4053;border:1.6px solid #9ef4e2}
+#mapPage #legend svg{height:15px;width:15px;stroke-width:2}
+#mapBottom{right:var(--padMap);bottom:var(--padMap);gap:19px;color:#d4e9ed;text-shadow:0 1px 5px #001621;align-items:flex-end}
+#location,#scaleBar{font-family:Consolas,monospace;font-size:11.5px;letter-spacing:.25px}
+#scaleBar{display:flex;gap:6px;align-items:center;margin-bottom:1px}
+#scaleBar b{font-weight:500}#scaleBar i{display:inline-block;border:1px solid currentColor;border-top:none;height:6px}
+#sourceBtn{color:inherit;font-size:11.8px;text-shadow:inherit;line-height:1.12}
+#hoverInfo{position:fixed;pointer-events:none;background:#05212ff2;border:1px solid #d7f0ff44;padding:9px 13px;box-shadow:var(--shadow);border-radius:11px;font-size:13px;z-index:8}
+#hoverInfo span{font-size:12px;color:#c1d6df;display:block;margin-top:3px}
+.veil{position:absolute;inset:0;z-index:10;background:#0213209c;display:grid;place-items:center}
+.veil article{border-radius:24px;padding:28px;max-height:85dvh;width:min(490px,92%);overflow:auto;position:relative;scrollbar-width:thin}
+.veil #closeInfo{position:absolute;right:18px;top:18px;width:32px;height:32px}
+.veil h2{font:400 35px News,Georgia;margin:17px 0 9px;letter-spacing:-1.4px}.veil h3{font-weight:570;font-size:15px;margin:18px 0 8px}
+.veil p{font-size:13px;color:#cfe1ea;line-height:1.55;margin:8px 0}.veil a{color:var(--sea);text-underline-offset:3px}
+#exportGeo{width:auto;padding:0 15px;margin-top:10px}
+#backMap{padding:10px 15px;font-size:14px;line-height:1.3;letter-spacing:0;font-weight:540}
+#isleHeading{font:500 26px News,Georgia;letter-spacing:-.04em;line-height:.96;max-width:42vw}
+#snack{z-index:12}
+@media(hover:hover){
+ #mapPage button.sheet:hover,.ztools button:hover,.outline:hover,#dismiss:hover,#meter button:hover,#closeInfo:hover,#results button:hover{background-color:#335969}
+ #visit:hover{background:#acf9ec}#sourceBtn:hover{text-decoration:underline}
+}
+@media(max-height:755px){
+ body{--padMap:24px;--cardW:304px}.mapTitle{font-size:41px;margin:14px 0 12px}#cardCopy{padding:15px 18px 17px}#iName{font-size:30px;margin:9px 0 3px}
+ #metrics{margin-top:13px;padding-top:11px}#actions{margin-top:15px}#thumb{height:110px}
+}
+@media(max-width:1070px){
+ body{--padMap:24px;--cardW:283px}.mapTitle{font-size:39px}#mapTools{gap:7px}#mapTools button:has(span){padding:0 12px}#mapTools .topTool span{display:none}
+ #cardCopy{padding:16px}#iName{font-size:29px}#iWard{font-size:12px}#location{display:none}#mapBottom{gap:15px}#metrics div+div{padding-left:12px}
+ #mapPage .chips button{font-size:11px;padding:0 4px}#visit{padding:0 11px}
+}
+@media(max-width:850px){body{--padMap:18px;--cardW:255px}.mapTitle{font-size:34px}.mapbrand span{font-size:11px}.mapbrand{font-size:11px;gap:7px}#iWard{font-size:11px}#mapPage #visit i:last-child{display:none}#legend{gap:12px}}
+@media(max-width:700px),(max-height:555px){
+ body{--padMap:16px;--cardW:min(316px,calc(100vw - 32px))}
+ #thumb{display:none}#titleArea{top:max(16px,env(safe-area-inset-top));left:16px;pointer-events:none}
+ #finder{pointer-events:auto;width:calc(100vw - 32px)}
+ #mapTools{right:16px;top:max(18px,env(safe-area-inset-top))}#mapTools .topTool{height:37px;min-width:36px;border-radius:11px}#mapTools button:has(span){padding:0;width:36px}
+ #mapTools span,#mapFull,#location,#legend,#shareCoord,#metrics,#north,.mapbrand i,.mapbrand span{display:none!important}
+ .mapTitle{font-size:clamp(26px,6.4vw,35px);margin:6px 0 9px;letter-spacing:-.04em;width:63vw}.mapbrand{font-size:10px}
+ #mapPage .mapbrand svg:not(#north svg){width:24px;height:19px}#mapPage .searchBar{height:40px;backdrop-filter:blur(15px);background:#07293dcc}
+ #mapNav{gap:7px;right:12px;top:42%}#mapNav button{height:36px;width:36px}
+ #islandCard{bottom:max(36px,calc(env(safe-area-inset-bottom) + 24px));left:12px;width:calc(100vw - 24px);border-radius:17px}
+ #cardCopy{padding:13px 15px 14px}#category{font-size:9px}#iName{font-size:26px;margin:6px 0 3px}#iWard{font-size:11px}
+ #actions{margin-top:10px}#actions button{height:35px;font-size:12px}#actions #visit{flex:1}#mapPage #visit i:last-child{display:flex}
+ #mapBottom{bottom:max(12px,env(safe-area-inset-bottom));left:16px;right:16px;justify-content:space-between}#scaleBar,#sourceBtn{font-size:10.5px}
+ #mapPage #meter{top:132px;bottom:auto;max-width:93vw;width:max-content}#layersPanel{top:66px}
+ #mapPage .menu{max-height:calc(100dvh - 142px);overflow:auto}#results{max-height:calc(100dvh - 235px)}
+ #isleHeading{font-size:19px;max-width:36vw}#ui .brand{gap:8px}#backMap{font-size:12px;padding:8px 11px}
+}
+@media(max-width:700px) and (min-height:760px){
+ #metrics{display:flex!important;gap:15px;margin-top:10px;border:0;padding:0}#metrics div{flex:none;display:flex;align-items:center;gap:7px}
+ #metrics small{font-size:11px;margin:0}#metrics strong{font-size:12px}#actions #shareCoord{display:flex!important}
+}
+@media(max-height:555px) and (min-width:580px){
+ #finder{width:239px}#titleArea{max-width:242px}.mapTitle{font-size:29px;width:240px}#islandCard{width:239px}#mapBottom{left:auto}#mapPage #meter{top:auto;bottom:56px;left:65%}
+ #cardCopy{padding:12px}#iName{font-size:24px}#mapPage #matches{width:271px}
+}
+@media(max-width:361px){#mapTools{gap:4px}.mapTitle{font-size:23px}.topTool#about{display:none}#ui .brand .perf{display:none}}

@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Extraction AOI (not administrative boundary)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.35,
+              -6.1
+            ],
+            [
+              106.95,
+              -6.1
+            ],
+            [
+              106.95,
+              -5.15
+            ],
+            [
+              106.35,
+              -5.15
+            ],
+            [
+              106.35,
+              -6.1
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

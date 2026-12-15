@@ -1,0 +1,28 @@
+﻿dataset,method,url
+SIPULAU,manual,https://sipulau.big.go.id/map
+BIG RBI coastline,auto,https://geoservices.big.go.id/rbi/rest/services/GARISPANTAI/GarisPantai_25K/MapServer/0
+DKI roads,auto; extent may exclude islands,https://gis-dpmptsp.jakarta.go.id/arcgis/rest/services/Hosted/Peta_Jalan_DKI/FeatureServer/1
+DKI landuse,auto,https://gis-dpmptsp.jakarta.go.id/arcgis/rest/services/Hosted/Campuran_Guna_Lahan_New/FeatureServer/1
+OSM,auto,https://overpass-turbo.eu/
+Overture buildings,auto,https://explore.overturemaps.org/
+DEMNAS,auto,https://geoservices.big.go.id/raster/rest/services/DEMNAS/DEM_Indonesia/ImageServer
+BATNAS,auto,https://geoservices.big.go.id/raster/rest/services/BATNAS/Grid_Batimetri_Indonesia/ImageServer
+GEBCO 2020,auto,https://coastwatch.pfeg.noaa.gov/erddap/griddap/GEBCO_2020.html
+GEBCO 2026,manual,https://betadownload.gebco.net/
+Allen Coral Atlas habitat,auto best effort or manual,https://allencoralatlas.org/
+Allen Coral Atlas bathymetry,manual,https://allencoralatlas.org/
+OBIS,auto,https://api.obis.org/
+Sentinel-2,scene catalog auto; imagery manual,https://dataspace.copernicus.eu/
+Copernicus currents,manual,https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_PHY_001_024/services
+Copernicus waves,manual,https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_WAV_001_027/services
+Dermaga,manual,https://data.go.id/dataset/dataset/data-dermaga-kepulauan-seribu
+Pelabuhan,manual,https://data.go.id/dataset/dataset/data-pelabuhan-di-kepulauan-seribu
+SIDAKO,manual,https://sidako.kkp.go.id/sidako/kawasan-konservasi-perairan/dErqOA9o9vQNWeM
+BPS,manual,https://kepulauanseribukab.bps.go.id/
+Simplified reference,extracted from web response; license not verified,https://raw.githubusercontent.com/ghapsara/indonesia-atlas/master/kabupaten-kota/Jakarta/kepulauan-seribu-simplified-topo.json
+Fish study Sabira,manual,https://doi.org/10.1088/1755-1315/944/1/012024
+Fish study Karya and Harapan,manual,https://repository.ipb.ac.id/handle/123456789/74940
+Fish study Kaliage,manual,https://repository.ipb.ac.id/handle/123456789/110456
+Fish study reef habitat connectivity,manual,https://repository.ipb.ac.id/handle/123456789/61299
+Benthic community study,manual,https://repository.ipb.ac.id/handle/123456789/115995
+Fish diversity study,manual,https://etd.repository.ugm.ac.id/penelitian/detail/69882

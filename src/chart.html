@@ -1,0 +1,79 @@
+<div id="mapPage">
+  <canvas id="chart" aria-hidden="true"></canvas>
+  <canvas id="ink" tabindex="0" role="application" aria-label="Peta Kepulauan Seribu. Seret untuk menggeser, gulir untuk memperbesar, tekan garis miring untuk mencari pulau."></canvas>
+  <div id="atlasShade"></div>
+  <div id="titleArea">
+    <div class="mapbrand"><svg><use href="#mark"/></svg> PELAGOS <i></i><span>Jakarta, Indonesia</span></div>
+    <div class="mapTitle">Kepulauan Seribu</div>
+    <div id="finder">
+      <div class="searchBar sheet"><span data-ico="search"></span><input id="query" type="search" placeholder="Cari pulau…" autocomplete="off" aria-label="Cari pulau" aria-controls="matches" spellcheck="false"><button id="openList" title="Daftar pulau" aria-label="Daftar pulau"><kbd>/</kbd></button></div>
+      <div class="sheet menu" id="matches" hidden>
+        <div class="chips"><button data-filter="all">Semua</button><button data-filter="people">Permukiman</button><button data-filter="Utara">Utara</button><button data-filter="Selatan">Selatan</button></div>
+        <div id="found"></div><div id="results"></div>
+      </div>
+    </div>
+  </div>
+  <div id="islandCard" class="sheet">
+    <button id="thumb" aria-label="Buka tampilan pulau 3D"><span><i data-ico="cube"></i>Pratinjau 3D</span><i data-ico="expand"></i></button>
+    <div id="cardCopy">
+      <div class="cardOver"><div id="category"></div><button id="shareCoord" aria-label="Lihat dan salin koordinat" title="Lihat dan salin koordinat" data-ico="pin"></button><button id="dismiss" aria-label="Tutup informasi pulau" title="Tutup" data-ico="x"></button></div>
+      <div id="iName" aria-live="polite"></div><div id="iWard"></div>
+      <div id="metrics">
+        <div><small>Luas di peta</small><strong id="iArea"></strong></div>
+        <div><small>Dari Kali Adem</small><strong id="iDistance"></strong></div><div title="Deteksi Google Open Buildings v3"><small>Jejak bangunan</small><strong id="iBuildings"></strong></div>
+      </div>
+      <div id="exploreLinks"><button id="mapBoat"><i data-ico="power"></i>Kapal</button><button id="mapWalk"><i data-ico="boots"></i>Jalan</button><button id="mapDive"><i data-ico="mask"></i>Selam</button></div><div id="actions">
+        <button id="startFish"><i data-ico="hook"></i>Mancing</button><button id="visit" class="outline"><i data-ico="cube"></i>Orbit 3D</button>
+        <button class="outline" id="focusIsland" aria-label="Perbesar ke pulau" title="Perbesar ke pulau" data-ico="focus"></button>
+        
+      </div>
+    </div>
+  </div>
+  <div id="mapTools">
+    <button id="mapGuide" class="sheet topTool" aria-label="Katalog ikan" title="Katalog ikan"><i data-ico="fish"></i><span>Katalog ikan</span></button>
+    <button class="sheet topTool" id="layers" aria-label="Lapisan"><i data-ico="layers"></i><span>Lapisan</span></button>
+    <button class="sheet topTool" id="measure" aria-label="Ukur jarak"><i data-ico="ruler"></i><span>Ukur jarak</span></button>
+    <button class="sheet topTool" id="mapFull" aria-label="Layar penuh" title="Layar penuh" data-ico="expand"></button>
+    <button class="sheet topTool" id="about" aria-label="Tentang peta dan sumber data" title="Tentang peta" data-ico="info"></button>
+  </div>
+  <section id="layersPanel" class="sheet menu" hidden>
+    <div class="mapSub">Gaya peta</div>
+    <div class="chips"><button id="seaStyle" aria-pressed="true">Laut hidup</button><button id="chartStyle">Atlas</button></div>
+    <label>Nama pulau<input id="placeNames" type="checkbox" checked class="switch"></label>
+    <label>Garis koordinat<input id="graticule" type="checkbox" checked class="switch"></label>
+    <label>Kontur ilustratif<input id="isoband" type="checkbox" checked class="switch"></label>
+    <label>Jarak dari Kali Adem<input id="kali" type="checkbox" checked class="switch"></label>
+    <label>Animasi air<input id="motion" type="checkbox" checked class="switch"></label>
+  </section>
+  <div id="meter" class="sheet" hidden><i data-ico="ruler"></i><span id="meterLabel"></span><button id="clearLine" aria-label="Ulangi pengukuran" title="Ulangi" data-ico="reset"></button><button id="endMeasure" aria-label="Selesai mengukur" title="Selesai" data-ico="x"></button></div>
+  <div id="mapNav">
+    <button id="north" title="Utara di atas · Atur ulang tampilan" aria-label="Kembali ke tampilan awal">
+      <svg viewBox="0 0 58 70"><text x="29" y="12">U</text><circle cx="29" cy="42" r="20"/><path d="M29 17v4m0 42v4M4 42h4m42 0h4"/><path d="M29 23L36 44 29 41 22 44Z" fill="#ffc37e" stroke="none"/><path d="M29 61L36 44 29 41 22 44Z" fill="#eff7f4" stroke="none"/></svg>
+    </button>
+    <div class="sheet ztools"><button id="plus" title="Perbesar (+)" aria-label="Perbesar" data-ico="plus"></button><i></i><button id="minus" title="Perkecil (−)" aria-label="Perkecil" data-ico="minus"></button></div>
+    <button class="sheet" id="fit" aria-label="Lihat seluruh kepulauan" title="Lihat semua pulau" data-ico="fit"></button>
+  </div>
+  <div id="legend"><span><i class="solidPt"></i>Permukiman</span><span><i class="openPt"></i>Pulau lain</span><span><i data-ico="anchor"></i>Pelabuhan</span></div>
+  <div id="mapBottom"><span id="scaleBar"><b></b><i></i></span><span id="location"></span><button id="sourceBtn">© OpenStreetMap · Sumber</button></div>
+  <div id="hoverInfo" hidden></div>
+  <div class="veil" hidden id="infoPane">
+    <article class="sheet" role="dialog" aria-modal="true" aria-label="Informasi peta">
+      <button id="closeInfo" aria-label="Tutup informasi" data-ico="x"></button>
+      <div class="mapSub">Pelagos &nbsp; / &nbsp; Jakarta</div><h2>Kepulauan Seribu</h2>
+      <p>Pilih penanda atau cari nama pulau. Gulir untuk memperbesar peta. Tombol bidik memusatkan peta pada garis pantai pulau pilihan. Di tampilan 3D, seret untuk mengorbit dan ketuk air untuk membuat riak.</p>
+      <h3>Ketelitian peta</h3>
+      <p>Peta ini memuat 110 poligon daratan/gosong. Sebanyak 106 memiliki nama yang cocok dengan data koordinat, kelurahan, dan OSM (termasuk Pulau Nirwana/Nyamuk Besar), sementara empat lainnya terverifikasi sebagai gosong pasir atau terumbu dangkal. Garis pantai pada 41 pulau diselaraskan dengan Garis Pantai RBI 1:25.000 BIG.</p>
+      <p>Koordinat WGS84 menggunakan proyeksi lokal di sekitar 5,66° LS. Luas dihitung dari poligon sumber. Jarak mengacu pada garis lurus di permukaan bumi, dari Pelabuhan Kali Adem ke titik pulau atau di antara dua titik pilihan.</p>
+      <p>Warna air, kontur, relief, ombak, bangunan dan vegetasi bersifat ilustratif. Tampilan 3D mengikuti bentuk daratan. Peta ini dibuat untuk eksplorasi dan tidak dapat digunakan sebagai panduan pelayaran.</p>
+      <h3>Perjalanan dan kehidupan pulau</h3><p>Pilih Kapal untuk mengemudi antarwilayah. Jarak dan bentuk pantai menggunakan data peta. Waktu perjalanan dipercepat dan skala objek diperbesar. Kemudi otomatis, tokoh, kegiatan warga, kapal karam serta tabung udara merupakan unsur permainan. Buka tombol informasi di sudut saat bermain untuk melihat kontrol.</p><h3>Ikan dan permainan</h3><p>Tekan Mancing untuk melempar umpan dan mengatur tegangan senar. Ikan dilepas kembali setelah dicatat. Persebaran, ukuran, dan jumlah ikan di tiap lokasi adalah simulasi. Katalog ikan memuat sumber pengamatan regional.</p><h3>Permukiman dan terumbu</h3>
+<p>Jumlah jejak bangunan dan luasnya mengacu pada Google Open Buildings v3 (CC BY 4.0), ambang keyakinan 0,70, melalui <a href="https://doi.org/10.5281/zenodo.24453200" target="_blank" rel="noopener">Pido (2026)</a>. Angka deteksi dapat mencakup fasilitas nonhunian. Nilai nol tidak memastikan pulau itu kosong. Sebanyak 67 titik dermaga diambil dari pemetaan OSM (mencakup seluruh 11 pulau permukiman serta pulau wisata/sejarah). Profil kedalaman dasar laut 3D memadukan kontur pantai dengan grid batimetri <a href="https://tanahair.indonesia.go.id/" target="_blank" rel="noopener">BATNAS BIG</a> (disederhanakan untuk simulasi, bukan untuk navigasi atau penyelaman nyata).</p>
+<p>Susunan dan jumlah model bangunan, gang, jembatan, serta detail tempat penting disederhanakan untuk permainan. Peta dekat dan dunia 3D menggunakan denah simulasi yang sama. Ciri pulau merujuk pada <a href="https://www.jakarta.go.id/kepulauan-seribu" target="_blank" rel="noopener">Dinas Pariwisata DKI</a>, <a href="https://pulauseribu.jakarta.go.id/kelurahan/panggang/" target="_blank" rel="noopener">Kelurahan Pulau Panggang</a>, <a href="https://jdih.jakarta.go.id/index.php/dokumen/detail/14261" target="_blank" rel="noopener">JDIH Jakarta</a> dan <a href="https://dinaskebudayaan.jakarta.go.id/content/bukudigital_2026/Panduan-Pemugaran-Cagar-Budaya-2026.pdf#page=34" target="_blank" rel="noopener">Dinas Kebudayaan</a>.</p>
+<p>Penanda bendera kuning di peta detail menunjukkan enam <a href="https://jdih.jakarta.go.id/tarikDataLokasiWilayah/kepulauan_seribu" target="_blank" rel="noopener">titik kelurahan JDIH Jakarta</a>. Bangunan layanan terdekat digambarkan dengan bendera merah putih. Inspirasi lingkungan berasal dari <a href="https://m.beritajakarta.id/read/142041/pelaku-umkm-di-pulau-tidung-bisa-segera-gunakan-loksem-ks-02" target="_blank" rel="noopener">kios di Pulau Tidung</a> dan <a href="https://pulauseribu.jakarta.go.id/post/2025-02-05/ukt-2-kabupaten-kepulauan-seribu-lakukan-perbaikan-pju-di-enam-lokasi" target="_blank" rel="noopener">penerangan jalan di enam pulau</a>.</p>
+<p>Bentuk koloni mengikuti rujukan visual dari <a href="https://repository.ipb.ac.id/handle/123456789/85545" target="_blank" rel="noopener">kajian bentuk karang Pulau Pari (IPB, 2017)</a>. Lokasi terumbu, kedalaman dan skala gerak disimulasikan. Akses virtual tidak menandakan lokasi boleh dimasuki, diselami, atau dipancing di dunia nyata.</p>
+<h3>Data dan atribusi</h3>
+      <p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© Kontributor OpenStreetMap</a> · Poligon pulau dan titik pelabuhan dari <a href="https://github.com/prampido/peta-mbg-kepulauan-seribu/tree/main/data" target="_blank" rel="noopener">P. P. S. Pido (2026)</a>. Data spasial turunan dilisensikan dengan <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Koordinat disederhanakan untuk visualisasi.</p>
+      <p>Kelurahan dan pesisir daratan mengacu pada <a href="https://github.com/fityannugroho/idn-area-boundary" target="_blank" rel="noopener">idn-area-boundary</a> dari data Alf-Anas. Nama pulau dicocokkan dengan <a href="https://jurnal.drdjakarta.id/index.php/jurnalDRD/article/download/63/47" target="_blank" rel="noopener">Yulius, Salim &amp; Ramdhan (2022), Tabel 2–3</a>. Sebelas pulau permukiman mengikuti <a href="https://bappeda.jakarta.go.id/wp-content/uploads/2024/02/RANWAL_RKPD-2025_DKI-Jakarta.pdf#page=24" target="_blank" rel="noopener">Bappeda DKI Jakarta</a>.</p>
+      <button id="exportGeo" class="outline"><i data-ico="download"></i>Unduh data pulau · GeoJSON</button>
+    </article>
+  </div>
+</div>

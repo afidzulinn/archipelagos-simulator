@@ -1,0 +1,57 @@
+<section id="tripHud" hidden aria-label="Jelajah pulau">
+ <canvas id="plankton" aria-hidden="true"></canvas>
+ <div id="walkHeader">
+   <div class="walkBrand"><button class="dockBtn" id="tripBack"><i data-ico="prev"></i><span>Peta</span></button>
+    <div><small id="walkType"></small><h2 id="walkTitle"></h2></div></div>
+   <div class="tripTools">
+    <button id="tripSpecies" class="dockBtn" title="Ikan di sini" aria-label="Ikan di sini" data-ico="fish"></button>
+    <button id="tripSun" class="dockBtn" title="Ganti waktu" aria-label="Ganti waktu" data-ico="sun"></button>
+    <button id="tripShot" class="dockBtn" data-ico="shot" title="Simpan foto" aria-label="Simpan foto"></button>
+    <button id="tripInfo" class="dockBtn" data-ico="info" title="Cara bermain" aria-label="Cara bermain"></button>
+   </div>
+ </div>
+ <div id="direction"><b id="bearing">U</b><i></i><span id="course"></span></div>
+ <div class="aimDot"></div>
+ <div id="miniDock">
+    <button id="miniTap" title="Ketuk peta untuk pindah posisi" aria-label="Pindah posisi di peta mini"><canvas id="compassMap" width="344" height="344"></canvas></button>
+    <div id="nearTag"></div>
+ </div>
+ <div id="tripFoot">
+    <div id="villageActions" class="strip" hidden>
+       <button id="ride" title="Bersepeda (B)"><i data-ico="bike"></i><span id="rideLabel">Sepeda</span></button>
+       <button id="visitShop"><i data-ico="kiosk"></i>Warung</button>
+       <button id="waveHi" title="Sapa orang di dekatmu"><i data-ico="hello"></i><span id="greet">Sapa</span></button>
+       <div id="eatHere" hidden><button id="coconut">Es kelapa</button><button id="lunch">Ikan bakar</button></div>
+       <button id="leaveShop" hidden><i data-ico="prev"></i>Kembali</button>
+    </div>
+    <div id="seaActions" class="strip" hidden>
+       <button id="toWreck" title="Bangkai kapal (K)"><i data-ico="wreck"></i>Kapal karam</button>
+       <button id="lookFish" title="Ikuti satwa (X)"><i data-ico="track"></i><span id="seeName">Amati satwa</span></button>
+    </div>
+    <div id="moveHelp">WASD untuk bergerak · Seret untuk melihat</div>
+    <div id="portals">
+       <button id="toShore"><i data-ico="boots"></i><span>Pantai</span></button>
+       <button id="toVillage"><i data-ico="pin"></i><span id="middleName">Daratan</span></button>
+       <button id="toReef"><i data-ico="mask"></i><span>Terumbu</span></button>
+       <button id="toBoat"><i data-ico="power"></i><span>Kapal</span></button><button id="toView"><i data-ico="cube"></i><span>Orbit</span></button>
+    </div>
+ </div>
+ <div id="scubaHud" hidden><i data-ico="tank"></i><span><small id="tankCaption">Udara</small><strong id="tankPct">100%</strong><b><i id="tankLevel"></i></b></span></div>
+ <div id="heightBox">
+   <div><small id="depthLabel">Kedalaman</small><b id="depthValue"></b></div>
+   <div id="vertical">
+    <button class="dockBtn" id="rise" aria-label="Naik ke permukaan" title="Naik (E)"><i data-ico="up"></i><span>Naik</span></button>
+    <button class="dockBtn" id="sink" aria-label="Turun lebih dalam" title="Turun (Q)"><i data-ico="down"></i><span>Turun</span></button>
+   </div>
+ </div>
+ <div id="joystick" aria-label="Tuas gerak"><i></i></div>
+ <!--VOYAGE--><div id="tripManual" hidden><aside class="oceanPanel">
+    <button id="closeManual" class="dockBtn" aria-label="Tutup" data-ico="x"></button>
+    <div class="fishOver">Panduan jelajah</div><h2 id="placeStory"></h2>
+    <p id="story"></p>
+    <div id="seaManual"><p><strong>Kemudikan speedboat</strong><br>W dan S untuk maju atau mundur. A dan D untuk berbelok. Tahan Shift atau Turbo untuk mempercepat dan Spasi atau Rem untuk berhenti. Gunakan tuas di layar sentuh. Seret layar untuk melihat sekeliling.</p><p><strong>Rute dan dermaga</strong><br>Pilih tujuan di bagian atas. Ketuk radar untuk memperbesar rute. Pilih Otomatis untuk mengikuti jalur atau ambil alih dengan kemudi. Dalam jarak 122 m dari pantai, pilih Sandar atau ikon selam.</p></div><div id="landManual"><p><strong>Jalan dan berenang</strong><br>Gunakan WASD, tombol panah, atau tuas sentuh. Tahan Shift untuk berlari. Di pulau berpenghuni, pilih Sepeda atau tekan B, lalu A / D untuk berbelok. Pilih Warung untuk memesan makanan. Dekati seseorang dan tekan Sapa untuk menyapa. Seret layar untuk melihat sekeliling.</p>
+    <p><strong>Menyelam</strong><br>Pilih Terumbu untuk langsung menyelam. Tekan Q untuk turun dan E atau Spasi untuk naik. Arah pandang menentukan arah berenang. Pilih Terumbu lagi untuk berpindah ke gugus berikutnya.</p><p><strong>Tabung udara dan satwa</strong><br>Udara berkurang lebih cepat saat berenang dan di kedalaman. Jarak dan waktu penggunaan tabung disimulasikan untuk permainan. Naik ke permukaan untuk mengisi ulang. Saat tabung kosong permainan otomatis membawamu ke permukaan. Pilih Kapal karam (K) atau ketuk penanda jingga berbentuk berlian. Pilih Amati satwa (X) untuk bergantian mengikuti penyu, hiu karang, dan pari. Seret layar untuk kembali ke kamera bebas.</p>
+    <p><strong>Pindah lokasi</strong><br>Ketuk peta mini untuk berpindah. Segitiga putih menunjukkan arah pandang. Lingkaran biru menandai terumbu dan titik jingga menandai daratan. Tekan P untuk mengambil foto dan Esc untuk kembali.</p>
+    </div><small>Lokasi kapal karam, satwa, permukiman, kedalaman, terumbu dan skala gerak adalah ilustrasi. Detail dan sumber data ada di menu informasi peta.</small>
+ </aside></div>
+</section>

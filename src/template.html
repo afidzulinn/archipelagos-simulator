@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071c27">
+<meta name="description" content="Peta interaktif Kepulauan Seribu, Jakarta. Jelajahi pulau, amati ikan karang, dan mainkan simulasi memancing 3D.">
+<title>Kepulauan Seribu · Pelagos</title>
+<style>
+@font-face{font-family:DM;src:url(data:font/ttf;base64,__FONTdmsans__) format('truetype');font-weight:100 1000;font-display:swap}
+@font-face{font-family:News;src:url(data:font/ttf;base64,__FONTnewsreader__) format('truetype');font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--paper:#f6f8f8;--muted:#c3d3d7;--green:#99eddc;--line:rgba(235,249,255,.22);--pad:clamp(22px,3.22vw,66px);--btn:44px;--shadow:0 2px 13px #03162055}
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;width:100%;height:100%;overscroll-behavior:none}
+body{background:#081e2a;color:var(--paper);font-family:DM,Arial,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--green);margin:0}
+button{border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none;gap:9px;background:transparent;border-radius:100px;transition:background .18s,color .18s,border-color .18s,transform .18s}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:4px}
+button:active{transform:scale(.94)}button svg{flex:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+[hidden]{display:none!important}#scene{position:fixed;display:block;inset:0;width:100%;height:100%;touch-action:none;outline:none;cursor:grab}
+#scene:active{cursor:grabbing}
+#loading{position:fixed;inset:0;display:flex;flex-direction:column;gap:17px;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,#154454,#081923);z-index:8;text-align:center}
+#loading svg{width:62px;height:51px;color:var(--green);animation:float 2s ease-in-out infinite}
+#loading span{max-width:min(400px,87%);font-size:14px;color:var(--muted);line-height:1.5}
+@keyframes float{50%{transform:translateY(-5px);opacity:.55}}
+#ui{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .32s}
+.ready #ui{opacity:1}.ready.clean #ui{opacity:0;visibility:hidden}
+#ui:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 30% 17% at 5% 0,rgba(4,18,29,.35),transparent),radial-gradient(ellipse 29% 18% at 95% 0,rgba(4,18,29,.29),transparent),linear-gradient(180deg,transparent 69%,rgba(0,15,25,.19) 80%,rgba(0,13,21,.67) 100%)}
+header,footer,.row,.brand,.perf,.tools,.playback,.viewNav,.viewName,.hint{display:flex;align-items:center}
+header,footer{position:absolute;left:max(var(--pad),env(safe-area-inset-left));right:max(var(--pad),env(safe-area-inset-right));justify-content:space-between}
+header{top:max(clamp(22px,3.75vh,48px),env(safe-area-inset-top))}
+footer{bottom:max(clamp(32px,5.95vh,82px),env(safe-area-inset-bottom));align-items:flex-end}
+#ui button,#panel,input,select{pointer-events:auto}
+.brand{gap:12px;text-shadow:var(--shadow);font-size:27px;letter-spacing:-1.12px;font-weight:620}
+.brand>svg{width:41px;height:35px;stroke-width:3;filter:drop-shadow(0 1px 5px #06203029)}
+.perf{font-size:11.5px;letter-spacing:1.1px;font-weight:600;gap:9px;margin-left:9px;font-variant-numeric:tabular-nums;border-left:1px solid #ffffff5c;line-height:19px;padding-left:20px}
+.perf i{background:#91f7d1;width:6px;height:6px;border-radius:50%;box-shadow:0 0 9px #7dfad17a}
+.perf.still i{background:#fddba4;box-shadow:none}
+.tools{gap:10px}
+.glass{border:1px solid rgba(255,255,255,.33);background:#0a1f2b47;box-shadow:inset 0 1px 1px #ffffff09,0 2px 10px #03111a0d;backdrop-filter:blur(17px) saturate(116%);-webkit-backdrop-filter:blur(17px) saturate(116%)}
+.disc{width:var(--btn);height:var(--btn)}
+.tools .settings{height:var(--btn);padding:0 19px 0 17px;font-size:14px;font-weight:520}
+#settings[aria-expanded=true],.primary{background:#f9faf8;color:#13303a;border-color:white}
+.viewNav{gap:24px;align-items:flex-end}
+.viewName{align-items:flex-start;flex-direction:column;text-shadow:var(--shadow);gap:13px}
+.eyebrow{display:flex;align-items:center;gap:11px;letter-spacing:2.25px;text-transform:uppercase;font-size:10.8px;font-weight:630}
+#vnum{font-variant-numeric:tabular-nums;letter-spacing:1.65px}
+#vnum span{opacity:.68}#vnum b{font-weight:400;opacity:.68;margin:0 7px}
+.eyebrow:before{content:"";height:1.5px;width:28px;background:#b8efe5;border-radius:2px}
+#vtitle{font-family:News,Georgia,serif;font-weight:420;margin:0 0 -.14em;font-size:clamp(42px,4.32vw,77px);line-height:1;letter-spacing:-.047em}
+.navBtns{gap:9px;padding-bottom:3px}.navBtns svg{width:21px;height:21px}
+.playback{gap:12px;padding-bottom:3px}
+#play{width:57px;height:57px;background:rgba(7,26,35,.47);border-color:#ffffff45}
+#play svg{width:22px;height:22px}
+#times{display:flex;align-items:center;border-radius:40px;padding:5px;background:rgba(5,24,31,.55);border-color:#ffffff42;gap:2px}
+#times button{height:45px;font-weight:520;font-size:14px;padding:0 17px;gap:8px}
+#times button svg{width:19px;height:19px}#times button[aria-pressed=true]{background:var(--paper);color:#092833;box-shadow:0 2px 8px #0001}
+#panel{position:absolute;right:var(--pad);top:calc(max(clamp(22px,3.75vh,48px),env(safe-area-inset-top)) + var(--btn) + 14px);width:min(358px,calc(100% - 2 * var(--pad)));max-height:calc(100% - 123px - env(safe-area-inset-top));overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff54 transparent;overscroll-behavior:contain;color:var(--paper);background:rgba(6,26,36,.89);border:1px solid var(--line);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);padding:19px 22px 20px;border-radius:23px;box-shadow:0 18px 64px #0117223b;z-index:3;animation:slide .24s ease-out}
+@keyframes slide{from{opacity:0;transform:translateY(-6px)}}
+.panelTitle,#panel label,.choice,.panelFoot,.help{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.panelTitle h2{font-weight:560;font-size:19px;margin:0;letter-spacing:-.5px}.panelTitle button{width:31px;height:31px;margin-right:-5px}
+#panel section{border-top:1px solid #e6f9ff22;margin-top:12px;padding-top:12px}
+#panel section h3{font-size:10.5px;letter-spacing:1.75px;font-weight:650;text-transform:uppercase;margin:0 0 11px;color:#afc4ca}
+#panel label,.choice,.panelFoot{font-size:13.5px;font-weight:460}
+label output,#resolution{font-size:12px;font-weight:500;letter-spacing:.25px;color:#c9e5e6;font-variant-numeric:tabular-nums}
+#panel input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:19px;border:0;background:transparent;margin:3px 0 6px;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--green) var(--fill,50%),#ffffff38 var(--fill,50%));border-radius:3px}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:white;height:13px;width:13px;border-radius:50%;margin-top:-5px;box-shadow:0 2px 4px #0010183b}
+input[type=range]::-moz-range-track{height:3px;background:#ffffff38;border-radius:3px}input[type=range]::-moz-range-progress{background:var(--green);height:3px}input[type=range]::-moz-range-thumb{height:13px;width:13px;border-radius:50%;border:0;background:white}
+.switch{width:36px;height:21px;border-radius:20px;background:#ffffff33;appearance:none;position:relative}
+.switch:after{content:"";position:absolute;left:3px;top:3px;background:#fff;border-radius:50%;height:15px;width:15px;transition:transform .17s}
+.switch:checked{background:var(--green)}.switch:checked:after{transform:translateX(15px);background:#12303b}
+#panel select{border:1px solid #ffffff36;background:#1f3943;border-radius:9px;padding:7px 10px;font-size:13px;}
+#panel .checks{display:grid;grid-template-columns:1fr 1fr;gap:14px 21px;margin:6px 0 3px}
+.panelFoot{margin-top:17px}.panelFoot button{font-weight:550;font-size:13px;padding:8px 11px;border:1px solid #ffffff3d}.panelFoot svg{height:15px;width:15px}
+.help{border-top:1px solid #ffffff21;margin-top:16px;padding-top:14px;font-size:12px;color:#b9ced4;line-height:1.6}
+#snack,#restore{position:fixed;z-index:7;border-radius:27px;font-size:13px;background:#071d29d9;border:1px solid #d4eaed42}
+#snack{bottom:21%;left:50%;transform:translateX(-50%);padding:12px 21px;pointer-events:none;text-align:center}
+#restore{right:var(--pad);top:25px;padding:10px 15px;opacity:0;transition:opacity .25s;pointer-events:none}
+.clean.wake #restore,.clean #restore:focus-visible{opacity:1;pointer-events:auto}
+@media (hover:hover){
+ button.glass:hover,#times button:not([aria-pressed=true]):hover,.panelFoot button:hover,.panelTitle button:hover{background-color:#ffffff34;border-color:#ffffffe0}
+ #play:hover{background:#ffffff41}#settings[aria-expanded=true]:hover{background:#effdfa}
+}
+@media (max-width:1060px){#times button{padding:0 12px}.viewNav{gap:16px}#vtitle{font-size:43px}.navBtns{gap:7px}.navBtns .disc{width:38px;height:38px}}
+@media (max-width:925px){#times button span{display:none}#times button{width:44px;height:42px;padding:0}#play{height:54px;width:54px}.playback{gap:9px}#times button[aria-pressed=true]{width:auto;padding:0 16px}#times button[aria-pressed=true] span{display:block}}
+@media(max-width:740px){
+ :root{--pad:20px;--btn:40px}.brand{font-size:23px;gap:9px}.brand>svg{width:34px;height:29px}.perf{margin-left:4px;padding-left:13px;font-size:10px;gap:6px}.tools{gap:7px}.tools .settings{width:var(--btn);padding:0}.settings span{display:none}
+ footer{bottom:max(25px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr;gap:22px}
+ .viewNav{justify-content:space-between}.playback{justify-content:space-between;gap:12px;padding:0}
+ #times{flex:1;justify-content:space-between;padding:5px}#times button{flex:1;max-width:120px}#times button[aria-pressed=true]{flex:1.45}
+ .viewName{gap:9px}#vtitle{font-size:43px}.eyebrow{font-size:10px}.navBtns{gap:8px}
+ #ui:before{background:linear-gradient(180deg,#02152169,transparent 18%,transparent 60%,rgba(2,17,25,.76) 100%)}
+ #panel{max-height:calc(100% - 109px);right:var(--pad)}
+}
+@media(max-height:830px){#panel section{margin-top:9px;padding-top:10px}#panel input[type=range]{margin:1px 0 3px}#panel section h3{margin:0 0 9px}.help{margin-top:12px;padding-top:9px}.panelFoot{margin-top:12px}}
+@media(max-width:520px){.perf{border:0;padding:0;position:absolute;left:3px;top:41px;margin:0;line-height:1.1}.tools{gap:6px}#panel{width:calc(100% - var(--pad)*2)}}
+@media(max-width:382px){:root{--pad:15px;--btn:36px}#vtitle{font-size:37px}#times button[aria-pressed=true]{padding:0 8px}#times button{min-width:32px;width:auto}#times button span{font-size:12px}#play{width:49px;height:49px}.playback{gap:7px}#times button{height:37px}}
+@media(max-height:550px) and (min-width:570px){:root{--pad:22px;--btn:36px}header{top:15px}footer{bottom:18px;display:flex;gap:8px}.viewName{gap:6px}#vtitle{font-size:33px}.eyebrow{font-size:9px}.navBtns .disc{width:34px;height:34px}#times button{width:35px;height:35px}#play{width:47px;height:47px}#panel{top:62px;max-height:calc(100% - 77px)}#times button[aria-pressed=true] span{display:none}#times button[aria-pressed=true]{width:35px;padding:0}.brand{font-size:23px}.viewNav{gap:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/*CSS*/
+</style>
+</head>
+<body class="atlas">
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 44 36">
+<path d="M2 13C8 13 10.5 3.8 19 3.8S28.5 13 35 13c3.5 0 5.5-1.8 7-3.7M2 21.7c6 0 8.5-9.2 17-9.2s9.5 9.2 16 9.2c3.5 0 5.5-1.8 7-3.7M2 30.4c6 0 8.5-9.2 17-9.2s9.5 9.2 16 9.2c3.5 0 5.5-1.8 7-3.7" stroke-width="3.15"/></symbol>
+</defs></svg>
+<!--CHART-->
+<canvas id="scene" tabindex="0" aria-label="Simulasi laut 3D. Seret untuk memutar kamera, gulir atau cubit layar untuk memperbesar."></canvas>
+<div id="loading"><svg><use href="#mark"/></svg><span id="status" role="status">Menyiapkan Kepulauan Seribu…</span></div>
+<noscript>Aktifkan JavaScript untuk menjalankan simulasi.</noscript>
+<main id="ui">
+<header>
+<div class="brand"><button class="glass" id="backMap">‹ Peta</button><span id="isleHeading"></span><div class="perf" id="perf"><i></i><span id="fps">— FPS</span></div></div>
+<div class="tools">
+<button id="goWalk" class="glass disc" data-ico="boots" title="Jalan kaki" aria-label="Jalan kaki"></button><button class="glass disc" id="goDive" data-ico="mask" title="Menyelam" aria-label="Menyelam"></button>
+<button id="goFish" aria-label="Mancing di pulau ini" title="Mancing"><i data-ico="hook"></i><span>Mancing</span></button>
+<button class="disc glass" id="shot" aria-label="Unduh foto" title="Unduh foto (P)"></button>
+<button class="disc glass" id="full" aria-label="Layar penuh" title="Layar penuh (F)"></button>
+<button class="glass settings" id="settings" aria-expanded="false" aria-controls="panel" aria-label="Pengaturan" title="Pengaturan (S)"></button>
+</div>
+</header>
+<footer>
+<div class="viewNav">
+<div class="viewName"><div class="eyebrow">Ilustrasi 3D · <span id="vnum"></span></div><h1 id="vtitle" aria-live="polite">Teluk Karang</h1></div>
+<div class="row navBtns"><button class="disc glass" id="prev" title="Kamera sebelumnya (←)" aria-label="Kamera sebelumnya"></button><button class="disc glass" id="next" title="Kamera berikutnya (→)" aria-label="Kamera berikutnya"></button></div>
+</div>
+<div class="playback"><button class="disc glass" id="play" aria-label="Jeda simulasi" title="Jeda simulasi (Spasi)"></button><div class="glass" id="times" role="group" aria-label="Waktu dalam simulasi"></div></div>
+</footer>
+<aside id="panel" hidden aria-label="Pengaturan simulasi">
+<div class="panelTitle"><h2>Pengaturan</h2><button id="close" title="Tutup (Esc)" aria-label="Tutup pengaturan"></button></div>
+<section><h3>Permukaan laut</h3><div id="waterRanges"></div></section>
+<section><h3>Pencahayaan</h3><div id="skyRanges"></div><label for="cycle">Siklus siang dan malam<input type="checkbox" id="cycle" class="switch"></label></section>
+<section>
+<h3>Grafis</h3>
+<div class="choice"><label for="quality">Kualitas</label><select id="quality"><option value="auto">Otomatis</option><option value="low">Hemat</option><option value="high">Tinggi</option><option value="ultra">Ultra</option></select></div>
+<div class="choice" style="margin-top:8px;margin-bottom:17px;font-size:12px;color:#b9ced4"><span>Resolusi render</span><span id="resolution"></span></div>
+<div class="checks">
+<label for="foam">Buih<input type="checkbox" class="switch" id="foam" checked></label>
+<label for="caustics">Kaustik<input type="checkbox" class="switch" id="caustics" checked></label>
+<label for="mirror">Pantulan<input type="checkbox" class="switch" id="mirror" checked></label>
+<label for="boat">Kapal<input type="checkbox" class="switch" id="boat" checked></label>
+</div></section>
+<div class="panelFoot"><button id="reset"></button><button id="hide"></button></div>
+<div class="help">Seret untuk memutar kamera, gulir atau cubit untuk zoom. Ketuk air untuk membuat riak.</div>
+</aside>
+</main>
+<button id="restore" hidden>Tampilkan kontrol</button>
+<div id="snack" role="status" hidden></div>
+<!--SCRIPT-->
+</body></html>

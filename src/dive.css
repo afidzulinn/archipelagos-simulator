@@ -1,0 +1,100 @@
+#exploreLinks{display:flex;gap:7px;margin-top:15px}
+#mapPage #actions{margin-top:7px}
+#exploreLinks button{flex:1;min-width:0;gap:7px;height:40px;background:#194654;border:1px solid #b4e8ea48;border-radius:11px;font-size:13px;font-weight:620}
+#mapPage #mapDive{background:var(--sea);color:#072933}
+#mapPage #mapWalk:hover{background:#266377}#mapPage #mapDive:hover{background:#bbf9ee}
+#mapPage #metrics{display:flex;gap:0}
+#mapPage #metrics div{min-width:0;flex:1.13}
+#mapPage #metrics div:first-child{flex:.87}
+#mapPage #metrics div+div{padding-left:9px}
+#mapPage #metrics small{font-size:10.6px}#mapPage #metrics strong{font-size:15px}
+#mapPage #metrics div:last-child{flex:1.08}
+#mapPage #thumb{height:clamp(87px,14vh,168px)}
+.noGPU #exploreLinks{display:none}
+body.walking #scene{cursor:grab}
+body.walking #scene:active{cursor:grabbing}
+#tripHud{position:fixed;inset:0;z-index:3;pointer-events:none;background:linear-gradient(#021a2bbd,transparent 20%,transparent 71%,#02162383)}
+#tripHud button,#tripManual,#joystick{pointer-events:auto;touch-action:none}
+#plankton{position:absolute;inset:0;width:100%;height:100%;display:none}
+.submersed #plankton{display:block}
+#walkHeader,.walkBrand,.tripTools,#tripFoot,#portals,#direction,#vertical{display:flex;align-items:center;gap:10px}
+#walkHeader{position:absolute;left:var(--padMap);right:var(--padMap);top:max(var(--padMap),env(safe-area-inset-top));justify-content:space-between}
+.walkBrand{gap:17px}
+.walkBrand small,#heightBox small,.walkBrand h2,#moveHelp,#nearTag,#depthValue{text-shadow:0 1px 9px #001825d1}
+.walkBrand small,#heightBox small{text-transform:uppercase;font-size:10px;color:#dcfff1;letter-spacing:2px;font-weight:660}
+.walkBrand h2{font:500 clamp(25px,2.3vw,35px)/1.03 News,Georgia;letter-spacing:-.04em;margin:4px 0 0}
+#tripHud .dockBtn{background:#03212fc4;backdrop-filter:none;border-color:#bcecf257}
+#tripHud .dockBtn:hover{background:#245567}
+.tripTools button,#closeManual{width:42px;height:42px;padding:0}
+#tripHud svg{height:19px;width:19px}
+#direction{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--padMap) + 8px);font:590 13px DM;letter-spacing:.06em;padding:8px 15px;border-radius:50px;background:#031d2b85;border:1px solid #d6edff4f;color:white;font-variant-numeric:tabular-nums}
+#direction i{height:13px;width:1px;background:#fff6}#bearing{color:#ffd098}
+.aimDot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:5px;height:5px;border-radius:100%;background:#fffe;box-shadow:0 0 3px #0009}
+#miniDock{position:absolute;bottom:var(--padMap);left:var(--padMap);text-align:center}
+#miniTap{width:clamp(128px,13vw,172px);aspect-ratio:1/1;overflow:hidden;border:2px solid #d4fffd9c;border-radius:100%;box-shadow:0 6px 24px #03192770;cursor:crosshair}
+#compassMap{width:100%;height:100%;display:block}
+#nearTag{font-size:12px;color:#effffc;font-weight:620;margin-top:8px}
+#tripFoot{position:absolute;bottom:max(var(--padMap),env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);flex-direction:column;gap:13px}
+#moveHelp{font-size:12.5px;font-weight:550;white-space:pre-wrap;text-align:center}
+#portals{padding:6px;background:#031e2cdb;border:1px solid #cbfbff54;box-shadow:0 7px 30px #0317264c;border-radius:17px;gap:3px}
+#portals button{height:41px;padding:0 15px;gap:7px;font-size:13px;font-weight:580;line-height:1;border-radius:12px}
+#portals button:hover{background:#264752}
+#portals button[aria-pressed=true]{background:#94ecdf;color:#07313e}
+#heightBox{position:absolute;bottom:var(--padMap);right:var(--padMap);text-align:right}
+#depthValue{display:block;font:510 36px News,Georgia;letter-spacing:-.045em;margin:5px 0 10px;font-variant-numeric:tabular-nums}
+#vertical{gap:6px}
+#tripHud #vertical button{padding:0 12px;gap:4px;border-radius:13px}
+#vertical button:disabled{opacity:.6}
+#vertical button:active{background:#45bdad}
+#joystick{display:none;width:110px;height:110px;position:absolute;bottom:109px;left:22px;border-radius:50%;border:1.5px solid #fff9;background:#04203157;align-items:center;justify-content:center}
+#joystick i{background:#f1ffffb0;display:block;width:46%;height:46%;border:1px solid white;box-shadow:0 3px 13px #0a254466;border-radius:50%}
+#tripManual{position:absolute;inset:0;background:#001a298c;display:grid;place-items:center}
+#tripManual aside{max-height:92dvh;width:min(490px,92vw);overflow:auto;position:relative;padding:28px;line-height:1.54;user-select:text}
+#closeManual{position:absolute;top:15px;right:16px}
+#tripManual h2{font-size:29px;margin-top:15px}
+#tripManual p{font-size:13.5px;color:#c4d9e4;margin:13px 0}
+#tripManual strong{color:#fff}
+#tripManual small{color:#9abecb}
+@media(max-height:704px) and (min-width:701px){
+ #mapPage #thumb{height:80px}#exploreLinks{margin-top:10px}#exploreLinks button,#mapPage #actions button{height:35px}#mapPage #metrics{padding-top:8px;margin-top:9px}#mapPage #cardCopy{padding:13px 16px}
+}
+@media(max-height:625px){.atlas #mapPage #thumb{display:none}}
+@media(max-width:950px),(pointer:coarse){
+ #joystick{display:flex}#miniDock{top:calc(var(--padMap) + 74px);bottom:auto;left:var(--padMap)}
+ #miniTap{width:99px}#nearTag{display:none}#direction{top:calc(var(--padMap) + 70px);left:auto;right:var(--padMap);transform:none}
+ #heightBox{bottom:108px}#tripFoot{bottom:max(15px,env(safe-area-inset-bottom));gap:8px}
+ #moveHelp{font-size:11px}
+ #vertical{justify-content:end}
+}
+@media(max-width:760px){
+ #mapPage #metrics small{font-size:9.7px}#mapPage #metrics div+div{padding-left:6px}
+ #exploreLinks button{font-size:12px;height:34px}
+ #exploreLinks{margin-top:8px}
+ #mapPage .cardOver #category{letter-spacing:.085em}
+ #ui .tools #shot,#ui .tools #full{display:none}
+ #portals button{flex-direction:column;height:53px;min-width:69px;padding:0 8px;font-size:11px;gap:6px;flex:1}
+ #portals{width:min(440px,94vw);padding:4px}
+ .tripTools button,#closeManual{width:36px;height:36px}
+ .tripTools,#walkHeader{gap:5px}
+ .walkBrand{gap:9px}.walkBrand h2{font-size:20px;margin:3px 0 0}.walkBrand small{font-size:8px}
+ #tripBack{height:36px;width:36px;padding:0}#tripBack span{display:none}
+ #tripHud svg{width:17px;height:17px}
+ #tripFoot{width:100%}
+ #vertical button span{display:none}#depthValue{font-size:30px}#heightBox small{font-size:9px}
+ #joystick{height:89px;width:89px;left:17px}#miniTap{width:82px}
+}
+@media(max-width:700px){
+ #mapPage #metrics div:last-child{display:none}
+ #mapPage #metrics div{flex:none;padding-right:13px}
+ #mapPage #metrics strong{font-size:12px}
+ #mapPage #metrics div+div{padding-left:13px}
+}
+@media(max-width:436px){#tripHud #tripShot{display:none}#ui #isleHeading{font-size:16px;max-width:27vw}#ui .tools{gap:5px}#ui .brand{gap:5px}.tripTools{gap:5px}}
+@media(max-height:520px){
+ #walkHeader{top:10px}#miniDock,#direction{top:62px}#miniTap{width:68px}
+ #portals button{height:34px;flex-direction:row;min-width:auto;font-size:12px;padding:0 8px}
+ #portals{width:auto}#moveHelp{display:none}#tripFoot{bottom:10px}#heightBox,#joystick{bottom:16px}
+ #joystick{height:78px;width:78px}
+ #vertical{flex-direction:column;align-items:end}
+ #heightBox small{display:none}#depthValue{font-size:24px}#vertical button{width:37px;height:37px}#vertical span{display:none}
+}

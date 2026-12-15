@@ -1,0 +1,16 @@
+# Python environment & cache
+.venv/
+__pycache__/
+*.py[cod]
+
+# Large raw downloaded datasets (re-download via seribu_datasets/download_datasets.py)
+seribu_datasets/raw/
+kepulauan_seribu_dataset_kit.zip
+
+# Local legacy builds & scratch archives
+old_file/
+
+# Node & OS
+node_modules/
+.DS_Store
+Thumbs.db
