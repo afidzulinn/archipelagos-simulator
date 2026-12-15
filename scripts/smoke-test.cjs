@@ -108,6 +108,8 @@ try {
 console.log('2. Validating src/islands.json & src/geo-extra.json...');
 const islands = JSON.parse(readSrc('islands.json'));
 const chunks = JSON.parse(readSrc('island-detail.json'));
+const metadata = JSON.parse(fs.readFileSync(path.join(root, 'seribu_datasets', 'processed', 'islands_metadata.json'), 'utf8'));
+assert.equal(metadata.length, islands.length);
 const mappedPiers = Object.values(chunks).filter(v => v.pier);
 assert.equal(mappedPiers.length, 37, 'Review pier coverage and update map attribution after a dataset refresh');
 assert(chunks[48].poi.some(([kind]) => kind === 'turtle'), 'Missing Pramuka hatchery');
@@ -228,6 +230,11 @@ let npcTotalWalkers = 0, npcMaxBatches = 0, npcIslands = 0;
 const reefSample = new Set([...settledIds, 3, 24, 47, 57, 70, 84, 94]);
 
 for (const isle of sim.isles) {
+  const entry = metadata[isle.id-1];
+  assert.equal(entry.id, isle.id);
+  assert.equal(entry.chunk, chunks[isle.id] ? 'src/island-detail.json#/' + isle.id : null);
+  assert(Math.abs(entry.x-isle.box.mx*128) < .001 && Math.abs(entry.z-isle.box.mz*128) < .001, 'Stale detail origin');
+  assert(isle.ring.every(([x,z])=>Math.hypot(x*128-entry.x,z*128-entry.z) < entry.radius+.001), 'Invalid chunk radius');
   const ti = Date.now();
   sim.setChosen(isle);
   sim.loadIsland();
